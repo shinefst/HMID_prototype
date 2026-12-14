@@ -45,6 +45,20 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #controls i.on{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
 #controls button{background:none;border:0;font-size:20px;width:30px;height:30px;padding:0;border-radius:8px;color:#3b4661;display:inline-flex;align-items:center;justify-content:center}
 #controls button:hover{background:rgba(79,107,237,.12)}
+#controls #stop{
+  width:auto;
+  height:34px;
+  padding:0 15px;
+  border-radius:999px;
+  background:#e5484d;
+  color:#ffffff;
+  font-size:13.5px;
+  font-weight:700;
+  gap:7px;
+  box-shadow:0 2px 8px rgba(229,72,77,.28);
+}
+#controls #stop:hover{background:#d6393e}
+#controls #stop svg{width:11px;height:11px;flex:none}
 #helpTut{font-size:14px;font-weight:700;border:1px solid var(--border-strong);background:rgba(255,255,255,.65);color:#3b4661;border-radius:50%;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 #helpTut:hover{background:var(--primary-soft);color:var(--primary);border-color:#c5d4ff}
 .head{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#232b42}
@@ -57,9 +71,6 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .lab{font-weight:600;font-size:17px;color:#333d54}
 .field{background:#f7f9fc;border:1px solid var(--border-strong);border-radius:10px;height:40px;font-size:16px;padding:0 12px;outline:none}
 .field:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(79,107,237,.14)}
-#testStart{background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8;font-weight:600;border-radius:10px;font-size:16px!important}
-#testStart:hover{background:var(--primary-soft-hover)}
-#testArea{left:38px;top:260px;width:375px;height:308px;border:1px dashed var(--border-strong);border-radius:12px;background:#fafbfe;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;font-size:17px;color:var(--muted);padding:12px}
 .big{font-weight:700;font-size:18px}
 #begin,#again{background:var(--primary-soft);border:1px solid #c2d1ff;color:#2740b0;border-radius:12px}
 #begin:hover,#again:hover{background:var(--primary-soft-hover)}
@@ -68,26 +79,11 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #flow{left:44px;top:76px;width:1240px;height:58px;display:flex;align-items:center;padding:0 26px;font-size:18px;font-weight:600;color:#27314a;white-space:nowrap;overflow:hidden}
 #summary{left:44px;top:154px;width:218px;height:564px}
 #summary .head{position:absolute;left:14px;top:12px}
-#notes{position:absolute;left:14px;top:52px;width:190px;height:272px;overflow:auto;padding-right:4px}
+#notes{position:absolute;left:14px;top:52px;width:190px;height:454px;overflow:auto;padding-right:4px}
 .tag{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;color:#3f4c6b;font-size:11px;font-weight:700;padding:3px 10px;margin-bottom:8px}
 #notes h4{margin:0 0 3px;font-size:14px;color:#1e2433}
 #notes p{margin:0 0 12px;font-size:11.5px;line-height:1.5;color:#556078}
-#eye{left:12px;top:334px;width:194px;height:176px;border-radius:12px;box-shadow:none;background:#fafbfe}
-#eye .head{position:absolute;left:10px;top:5px;gap:6px;font-size:12px;height:28px}
-#eye .icon{width:22px;height:22px;border-radius:6px}
-#eye .icon svg{width:14px;height:14px}
-#toggle{position:absolute;right:10px;top:10px;width:34px;height:18px;border-radius:999px;padding:0;background:#cfd6e4;border:0}
-#toggle::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-#toggle[aria-checked=true]{background:var(--primary)}
-#toggle[aria-checked=true]::after{left:18px}
-#eyeBody{position:absolute;left:10px;right:6px;top:36px;bottom:6px;border-top:1px solid var(--border);overflow:auto;font-size:11.5px;line-height:1.55;padding:8px 4px 4px 0;color:#333d54}
-#eyeBody button{display:block;width:100%;height:30px;margin-top:6px;font-weight:600;font-size:11.5px;border-radius:8px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
-#eyeBody button:hover{background:var(--primary-soft-hover)}
-#eyeBody h4{margin:0 0 4px;font-size:13.5px;color:#1e2433}
-.gray{background:#f1f4fa;border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:8px}
 .sub{color:var(--muted)}
-#eyeBody button.back{width:auto;height:auto;border:0;background:none;font-weight:500;padding:0;margin:0 0 5px;color:var(--muted)}
-#eyeBody button.back:hover{background:none;color:var(--primary)}
 #add{position:absolute;left:12px;top:520px;width:194px;height:32px;border-radius:999px;font-size:12px;font-weight:700;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
 #add:hover{background:var(--primary-soft-hover)}
 
@@ -123,9 +119,13 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .now.vi{font-size:18px;line-height:1.55;color:#4a556e}
 .term{font-weight:700;cursor:pointer;border-radius:4px;padding:0 2px}
 .term.hit,.term.hit:hover{background:rgba(255,232,120,.85)}
-#tip{position:absolute;z-index:5;width:268px;min-height:110px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:16px;font-size:12px;line-height:1.65;color:#232b42;pointer-events:none}
-#tip b{font-size:19px;display:block;margin-bottom:6px;color:#1b2540}
+#tip{position:absolute;z-index:5;width:276px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12px;line-height:1.6;color:#232b42;pointer-events:auto}
+#tip b{font-size:17px;display:block;margin-bottom:5px;color:#1b2540}
 #tip::after{content:"";position:absolute;left:var(--arrow,130px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#tip .tip-btn{display:block;width:100%;height:30px;margin-top:10px;font-size:12px;font-weight:600;border-radius:8px;background:#ffffff;border:1px solid #c5d4ff;color:#2d47b8}
+#tip .tip-btn:hover{background:var(--primary-soft-hover)}
+#tip .tip-q{margin-top:10px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #d5dce8;font-size:12px;line-height:1.55}
+#tip .tip-q hr{border:0;border-top:1px solid var(--border);margin:6px 0}
 
 /* 번역 영역 */
 #trans{left:282px;top:534px;width:1002px;height:184px}
@@ -245,12 +245,6 @@ dl{position:absolute;left:568px;top:94px;width:236px;margin:0;display:grid;grid-
 dd{white-space:nowrap;font-weight:700;color:var(--primary);margin:0}
 dt{font-weight:600;color:#333d54}
 
-/* 보정, 시선 표시 */
-.cal{position:fixed;width:30px;height:30px;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:#e5484d;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:100001}
-#calCover{position:fixed;inset:0;background:#fff;z-index:100000;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:18px;color:#232b42}
-#calCover p{margin-top:-18vh}
-#dot{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:rgba(79,107,237,.55);pointer-events:none;z-index:99999}
-
 /* 스포트라이트 튜토리얼 */
 #tutLayer{position:fixed;inset:0;z-index:90000}
 #tutBlock{position:fixed;inset:0;z-index:1;background:transparent;cursor:pointer}
@@ -305,13 +299,12 @@ dt{font-weight:600;color:#333d54}
 
 /* 애니메이션 */
 button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .1s}
-button:not(.cal):not(:disabled):active{transform:scale(.97)}
+button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
-#toggle::after{transition:left .22s ease}
 .term,.w{transition:background-color .25s}.term:hover,.w:hover{background:#e9eefc}
 #setup,#meeting,#end,#dim,#minutes,#tutLayer,#langModal{animation:fade .3s ease}
 .card,#endCard,#dim>div,#minutes>div,#langCard{animation:rise .35s ease}
-#tip,#eyeBody>*,.block{animation:rise .25s ease}
+#tip,.block{animation:rise .25s ease}
 .tab{animation:fade .25s}
 #rec.on{animation:pulse 1.4s infinite}
 @keyframes fade{from{opacity:0}}
@@ -353,31 +346,27 @@ button:not(.cal):not(:disabled):active{transform:scale(.97)}
       <span id="controls" hidden>
         <i id="rec" class="on"></i><span id="time">00:00</span>
         <button id="pause" aria-label="일시정지">❚❚</button>
-        <button id="stop" aria-label="회의 종료">■</button>
+        <button id="stop" aria-label="회의 종료">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+          <span>회의 종료</span>
+        </button>
       </span>
     </div>
   </header>
 
   <section id="setup">
-    <div class="box card" style="left:177px">
-      <h2>아이트래킹 설정</h2><hr>
-      <p class="abs lab" style="left:46px;top:114px">언어</p>
-      <select class="abs field" style="left:171px;top:106px;width:242px" id="language" aria-label="언어">
+    <div class="box card" style="left:440px">
+      <h2>회의 설정</h2><hr>
+      <p class="abs lab" style="left:38px;top:102px">언어</p>
+      <select class="abs field" style="left:162px;top:94px;width:259px" id="language" aria-label="언어">
         <option value="ko">한국어</option><option value="en">English</option><option value="vi">Tiếng Việt</option>
       </select>
-      <p class="abs lab" style="left:46px;top:200px">테스트</p>
-      <button class="abs" id="testStart" style="left:270px;top:193px;width:143px;height:40px">시작하기</button>
-      <div class="abs" id="testArea">테스트 화면</div>
-      <label class="abs" id="useMouseWrap" style="left:38px;top:578px;font-size:13px;color:var(--muted)"><input type="checkbox" id="useMouse"> 카메라 없이 마우스로 시험</label>
-    </div>
-    <div class="box card" style="left:703px">
-      <h2>회의 설정</h2><hr>
-      <div id="meetFields" class="abs" style="left:32px;top:108px;width:394px;height:228px;pointer-events:none"></div>
-      <p class="abs lab" style="left:38px;top:114px">프로젝트 이름을 입력하세요</p>
-      <input class="abs field" id="project" list="projects" placeholder="프로젝트 001" style="left:37px;top:162px;width:384px">
+      <div id="meetFields" class="abs" style="left:32px;top:162px;width:394px;height:228px;pointer-events:none"></div>
+      <p class="abs lab" style="left:38px;top:168px">프로젝트 이름을 입력하세요</p>
+      <input class="abs field" id="project" list="projects" placeholder="프로젝트 001" style="left:37px;top:216px;width:384px">
       <datalist id="projects"><option value="프로젝트 001"><option value="프로젝트 002"></datalist>
-      <p class="abs lab" style="left:38px;top:238px">회의 이름을 입력하세요</p>
-      <input class="abs field" id="meet" placeholder="회의 001" style="left:37px;top:286px;width:384px">
+      <p class="abs lab" style="left:38px;top:292px">회의 이름을 입력하세요</p>
+      <input class="abs field" id="meet" placeholder="회의 001" style="left:37px;top:340px;width:384px">
       <button class="abs big" id="begin" style="left:37px;top:492px;width:384px;height:76px">회의 시작하기</button>
     </div>
   </section>
@@ -391,15 +380,6 @@ button:not(.cal):not(:disabled):active{transform:scale(.97)}
         </span>요약
       </div>
       <div id="notes"></div>
-      <div class="box" id="eye">
-        <div class="head">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
-          </span>아이트래킹
-        </div>
-        <button id="toggle" role="switch" aria-checked="false" aria-label="아이트래킹"></button>
-        <div id="eyeBody"></div>
-      </div>
       <button id="add">+ 자료 추가하기</button>
       <input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden>
     </div>
@@ -462,7 +442,6 @@ button:not(.cal):not(:disabled):active{transform:scale(.97)}
     </div>
   </section>
 </div>
-<div id="dot" hidden></div>
 
 <!-- 진입 시 언어 선택 모달 -->
 <div id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
@@ -490,7 +469,7 @@ button:not(.cal):not(:disabled):active{transform:scale(.97)}
   <div id="tutTip" role="dialog" aria-modal="true">
     <div id="tutArrow"></div>
     <div class="tut-top">
-      <span id="tutBadge">1 / 6</span>
+      <span id="tutBadge">1 / 4</span>
       <button id="tutSkip" type="button">건너뛰기</button>
     </div>
     <h4 id="tutTitle"></h4>
@@ -502,11 +481,9 @@ button:not(.cal):not(:disabled):active{transform:scale(.97)}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/webgazer@3.5.3/dist/webgazer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const DWELL = 1500;
 
 /* ---------- Gemini API 공통 호출 ---------- */
 async function askGemini(type, payload){
@@ -531,7 +508,7 @@ const DEMO_CAPTIONS = [
 ];
 
 /* ---------- 화면 언어 ---------- */
-const UI = {"아직 없어요.": ["Nothing yet.", "Chưa có."], "결정으로": ["Mark decided", "Đã quyết"], "삭제": ["Remove", "Xóa"], "contacter - 회의": ["contacter - Meeting", "contacter - Cuộc họp"], "아이트래킹 설정": ["Eye tracking setup", "Cài đặt theo dõi mắt"], "언어": ["Language", "Ngôn ngữ"], "테스트": ["Test", "Kiểm tra"], "시작하기": ["Start", "Bắt đầu"], "테스트 화면": ["Test area", "Màn hình thử"], "카메라 없이 마우스로 시험": ["Try with a mouse (no camera)", "Thử bằng chuột (không camera)"], "회의 설정": ["Meeting setup", "Cài đặt cuộc họp"], "프로젝트 이름을 입력하세요": ["Enter the project name", "Nhập tên dự án"], "회의 이름을 입력하세요": ["Enter the meeting name", "Nhập tên cuộc họp"], "프로젝트 001": ["Project 001", "Dự án 001"], "회의 001": ["Meeting 001", "Cuộc họp 001"], "회의 시작하기": ["Start meeting", "Bắt đầu họp"], "요약": ["Summary", "Tóm tắt"], "아이트래킹": ["Eye tracking", "Theo dõi mắt"], "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"], "자료": ["Material", "Tài liệu"], "자막": ["Captions", "Phụ đề"], "회의록": ["Minutes", "Biên bản"], "녹음": ["Record", "Ghi âm"], "중지": ["Stop", "Dừng"], "듣기": ["Listen", "Nghe"], "도움말": ["Guide", "Hướng dẫn"], "텍스트 파일로 저장": ["Save as text file", "Lưu tệp văn bản"], "닫기": ["Close", "Đóng"], "회의를 종료할까요?": ["End the meeting?", "Kết thúc cuộc họp?"], "계속하기": ["Continue", "Tiếp tục"], "종료하기": ["End", "Kết thúc"], "회의가 종료되었습니다.": ["The meeting has ended.", "Cuộc họp đã kết thúc."], "회의록 저장": ["Save minutes", "Lưu biên bản"], "회의 요약": ["Meeting summary", "Tóm tắt cuộc họp"], "나의 활동 요약": ["My activity", "Hoạt động của tôi"], "찾아본 단어": ["Words looked up", "Từ đã tra"], "질문 추천받기": ["Suggest a question", "Gợi ý câu hỏi"], "추가한 자료": ["Materials added", "Tài liệu đã thêm"], "새 회의 시작하기": ["Start a new meeting", "Bắt đầu cuộc họp mới"], "단어에서": [":", ":"], "시선이 오랫동안 머물렀습니다.": ["Your gaze stayed here a while.", "Bạn đã nhìn từ này khá lâu."], "단어 뜻 보기": ["See meaning", "Xem nghĩa"], "‹ 돌아가기": ["‹ Back", "‹ Quay lại"], "예문": ["Example", "Ví dụ"], "등록된 뜻이 아직 없어요.": ["No definition saved yet.", "Chưa có định nghĩa."], "지난 발화": ["Earlier", "Trước đó"], "말씀하시면 여기에 표시됩니다": ["Your speech will appear here", "Lời nói sẽ hiển thị ở đây"], "회의 흐름": ["Meeting flow", "Diễn biến họp"], "아직 기록된 내용이 없습니다.": ["Nothing recorded yet.", "Chưa có nội dung."], "마이크 연결 중": ["Connecting mic", "Đang kết nối mic"], "● 듣는 중": ["● Listening", "● Đang nghe"], "● 말소리 인식 중": ["● Hearing speech", "● Đang nhận giọng nói"], "일시정지": ["Paused", "Tạm dừng"], "다시 시작": ["Resume", "Tiếp tục"], "회의 종료": ["End meeting", "Kết thúc họp"], "결정 사항": ["Decisions", "Quyết định"], "논의 중": ["Under discussion", "Đang thảo luận"], "개": ["", ""], "회": ["", " lần"], "음성 인식 미지원: Chrome을 사용하세요": ["No speech recognition: use Chrome", "Không hỗ trợ nhận giọng nói: dùng Chrome"], "마이크 권한이 차단됨": ["Microphone blocked", "Micro bị chặn"], "이 브라우저에서 음성 인식 차단됨": ["Speech recognition blocked", "Nhận giọng nói bị chặn"], "마이크를 찾을 수 없음": ["No microphone found", "Không tìm thấy micro"], "음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)": ["Speech server unreachable (check Chrome, internet)", "Không kết nối được máy chủ giọng nói"], "음성 인식 오류": ["Speech recognition error", "Lỗi nhận giọng nói"], "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."], "카메라를 준비하는 중...": ["Preparing camera...", "Đang chuẩn bị camera..."], "단어를 1.5초 바라보면 노랗게 바뀝니다": ["Look at a word for 1.5 s to highlight it", "Nhìn một từ 1,5 giây để tô vàng"], "빨간 점을 바라보면서 초록색이 될 때까지 5번씩 클릭하세요. 머리는 움직이지 마세요.": ["Look at each red dot and click it 5 times until green. Keep your head still.", "Nhìn vào chấm đỏ và nhấp 5 lần đến khi xanh. Giữ yên đầu."], "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"], "라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.": ["Could not load the library. Check your internet.", "Không tải được thư viện. Kiểm tra mạng."], "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."], "주소가 localhost 또는 https여야 합니다. (127.0.0.1은 localhost로 바꿔 주세요)": ["Use a localhost or https address.", "Cần địa chỉ localhost hoặc https."], "카메라를 열 수 없습니다. 권한과 다른 앱 사용 여부를 확인하세요.": ["Cannot open the camera. Check permission and other apps.", "Không mở được camera. Kiểm tra quyền và ứng dụng khác."]};
+const UI = {"아직 없어요.": ["Nothing yet.", "Chưa có."], "결정으로": ["Mark decided", "Đã quyết"], "삭제": ["Remove", "Xóa"], "contacter - 회의": ["contacter - Meeting", "contacter - Cuộc họp"], "언어": ["Language", "Ngôn ngữ"], "회의 설정": ["Meeting setup", "Cài đặt cuộc họp"], "프로젝트 이름을 입력하세요": ["Enter the project name", "Nhập tên dự án"], "회의 이름을 입력하세요": ["Enter the meeting name", "Nhập tên cuộc họp"], "프로젝트 001": ["Project 001", "Dự án 001"], "회의 001": ["Meeting 001", "Cuộc họp 001"], "회의 시작하기": ["Start meeting", "Bắt đầu họp"], "요약": ["Summary", "Tóm tắt"], "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"], "자료": ["Material", "Tài liệu"], "자막": ["Captions", "Phụ đề"], "회의록": ["Minutes", "Biên bản"], "녹음": ["Record", "Ghi âm"], "중지": ["Stop", "Dừng"], "듣기": ["Listen", "Nghe"], "도움말": ["Guide", "Hướng dẫn"], "텍스트 파일로 저장": ["Save as text file", "Lưu tệp văn bản"], "닫기": ["Close", "Đóng"], "회의를 종료할까요?": ["End the meeting?", "Kết thúc cuộc họp?"], "계속하기": ["Continue", "Tiếp tục"], "종료하기": ["End", "Kết thúc"], "회의가 종료되었습니다.": ["The meeting has ended.", "Cuộc họp đã kết thúc."], "회의록 저장": ["Save minutes", "Lưu biên bản"], "회의 요약": ["Meeting summary", "Tóm tắt cuộc họp"], "나의 활동 요약": ["My activity", "Hoạt động của tôi"], "찾아본 단어": ["Words looked up", "Từ đã tra"], "질문 추천받기": ["Suggest a question", "Gợi ý câu hỏi"], "추가한 자료": ["Materials added", "Tài liệu đã thêm"], "새 회의 시작하기": ["Start a new meeting", "Bắt đầu cuộc họp mới"], "지난 발화": ["Earlier", "Trước đó"], "말씀하시면 여기에 표시됩니다": ["Your speech will appear here", "Lời nói sẽ hiển thị ở đây"], "회의 흐름": ["Meeting flow", "Diễn biến họp"], "아직 기록된 내용이 없습니다.": ["Nothing recorded yet.", "Chưa có nội dung."], "마이크 연결 중": ["Connecting mic", "Đang kết nối mic"], "● 듣는 중": ["● Listening", "● Đang nghe"], "● 말소리 인식 중": ["● Hearing speech", "● Đang nhận giọng nói"], "일시정지": ["Paused", "Tạm dừng"], "다시 시작": ["Resume", "Tiếp tục"], "회의 종료": ["End meeting", "Kết thúc họp"], "결정 사항": ["Decisions", "Quyết định"], "논의 중": ["Under discussion", "Đang thảo luận"], "개": ["", ""], "회": ["", " lần"], "음성 인식 미지원: Chrome을 사용하세요": ["No speech recognition: use Chrome", "Không hỗ trợ nhận giọng nói: dùng Chrome"], "마이크 권한이 차단됨": ["Microphone blocked", "Micro bị chặn"], "이 브라우저에서 음성 인식 차단됨": ["Speech recognition blocked", "Nhận giọng nói bị chặn"], "마이크를 찾을 수 없음": ["No microphone found", "Không tìm thấy micro"], "음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)": ["Speech server unreachable (check Chrome, internet)", "Không kết nối được máy chủ giọng nói"], "음성 인식 오류": ["Speech recognition error", "Lỗi nhận giọng nói"], "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."], "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"], "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."], "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."], "질문을 추천받는 중...": ["Suggesting a question...", "Đang tạo gợi ý câu hỏi..."], "질문을 생성하지 못했습니다.": ["Could not generate a question.", "Không tạo được câu hỏi."], "번역 중...": ["Translating...", "Đang dịch..."], "번역에 실패했습니다.": ["Translation failed.", "Dịch thất bại."]};
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
 const SKIP = '.block, .keep, #doc table, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
@@ -653,18 +630,6 @@ function wrapWords(root){
 }
 
 /* ---------- 자료 ---------- */
-function sampleDoc(){
-  const d = el('div');
-  d.innerHTML = `<table><tr><th>제안 유형</th><th>이번에 만들 수 있는 모형</th></tr>
-  <tr><td>앱과 웹</td><td>주요 화면을 출력해 순서대로 바꿔 보기</td></tr>
-  <tr><td>키오스크와 태블릿</td><td>기기 크기의 종이 화면, 설치 위치 사진</td></tr>
-  <tr><td>공간과 가구</td><td>종이 배치도, 축소 모형, 바닥 테이프</td></tr>
-  <tr><td>제품</td><td>종이·상자 모형으로 잡기와 조작 표현</td></tr>
-  <tr><td>사인과 안내물</td><td>실제 크기의 출력물, 설치 장면 합성</td></tr></table>
-  <div class="band">1단계</div><h3>프로토타입을 만들 때 확인할 질문들</h3>`;
-  wrapWords(d);
-  return d;
-}
 async function fileDoc(file){
   const d = el('div');
   if (file.type.startsWith('image/')){
@@ -721,7 +686,7 @@ function renderDocs(){
     const name = el('button', doc.name), x = el('button', '×');
     name.onclick = () => { active = i; renderDocs(); };
     x.setAttribute('aria-label', doc.name + ' 닫기');
-    x.onclick = () => { docs.splice(i, 1); active = Math.max(0, Math.min(active, docs.length - 1)); renderDocs(); idle(); };
+    x.onclick = () => { docs.splice(i, 1); active = Math.max(0, Math.min(active, docs.length - 1)); renderDocs(); };
     tab.append(name, x); $('tabs').append(tab);
   });
   $('doc').textContent = '';
@@ -765,68 +730,7 @@ function fetchWordInfo(word, context){
   return req;
 }
 
-/* ---------- 5. 아이트래킹 패널 (자막·자료 구분 없이 인식 + Gemini 세부 기능) ---------- */
-function panel(...nodes){ $('eyeBody').replaceChildren(...nodes); $('eyeBody').scrollTop = 0; }
-let panelMode = 'idle';
-function idle(){
-  panelMode = 'idle'; panel();
-  document.querySelectorAll('.w.hit, .term.hit').forEach(w => w.classList.remove('hit'));
-}
-function backButton(word, context){
-  const b = el('button', '‹ 돌아가기', 'back'); b.onclick = () => prompt_(word, context); return b;
-}
-function gazeWord(w){
-  if (panelMode === 'detail') return;
-  document.querySelectorAll('#doc .w.hit, #capList .term.hit').forEach(x => x.classList.remove('hit'));
-  w.classList.add('hit');
-  const context = (w.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
-  prompt_(w.dataset.word || w.textContent.trim(), context);
-}
-function prompt_(word, context = ''){
-  panelMode = 'prompt';
-  const p = el('div'); p.append(el('b', `“${word}”`), ' 단어에서', el('br'), '시선이 오랫동안 머물렀습니다.');
-  const a = el('button', '단어 뜻 보기'), q = el('button', '질문 추천받기');
-  a.onclick = () => meaning(word, context);
-  q.onclick = () => question(word, context);
-  panel(p, a, q);
-}
-async function meaning(word, context = ''){
-  panelMode = 'detail'; looked.add(word);
-  const cacheKey = `${word}_${lang}`;
-  if (!window._wordCache.has(cacheKey)){
-    panel(backButton(word, context), el('h4', word), el('div', '뜻을 찾는 중...', 'sub'));
-  }
-  try {
-    const info = await fetchWordInfo(word, context);
-    const head = (lang === 'ko' || !info.translated) ? (info.word || word) : `${info.word || word} (${info.translated})`;
-    const mainDef = lang === 'ko' ? (info.koDef || info.langDef) : (info.langDef || info.koDef);
-    const nodes = [backButton(word, context), el('h4', head), el('div', mainDef || t('등록된 뜻이 아직 없어요.'))];
-    if (info.example){
-      const box = el('div', undefined, 'gray');
-      box.append(el('b', '예문'), el('div', info.example));
-      nodes.push(box);
-    }
-    panel(...nodes);
-  } catch {
-    panel(backButton(word, context), el('h4', word), el('div', t('등록된 뜻이 아직 없어요.')));
-  }
-}
-async function question(word, context = ''){
-  panelMode = 'detail'; asked++;
-  panel(backButton(word, context), el('div', '질문을 추천받는 중...', 'sub'));
-  try {
-    const data = await askGemini('question', { word, context, lang });
-    const box = el('div', undefined, 'gray');
-    box.append(el('div', 'Q. ' + data.ko));
-    if (lang !== 'ko' && data.translated) box.append(el('div', data.translated, 'sub'));
-    if (lang !== 'ko' && data.pron) box.append(el('hr'), el('div', '(한국어 발음) ' + data.pron, 'sub'));
-    panel(backButton(word, context), box);
-  } catch {
-    panel(backButton(word, context), el('div', '질문을 생성하지 못했습니다.'));
-  }
-}
-
-/* ---------- 3. 자막 & 자료 단어 클릭 시 번역 말풍선 (Gemini) ---------- */
+/* ---------- 3. 자막 & 자료 단어 클릭 시 번역 말풍선 + 질문 추천 (Gemini) ---------- */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 let log = [], minutes = null, interim = '', micBlocked = false, translator = Promise.resolve(null);
 
@@ -883,6 +787,16 @@ $('work').addEventListener('mouseover', e => {
 });
 
 let tipTimer;
+function positionTip(term){
+  const box = $('tip');
+  const s = $('meeting').getBoundingClientRect(), r = term.getBoundingClientRect(), k = s.width / 1337;
+  const cx = (r.left + r.width / 2 - s.left) / k, top = (r.top - s.top) / k;
+  const left = Math.max(10, Math.min(cx - 138, 1337 - 286));
+  box.style.left = left + 'px';
+  box.style.top = Math.max(60, top - box.offsetHeight - 14) + 'px';
+  box.style.setProperty('--arrow', Math.max(14, Math.min(cx - left - 7, 250)) + 'px');
+}
+
 async function tip(term){
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
@@ -895,13 +809,7 @@ async function tip(term){
     box.replaceChildren(el('b', word), el('div', '뜻 불러오는 중...', 'sub'));
   }
   box.hidden = false;
-
-  const s = $('meeting').getBoundingClientRect(), r = term.getBoundingClientRect(), k = s.width / 1337;
-  const cx = (r.left + r.width / 2 - s.left) / k, top = (r.top - s.top) / k;
-  const left = Math.max(10, Math.min(cx - 131, 1337 - 272));
-  box.style.left = left + 'px';
-  box.style.top = (top - box.offsetHeight - 14) + 'px';
-  box.style.setProperty('--arrow', (cx - left - 8) + 'px');
+  positionTip(term);
 
   clearTimeout(tipTimer);
   try {
@@ -909,21 +817,47 @@ async function tip(term){
     const title = (lang === 'ko' || !info.translated) ? (info.word || word) : `${info.word || word} (${info.translated})`;
     const mainDef = lang === 'ko' ? (info.koDef || info.langDef) : (info.langDef || info.koDef);
 
-    box.replaceChildren(
+    const nodes = [
       el('b', title),
       el('div', mainDef || '설명을 불러오지 못했습니다.')
-    );
+    ];
     if (lang !== 'ko' && info.koDef && info.koDef !== mainDef){
-      box.append(el('div', info.koDef, 'sub'));
+      nodes.push(el('div', info.koDef, 'sub'));
     }
-    box.style.top = (top - box.offsetHeight - 14) + 'px';
+
+    const qBtn = el('button', '질문 추천받기', 'tip-btn');
+    qBtn.onclick = async e => {
+      e.stopPropagation();
+      clearTimeout(tipTimer);
+      asked++;
+      qBtn.disabled = true;
+      const qBox = el('div', '질문을 추천받는 중...', 'tip-q sub');
+      qBtn.replaceWith(qBox);
+      positionTip(term);
+      try {
+        const data = await askGemini('question', { word, context, lang });
+        qBox.className = 'tip-q';
+        qBox.replaceChildren(el('div', 'Q. ' + data.ko));
+        if (lang !== 'ko' && data.translated) qBox.append(el('div', data.translated, 'sub'));
+        if (lang !== 'ko' && data.pron) qBox.append(el('hr'), el('div', '(한국어 발음) ' + data.pron, 'sub'));
+      } catch {
+        qBox.textContent = t('질문을 생성하지 못했습니다.');
+      }
+      positionTip(term);
+    };
+    nodes.push(qBtn);
+
+    box.replaceChildren(...nodes);
+    positionTip(term);
   } catch (err) {
     console.error('단어 뜻 불러오기 오류:', err);
     box.replaceChildren(el('b', word), el('div', '뜻을 불러오지 못했습니다. 다시 클릭해 보세요.'));
+    positionTip(term);
   }
-  tipTimer = setTimeout(closeTip, 6000);
+  tipTimer = setTimeout(closeTip, 7000);
 }
 function closeTip(){
+  clearTimeout(tipTimer);
   $('tip').hidden = true;
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(t => t.classList.remove('hit'));
 }
@@ -1008,7 +942,7 @@ $('openLog').onclick = () => { renderLog(); $('minutes').hidden = false; };
 $('closeLog').onclick = () => $('minutes').hidden = true;
 $('saveLog').onclick = $('saveEnd').onclick = saveLog;
 
-/* ---------- 4. 하단 번역기 (Gemini + 아이콘 버튼) ---------- */
+/* ---------- 4. 하단 번역기 (Gemini + 맥락 반영 + 아이콘 버튼) ---------- */
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 let transTimer;
 
@@ -1050,7 +984,7 @@ function translate(){
     return;
   }
 
-  $('result').textContent = '번역 중...';
+  $('result').textContent = t('번역 중...');
   $('result').className = 'sub';
   $('pron').textContent = '';
   $('speak').hidden = true;
@@ -1067,7 +1001,7 @@ function translate(){
       $('pron').textContent = data.pron || '';
       $('speak').hidden = !data.result;
     } catch {
-      $('result').textContent = '번역에 실패했습니다.';
+      $('result').textContent = t('번역에 실패했습니다.');
       $('result').className = 'sub';
     }
   }, 500);
@@ -1157,22 +1091,8 @@ const TUT_SCENES = {
       vi: { title: 'Đổi ngôn ngữ', desc: 'Bạn có thể thay đổi ngôn ngữ giao diện và bản dịch phụ đề trực tiếp tại đây bất cứ lúc nào.' }
     },
     {
-      selector: '#testStart',
-      prefer: 'bottom',
-      ko: { title: '아이트래킹 보정 및 테스트', desc: '시작하기 버튼을 눌러 웹캠으로 시선을 보정하고, 단어를 1.5초 바라보는 연습을 미리 해볼 수 있어요.' },
-      en: { title: 'Eye-Tracking Calibration', desc: 'Click Start to calibrate your gaze with your webcam and practice focusing on words for 1.5 seconds.' },
-      vi: { title: 'Hiệu chỉnh theo dõi ánh mắt', desc: 'Nhấn Bắt đầu để hiệu chỉnh ánh mắt bằng webcam và tập nhìn vào từ trong 1,5 giây.' }
-    },
-    {
-      selector: '#useMouseWrap',
-      prefer: 'top',
-      ko: { title: '마우스 체험 모드', desc: '웹캠 사용이 어렵거나 빠르게 체험하고 싶다면, 이 옵션을 체크해 마우스 커서로 아이트래킹을 대신할 수 있습니다.' },
-      en: { title: 'Mouse Simulation Mode', desc: 'If you cannot use a webcam, check this box to simulate eye-tracking using your mouse cursor.' },
-      vi: { title: 'Chế độ thử bằng chuột', desc: 'Nếu không thể dùng webcam, hãy chọn mục này để trải nghiệm theo dõi ánh mắt bằng chuột.' }
-    },
-    {
       selector: '#meetFields',
-      prefer: 'left',
+      prefer: 'right',
       ko: { title: '프로젝트·회의 이름 입력', desc: '진행할 프로젝트 이름과 회의 제목을 입력합니다. 비워두면 기본 이름으로 회의가 생성됩니다.' },
       en: { title: 'Project & Meeting Name', desc: 'Enter your project name and meeting title here. Default names will be used if left blank.' },
       vi: { title: 'Nhập tên dự án & cuộc họp', desc: 'Nhập tên dự án và tiêu đề cuộc họp tại đây. Nếu để trống, hệ thống sẽ dùng tên mặc định.' }
@@ -1202,13 +1122,6 @@ const TUT_SCENES = {
       vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận sẽ được AI tự động phân loại tại đây.' }
     },
     {
-      selector: '#eye',
-      prefer: 'right',
-      ko: { title: '아이트래킹 도우미', desc: '스위치를 켜고 모르는 단어를 1.5초간 바라보면 단어 뜻 보기와 질문 추천 기능을 바로 이용할 수 있습니다.' },
-      en: { title: 'Eye-Tracking Assistant', desc: 'Turn on the switch and gaze at an unfamiliar word for 1.5s to view its meaning or get suggested questions.' },
-      vi: { title: 'Trợ lý theo dõi ánh mắt', desc: 'Bật công tắc và nhìn vào từ khó trong 1,5 giây để xem nghĩa hoặc nhận gợi ý câu hỏi.' }
-    },
-    {
       selector: '#add',
       prefer: 'right',
       ko: { title: '회의 자료 추가하기', desc: 'PDF, 이미지, 텍스트 자료를 올리면 화면이 분할되어 자료와 실시간 자막을 함께 볼 수 있습니다.' },
@@ -1218,16 +1131,16 @@ const TUT_SCENES = {
     {
       selector: '#caps',
       prefer: 'bottom',
-      ko: { title: '실시간 자막 & 단어 뜻', desc: '실시간 번역 자막이 표시됩니다. 이해가 안 가는 단어를 클릭하면 뜻 말풍선이 바로 나타납니다.' },
-      en: { title: 'Live Captions & Word Lookup', desc: 'Real-time translated captions appear here. Click any unfamiliar word for an instant definition popup.' },
-      vi: { title: 'Phụ đề trực tiếp & Tra từ', desc: 'Phụ đề dịch trực tiếp hiển thị tại đây. Nhấn vào bất kỳ từ nào để xem giải thích ngay.' }
+      ko: { title: '실시간 자막 & 단어 뜻·질문 추천', desc: '실시간 번역 자막이 표시됩니다. 이해가 안 가는 단어를 클릭하면 뜻과 질문 추천을 바로 확인할 수 있습니다.' },
+      en: { title: 'Live Captions & Word Lookup', desc: 'Real-time translated captions appear here. Click any unfamiliar word to see its meaning and suggested questions.' },
+      vi: { title: 'Phụ đề trực tiếp & Tra từ', desc: 'Phụ đề dịch trực tiếp hiển thị tại đây. Nhấn vào bất kỳ từ nào để xem nghĩa và gợi ý câu hỏi.' }
     },
     {
       selector: '#trans',
       prefer: 'top',
-      ko: { title: '양방향 번역기 & 음성 버튼', desc: '하고 싶은 말을 입력하거나 왼쪽 마이크 아이콘으로 말하면 번역해 줍니다. 번역 후 스피커 아이콘으로 발음도 들을 수 있어요.' },
-      en: { title: 'Translator & Voice Buttons', desc: 'Type or tap the mic icon to translate what you want to say, and tap the speaker icon to hear the pronunciation.' },
-      vi: { title: 'Trình dịch & Nút giọng nói', desc: 'Nhập văn bản hoặc nhấn biểu tượng micro để dịch lời bạn muốn nói, và nhấn biểu tượng loa để nghe phát âm.' }
+      ko: { title: '양방향 번역기 & 음성 버튼', desc: '하고 싶은 말을 입력하거나 왼쪽 마이크 아이콘으로 말하면 회의 맥락에 맞게 번역해 줍니다. 번역 후 스피커 아이콘으로 발음도 들을 수 있어요.' },
+      en: { title: 'Translator & Voice Buttons', desc: 'Type or tap the mic icon to translate in the context of the meeting, and tap the speaker icon to hear the pronunciation.' },
+      vi: { title: 'Trình dịch & Nút giọng nói', desc: 'Nhập văn bản hoặc nhấn biểu tượng micro để dịch theo ngữ cảnh cuộc họp, và nhấn biểu tượng loa để nghe phát âm.' }
     },
     {
       selector: '#pause',
@@ -1358,167 +1271,9 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' && tutIdx > 0) $('tutPrev').click();
 });
 
-/* ---------- 아이트래킹 ---------- */
-let mode = null;
-let calibrated = false, calibrating = false, starting = false;
-let sx = null, sy = null, mx = null, my = null, last = 0, current = null, spent = 0, fired = null;
-
-const eyeOn = () => $('toggle').getAttribute('aria-checked') === 'true';
-const active_ = () => !calibrating && $('langModal').hidden && $('tutLayer').hidden && ((state === 'meeting' && eyeOn() && !paused && $('dim').hidden && $('minutes').hidden) || (state === 'setup' && mode));
-
-addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-setInterval(() => {
-  if (mode === 'mouse' && mx !== null && active_()) watch(mx, my);
-  if (!active_()) $('dot').hidden = true;
-}, 50);
-
-function onGaze(data){
-  if (!data || mode !== 'camera' || !active_()) return;
-  sx = sx === null ? data.x : sx * .85 + data.x * .15;
-  sy = sy === null ? data.y : sy * .85 + data.y * .15;
-  $('dot').hidden = false;
-  $('dot').style.transform = `translate(${sx}px,${sy}px)`;
-  watch(sx, sy);
-}
-
-function watch(x, y){
-  const now = performance.now(), dt = Math.min(now - last, 100);
-  last = now;
-  const targets = state === 'setup' ? [['testArea', '.w']] : [['viewer', '.w'], ['capList', '.term']];
-  let best = null, min = 30;
-  for (const [box, selector] of targets){
-    const area = $(box).getBoundingClientRect();
-    if (x < area.left || x > area.right || y < area.top || y > area.bottom) continue;
-    for (const w of $(box).querySelectorAll(selector)){
-      const r = w.getBoundingClientRect();
-      if (r.bottom < area.top || r.top > area.bottom) continue;
-      const d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
-      if (d < min){ min = d; best = w; }
-    }
-  }
-  if (best !== current){
-    spent -= dt * 2;
-    if (spent <= 0){ current = best; spent = 0; fired = null; }
-    return;
-  }
-  if (!current || current === fired) return;
-  spent += dt;
-  if (spent < DWELL) return;
-  fired = current;
-  if (state === 'setup'){ current.classList.add('hit'); return; }
-  gazeWord(current);
-}
-
-async function startCamera(){
-  if (!window.webgazer) throw new Error('라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
-  if (location.protocol !== 'https:' && location.hostname !== 'localhost')
-    throw new Error('주소가 localhost 또는 https여야 합니다. (127.0.0.1은 localhost로 바꿔 주세요)');
-  try {
-    const test = await navigator.mediaDevices.getUserMedia({ video: true });
-    test.getTracks().forEach(t => t.stop());
-  } catch (e) {
-    throw new Error(t('카메라를 열 수 없습니다. 권한과 다른 앱 사용 여부를 확인하세요.') + ' (' + e.name + ')');
-  }
-  webgazer.params.faceMeshSolutionPath = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619';
-  webgazer.saveDataAcrossSessions(false);
-  webgazer.setGazeListener(onGaze);
-  await webgazer.begin();
-  webgazer.removeMouseEventListeners();
-  webgazer.showPredictionPoints(false);
-}
-
-function calibrate(){
-  return new Promise(done => {
-    calibrating = true;
-    webgazer.clearData();
-    webgazer.showVideoPreview(true);
-    const cover = el('div'); cover.id = 'calCover';
-    cover.append(el('p', t('빨간 점을 바라보면서 초록색이 될 때까지 5번씩 클릭하세요. 머리는 움직이지 마세요.'), 'keep'));
-    document.body.append(cover);
-    const points = [[8,10],[50,10],[92,10],[8,50],[92,50],[8,90],[50,90],[92,90],[50,50]];
-    let i = 0;
-    (function next(){
-      if (i === points.length){
-        cover.remove(); webgazer.showVideoPreview(false);
-        calibrating = false; calibrated = true; sx = sy = null;
-        return done();
-      }
-      const [px, py] = points[i++], b = el('button', '', 'cal');
-      b.style.left = px + 'vw'; b.style.top = py + 'vh';
-      b.setAttribute('aria-label', '보정 점');
-      let n = 0;
-      b.onclick = e => {
-        e.stopPropagation();
-        webgazer.recordScreenPosition(e.clientX, e.clientY, 'click');
-        b.style.background = `hsl(${++n * 28},75%,50%)`;
-        if (n === 5){ b.remove(); next(); }
-      };
-      document.body.append(b);
-    })();
-  });
-}
-
-async function prepareTracking(){
-  if (starting) return false;
-  if ($('useMouse').checked){ mode = 'mouse'; return true; }
-  if (mode === 'camera' && calibrated) return true;
-  starting = true;
-  try {
-    if (!mode || mode === 'mouse'){ await startCamera(); mode = 'camera'; }
-    await calibrate();
-    return true;
-  } catch (err) {
-    alert(t(err.message));
-    return false;
-  } finally { starting = false; }
-}
-
-$('useMouse').onchange = e => {
-  if (!e.target.checked && mode === 'mouse') mode = null;
-};
-
-$('testStart').onclick = async () => {
-  const isMouse = $('useMouse').checked;
-  if (!isMouse) setLang($('language').value);
-
-  $('testArea').replaceChildren(
-    el('span', isMouse ? '카메라를 준비하는 중...' : t('카메라를 준비하는 중...'), 'keep')
-  );
-  calibrated = false;
-
-  if (!await prepareTracking()){
-    $('testArea').replaceChildren(
-      el('span', isMouse ? '테스트 화면' : t('테스트 화면'), 'keep')
-    );
-    return;
-  }
-
-  const words = el('div');
-  words.style.cssText = 'display:flex;flex-direction:column;gap:70px;font-size:28px';
-  for (const w of ['프로토타입', '회의 자료', '취합']){
-    const s = el('span', w, 'w keep'); words.append(s);
-  }
-
-  const guide = isMouse
-    ? '단어를 1.5초 바라보면 노랗게 바뀝니다'
-    : t('단어를 1.5초 바라보면 노랗게 바뀝니다');
-
-  $('testArea').replaceChildren(el('small', guide, 'keep'), words);
-};
-
-$('toggle').onclick = async () => {
-  if (eyeOn()){
-    $('toggle').setAttribute('aria-checked', 'false');
-    idle(); closeTip();
-    return;
-  }
-  if (!await prepareTracking()) return;
-  $('toggle').setAttribute('aria-checked', 'true');
-};
-
 /* ---------- 회의 진행 ---------- */
 function tick(){
-  if (paused || calibrating) return;
+  if (paused) return;
   seconds++;
   $('time').textContent = clock();
 }
@@ -1529,7 +1284,7 @@ $('begin').onclick = () => {
   $('title').textContent = ($('project').value || t('프로젝트 001')) + ' / ' + ($('meet').value || t('회의 001'));
   const d = new Date();
   $('date').textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}`;
-  seconds = 0; paused = false; log = []; aiSummary = { decided: [], open: [] }; micBlocked = false; docs = []; active = 0; current = null; spent = 0;
+  seconds = 0; paused = false; log = []; aiSummary = { decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
   show('meeting');
   $('capList').innerHTML = '<div style="color:#999">지난 발화</div><div id="interim"></div>';
   $('flow').textContent = t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다');
@@ -1537,7 +1292,7 @@ $('begin').onclick = () => {
   makeTranslator(); renderLog(); renderSummary();
   viFirst = lang !== 'ko'; setLabels(); $('src').value = '';
   setMicUI(false);
-  renderDocs(); idle(); translate();
+  renderDocs(); translate();
   timer = setInterval(tick, 1000);
   startListening();
   setTimeout(() => startTutorial('meeting'), 380);
@@ -1558,11 +1313,6 @@ $('finish').onclick = () => {
   endTutorial();
   if (recog) recog.stop();
   speechSynthesis.cancel();
-  if (mode === 'camera'){
-    webgazer.pause();
-    const v = document.getElementById('webgazerVideoFeed');
-    if (v && v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());
-  }
   $('dim').hidden = true;
   renderSummary();
   $('nWords').textContent = looked.size + t('개');
