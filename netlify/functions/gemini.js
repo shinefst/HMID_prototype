@@ -18,7 +18,24 @@ exports.handler = async (event) => {
   } else if (type === 'question') {
     prompt = `외국인 팀원이 회의 중 "${payload.word}"라는 단어를 이해하지 못해 질문하려 합니다. (문맥: "${payload.context || ''}")\n반드시 아래 JSON 형식으로만 응답하세요.\n{\n  "ko": "자연스러운 한국어 질문 1문장 (예: OOO은 어떤 의미인가요?)",\n  "translated": "위 질문의 ${langName} 번역",\n  "pron": "위 한국어 질문의 로마자(${langName} 화자가 읽기 쉬운) 발음"\n}`;
   } else if (type === 'translate') {
-    prompt = `다음 문장을 ${payload.from}에서 ${payload.to}로 자연스럽게 번역하세요.\n문장: "${payload.text}"\n반드시 아래 JSON 형식으로만 응답하세요.\n{\n  "result": "번역된 문장",\n  "pron": "도착 언어가 한국어일 때만 로마자 발음 표기, 아니면 빈 문자열"\n}`;
+    prompt = `당신은 다국어 팀 프로젝트 회의의 실시간 통역 도우미입니다.
+아래 [회의 맥락]을 참고하여 [번역할 문장]을 ${payload.from}에서 ${payload.to}로 자연스럽게 번역하세요.
+
+[번역 규칙]
+1. [회의 맥락]에 등장한 주제, 전공·실무 용어, 동음이의어(예: 취합, 자료, 시안, 공유 등)를 문맥에 가장 어울리는 표현으로 번역하세요.
+2. 팀플 회의에서 팀원에게 바로 말하기 자연스러운 정중한 구어체(한국어인 경우 해요체)로 번역하세요.
+3. 회의 내용을 임의로 덧붙이지 말고, [번역할 문장]의 의도만 정확히 옮기세요.
+4. 반드시 아래 JSON 형식으로만 응답하세요.
+{
+  "result": "번역된 문장",
+  "pron": "도착 언어(${payload.to})가 한국어일 때만 로마자 발음 표기, 한국어가 아니면 빈 문자열"
+}
+
+[회의 맥락]
+${payload.context || '(아직 기록된 회의 내용 없음)'}
+
+[번역할 문장]
+"${payload.text}"`;
   } else {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid type' }) };
   }

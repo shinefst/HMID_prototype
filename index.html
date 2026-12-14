@@ -1011,6 +1011,33 @@ $('saveLog').onclick = $('saveEnd').onclick = saveLog;
 /* ---------- 4. 하단 번역기 (Gemini + 아이콘 버튼) ---------- */
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 let transTimer;
+
+function getMeetingContext(){
+  const parts = [];
+  const title = $('title').textContent.trim();
+  if (title) parts.push(`회의명: ${title}`);
+
+  const flowText = $('flow').textContent.trim();
+  if (flowText && !flowText.includes(t('말씀하시면 여기에 표시됩니다'))){
+    parts.push(flowText);
+  }
+
+  const decided = aiSummary.decided.slice(-3).map(i => `${i.title}: ${i.text}`).join(' / ');
+  const open = aiSummary.open.slice(-3).map(i => `${i.title}: ${i.text}`).join(' / ');
+  if (decided) parts.push(`결정 사항: ${decided}`);
+  if (open) parts.push(`논의 중: ${open}`);
+
+  const recent = log.slice(-8).map(i => i.text).join(' | ');
+  if (recent) parts.push(`최근 대화: ${recent}`);
+
+  if (docs.length && docs[active]?.node){
+    const docText = docs[active].node.textContent.replace(/\s+/g, ' ').trim().slice(0, 250);
+    if (docText) parts.push(`열람 중인 자료: ${docText}`);
+  }
+
+  return parts.join('\n');
+}
+
 function translate(){
   const text = $('src').value.trim();
   $('clear').hidden = !text;
@@ -1031,8 +1058,9 @@ function translate(){
   transTimer = setTimeout(async () => {
     const from = viFirst ? LANGS[other()].name : '한국어';
     const to = viFirst ? '한국어' : LANGS[other()].name;
+    const context = getMeetingContext();
     try {
-      const data = await askGemini('translate', { text, from, to, lang });
+      const data = await askGemini('translate', { text, from, to, lang, context });
       if ($('src').value.trim() !== text) return;
       $('result').textContent = data.result;
       $('result').className = '';
@@ -1044,6 +1072,7 @@ function translate(){
     }
   }, 500);
 }
+
 $('src').oninput = translate;
 $('clear').onclick = () => { $('src').value = ''; translate(); };
 function setLabels(){
@@ -1506,7 +1535,7 @@ $('begin').onclick = () => {
   $('flow').textContent = t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다');
   $('time').textContent = '00:00';
   makeTranslator(); renderLog(); renderSummary();
-  viFirst = true; setLabels(); $('src').value = '';
+  viFirst = lang !== 'ko'; setLabels(); $('src').value = '';
   setMicUI(false);
   renderDocs(); idle(); translate();
   timer = setInterval(tick, 1000);
