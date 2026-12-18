@@ -4,7 +4,7 @@ require('dotenv').config();
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '4mb' }));
 app.use(express.static('.'));
 
 const API_KEY = process.env.BAZE_API_KEY || process.env.GEMINI_API_KEY;
@@ -13,7 +13,7 @@ const MODEL = 'gemini-3.8-flash';
 
 app.post('/api/gemini', async (req, res) => {
   const { type, payload } = req.body;
-  const langName = { ko: '한국어', en: 'English', vi: 'Tiếng Việt' }[payload.lang] || '한국어';
+  const langName = { ko: '한국어', en: 'English', vi: 'Tiếng Việt' }[payload?.lang] || '한국어';
 
   let prompt = '';
 
@@ -81,12 +81,40 @@ ${payload.context || '(아직 기록된 회의 내용 없음)'}
 
 [번역할 문장]
 "${payload.text}"`;
+  } else if (type === 'image_translate') {
+    if (!payload?.image) {
+      return res.status(400).json({ error: 'Missing image' });
+    }
+    prompt = `당신은 다국어 팀 프로젝트 회의 도우미입니다.
+첨부된 이미지(회의 자료에서 사용자가 드래그해 선택한 영역) 안의 텍스트를 정확히 읽고, 아래 [회의 맥락]을 참고해 사용자 언어(${langName})로 결과를 작성하세요.
+
+[규칙]
+1. 이미지 안의 텍스트가 ${langName}가 아닌 다른 언어라면, [회의 맥락]에 맞게 자연스러운 ${langName}로 번역하세요. (mode: "translate")
+2. 이미지 안의 텍스트가 이미 ${langName}라면, 그 내용을 ${langName}로 알기 쉽게 1~2문장으로 핵심 풀이하세요. 어려운 전문 용어나 외래어는 쉬운 표현으로 풀어 설명하세요. (mode: "explain")
+3. 이미지에 읽을 수 있는 텍스트가 없다면 text와 result를 빈 문자열로 응답하세요.
+4. 반드시 아래 JSON 형식으로만 응답하세요.
+{
+  "text": "이미지에서 읽은 원문 텍스트",
+  "result": "${langName} 번역 또는 쉬운 풀이",
+  "pron": "mode가 translate이고 사용자 언어(${langName})가 한국어가 아닐 때 원문이 한국어라면 로마자 발음, 아니면 빈 문자열",
+  "mode": "translate 또는 explain"
+}
+
+[회의 맥락]
+${payload.context || '(아직 기록된 회의 내용 없음)'}`;
   } else {
     return res.status(400).json({ error: 'Invalid type' });
   }
 
   const fastTypes = ['word_info', 'translate', 'explain'];
   const primaryModel = fastTypes.includes(type) ? 'gemini-3.5-flash-lite' : MODEL;
+
+  const userContent = type === 'image_translate'
+    ? [
+        { type: 'text', text: prompt },
+        { type: 'image_url', image_url: { url: payload.image } }
+      ]
+    : prompt;
 
   const callGateway = (modelName) => fetch(`${BASE_URL}/chat/completions`, {
     method: 'POST',
@@ -98,7 +126,7 @@ ${payload.context || '(아직 기록된 회의 내용 없음)'}
       model: modelName,
       messages: [
         { role: 'system', content: 'Reply with valid JSON only.' },
-        { role: 'user', content: prompt }
+        { role: 'user', content: userContent }
       ],
       temperature: 0.2,
       max_tokens: 2048

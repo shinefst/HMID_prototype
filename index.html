@@ -136,13 +136,23 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .band{margin:25px -25px 0;background:#c97474;color:#fff;padding:6px 25px;font-size:11px;font-weight:700}
 #doc h3{font-size:18px;color:#132b35;margin:12px 0}
 #doc pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:2.4;margin:0;padding-top:16px}
-#doc img{width:100%;display:block}
+.img-wrap{position:relative;margin:0 -25px;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.img-wrap img{width:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 .pdf{position:relative;margin:0 -25px 10px;user-select:none;-webkit-user-select:none;cursor:text}
+.pdf.pdf-scan{cursor:crosshair}
 .pdf canvas{display:block;width:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
 .pdf .w{position:absolute;white-space:pre;color:transparent;line-height:1;overflow:hidden;border-radius:3px}
 .w{cursor:pointer}
 .w.hit{background:rgba(255,232,120,.85);border-radius:3px}
 .pdf .w.hit{background:rgba(255,232,120,.6)}
+#cropBox{
+  position:fixed;
+  z-index:15;
+  border:2px dashed var(--primary);
+  background:rgba(79,107,237,.16);
+  border-radius:6px;
+  pointer-events:none;
+}
 #caps{position:absolute;left:665px;top:0;bottom:0;right:0;border-left:1px solid var(--border)}
 #caps .head{position:absolute;left:16px;top:12px;right:96px;white-space:nowrap}
 #capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow:auto;padding-right:16px;user-select:text;-webkit-user-select:text}
@@ -505,6 +515,9 @@ button:not(:disabled):active{transform:scale(.97)}
   </section>
 </div>
 
+<!-- 이미지 영역 선택 박스 -->
+<div id="cropBox" hidden></div>
+
 <!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
 <div id="vocabModal" hidden><div>
   <div class="vocab-head">
@@ -603,6 +616,7 @@ const UI = {
   "단어": ["Word", "Từ"],
   "드래그 번역": ["Selection", "Dịch bôi đen"],
   "드래그 풀이": ["Explanation", "Giải thích"],
+  "이미지 번역": ["Image", "Dịch ảnh"],
   "번역기": ["Translator", "Trình dịch"],
   "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"],
   "자료": ["Material", "Tài liệu"],
@@ -656,7 +670,11 @@ const UI = {
   "질문을 추천받는 중...": ["Suggesting a question...", "Đang tạo gợi ý câu hỏi..."],
   "질문을 생성하지 못했습니다.": ["Could not generate a question.", "Không tạo được câu hỏi."],
   "번역 중...": ["Translating...", "Đang dịch..."],
-  "번역에 실패했습니다.": ["Translation failed.", "Dịch thất bại."]
+  "번역에 실패했습니다.": ["Translation failed.", "Dịch thất bại."],
+  "영역 분석 중...": ["Analyzing area...", "Đang phân tích vùng chọn..."],
+  "이미지에서 텍스트를 읽는 중...": ["Reading text from image...", "Đang đọc văn bản từ ảnh..."],
+  "선택한 영역에서 텍스트를 찾지 못했습니다.": ["No readable text found in the selected area.", "Không tìm thấy văn bản trong vùng đã chọn."],
+  "이미지 번역에 실패했습니다.": ["Failed to translate image.", "Dịch ảnh thất bại."]
 };
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
@@ -746,6 +764,7 @@ function fit(){
 }
 addEventListener('resize', () => {
   fit();
+  closeTip();
   if (!$('tutLayer').hidden) renderTutorialStep();
 });
 fit();
@@ -766,7 +785,7 @@ function el(tag, text, cls){
 
 /* ---------- 단어장 (회의 중 & 회의 종료 후 확인/저장) ---------- */
 let vocab = [];
-const KIND_LABEL = { word: '단어', phrase: '드래그 번역', explain: '드래그 풀이', translator: '번역기' };
+const KIND_LABEL = { word: '단어', phrase: '드래그 번역', explain: '드래그 풀이', image: '이미지 번역', translator: '번역기' };
 
 function saveVocabItem({ source, translated, detail = '', kind = 'word' }){
   const src = (source || '').replace(/\s+/g, ' ').trim();
@@ -852,7 +871,7 @@ function saveVocabFile(){
     return parts.join('\r\n');
   }).join('\r\n\r\n');
   const a = el('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + header + (lines || t('아직 저장된 번역이 없습니다.'))], { type: 'text/plain' }));
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + header + (lines || t('아직 저장된 번역이 없습니다.'))], { type: 'text/plain;charset=utf-8' }));
   a.download = '단어장.txt';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -887,7 +906,13 @@ function wrapWords(root){
 async function fileDoc(file){
   const d = el('div');
   if (file.type.startsWith('image/')){
-    const img = el('img'); img.src = URL.createObjectURL(file); img.alt = file.name; d.append(img);
+    const wrap = el('div', undefined, 'img-wrap');
+    const img = el('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    img.draggable = false;
+    wrap.append(img);
+    d.append(wrap);
   } else if (/\.pdf$/i.test(file.name)){
     if (!window.pdfjsLib) throw new Error('PDF 라이브러리를 불러오지 못했습니다.');
     const cdn = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
@@ -903,6 +928,7 @@ async function fileDoc(file){
       canvas.width = view.width * 2; canvas.height = view.height * 2;
       await page.render({ canvasContext: canvas.getContext('2d'), viewport: page.getViewport({ scale: scale * 2 }) }).promise;
       wrap.append(canvas);
+      let wordCount = 0;
       for (const item of (await page.getTextContent()).items){
         if (!item.str.trim()) continue;
         const tx = pdfjsLib.Util.transform(view.transform, item.transform);
@@ -919,8 +945,10 @@ async function fileDoc(file){
           const wPx = Math.max(8, measure.measureText(word).width * ratio);
           span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${wPx}px;height:${h * 1.25}px;font-size:${h}px`;
           wrap.append(span);
+          wordCount++;
         }
       }
+      if (!wordCount) wrap.classList.add('pdf-scan');
       d.append(wrap);
     }
   } else {
@@ -987,7 +1015,7 @@ function fetchWordInfo(word, context){
   return req;
 }
 
-/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역/풀이 말풍선 (Gemini) ---------- */
+/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역/풀이 + 이미지 영역 번역 ---------- */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 let log = [], minutes = null, interim = '', micBlocked = false, translator = Promise.resolve(null);
 let justDragged = false;
@@ -1068,8 +1096,9 @@ $('viewer').addEventListener('click', e => {
   tip(word);
 });
 
-/* --- PDF 전용 드래그 선택 (absolute 단어 레이어 안정 지원) --- */
+/* --- PDF 텍스트 드래그 & 이미지/스캔 PDF 사각형 영역 드래그 --- */
 let pdfDrag = null;
+let imgDrag = null;
 
 function getPdfWordsOrdered(pdfEl){
   const items = [...pdfEl.querySelectorAll('.w')].map(el => ({ el, r: el.getBoundingClientRect() }));
@@ -1113,8 +1142,69 @@ function selectPdfRange(items, x1, y1, x2, y2){
   return items.slice(from, to + 1).map(i => i.el);
 }
 
+function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+function cropMediaToDataURL(mediaEl, selRect){
+  const r = mediaEl.getBoundingClientRect();
+  const natW = mediaEl.naturalWidth || mediaEl.width;
+  const natH = mediaEl.naturalHeight || mediaEl.height;
+  if (!natW || !natH || !r.width || !r.height) return null;
+
+  const scaleX = natW / r.width;
+  const scaleY = natH / r.height;
+  const pad = 4;
+
+  const sx = clamp(Math.floor((selRect.left - r.left) * scaleX) - pad, 0, natW - 1);
+  const sy = clamp(Math.floor((selRect.top - r.top) * scaleY) - pad, 0, natH - 1);
+  const ex = clamp(Math.ceil((selRect.right - r.left) * scaleX) + pad, sx + 1, natW);
+  const ey = clamp(Math.ceil((selRect.bottom - r.top) * scaleY) + pad, sy + 1, natH);
+  const sw = ex - sx;
+  const sh = ey - sy;
+  if (sw < 6 || sh < 6) return null;
+
+  const maxSide = 1024;
+  const shrink = Math.min(1, maxSide / Math.max(sw, sh));
+  const outW = Math.max(1, Math.round(sw * shrink));
+  const outH = Math.max(1, Math.round(sh * shrink));
+
+  const c = document.createElement('canvas');
+  c.width = outW;
+  c.height = outH;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, outW, outH);
+  ctx.drawImage(mediaEl, sx, sy, sw, sh, 0, 0, outW, outH);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
 $('viewer').addEventListener('mousedown', e => {
   if (state !== 'meeting' || e.button !== 0) return;
+
+  // 1) 이미지 자료 또는 텍스트 없는 스캔 PDF → 사각형 영역 드래그
+  const imgWrap = e.target.closest('.img-wrap');
+  const scanPdf = e.target.closest('.pdf.pdf-scan');
+  if (imgWrap || scanPdf){
+    const mediaEl = imgWrap ? imgWrap.querySelector('img') : scanPdf.querySelector('canvas');
+    if (!mediaEl) return;
+    const mediaRect = mediaEl.getBoundingClientRect();
+    const viewRect = $('viewer').getBoundingClientRect();
+    const bounds = {
+      left: Math.max(mediaRect.left, viewRect.left),
+      top: Math.max(mediaRect.top, viewRect.top),
+      right: Math.min(mediaRect.right, viewRect.right),
+      bottom: Math.min(mediaRect.bottom, viewRect.bottom)
+    };
+    if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
+
+    e.preventDefault();
+    closeTip();
+    const startX = clamp(e.clientX, bounds.left, bounds.right);
+    const startY = clamp(e.clientY, bounds.top, bounds.bottom);
+    imgDrag = { mediaEl, bounds, startX, startY, rect: null, moved: false };
+    return;
+  }
+
+  // 2) 텍스트 레이어가 있는 일반 PDF → 단어 범위 드래그
   const pdfEl = e.target.closest('.pdf');
   if (!pdfEl) return;
   const items = getPdfWordsOrdered(pdfEl);
@@ -1124,6 +1214,26 @@ $('viewer').addEventListener('mousedown', e => {
 });
 
 document.addEventListener('mousemove', e => {
+  if (imgDrag){
+    const cx = clamp(e.clientX, imgDrag.bounds.left, imgDrag.bounds.right);
+    const cy = clamp(e.clientY, imgDrag.bounds.top, imgDrag.bounds.bottom);
+    const left = Math.min(imgDrag.startX, cx);
+    const top = Math.min(imgDrag.startY, cy);
+    const width = Math.abs(cx - imgDrag.startX);
+    const height = Math.abs(cy - imgDrag.startY);
+    if (!imgDrag.moved && Math.hypot(width, height) >= 8) imgDrag.moved = true;
+    if (!imgDrag.moved) return;
+
+    imgDrag.rect = { left, top, right: left + width, bottom: top + height, width, height };
+    const box = $('cropBox');
+    box.hidden = false;
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+    box.style.width = width + 'px';
+    box.style.height = height + 'px';
+    return;
+  }
+
   if (!pdfDrag) return;
   if (!pdfDrag.moved && Math.hypot(e.clientX - pdfDrag.startX, e.clientY - pdfDrag.startY) >= 6){
     pdfDrag.moved = true;
@@ -1138,8 +1248,26 @@ document.addEventListener('mousemove', e => {
   pdfDrag.selected = nextSel;
 });
 
-// 여러 단어·문장 드래그 번역/풀이 (PDF + 텍스트 자료 + 자막 공통)
+// 여러 단어·문장 드래그 번역/풀이 + 이미지 영역 번역 (공통 mouseup)
 document.addEventListener('mouseup', e => {
+  if (imgDrag){
+    const drag = imgDrag;
+    imgDrag = null;
+    if (drag.moved && drag.rect && drag.rect.width >= 12 && drag.rect.height >= 12){
+      justDragged = true;
+      setTimeout(() => { justDragged = false; }, 160);
+      const dataUrl = cropMediaToDataURL(drag.mediaEl, drag.rect);
+      if (dataUrl){
+        tipImage(dataUrl, drag.rect);
+      } else {
+        $('cropBox').hidden = true;
+      }
+    } else {
+      $('cropBox').hidden = true;
+    }
+    return;
+  }
+
   if (pdfDrag){
     const drag = pdfDrag;
     pdfDrag = null;
@@ -1182,7 +1310,7 @@ document.addEventListener('mouseup', e => {
   const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
   const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
   const area = commonEl?.closest('#viewer, #capList') || anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
-  if (!area || area.querySelector('.pdf') && commonEl?.closest('.pdf')) return;
+  if (!area || (area.querySelector('.pdf') && commonEl?.closest('.pdf'))) return;
 
   let rect = range.getBoundingClientRect();
   if (!rect || (!rect.width && !rect.height)){
@@ -1207,7 +1335,7 @@ document.addEventListener('mouseup', e => {
 
 // 커서가 단어에 닿자마자 백그라운드에서 미리 뜻 요청 시작 (클릭 지연 최소화)
 $('work').addEventListener('mouseover', e => {
-  if (pdfDrag?.moved) return;
+  if (pdfDrag?.moved || imgDrag?.moved) return;
   const term = e.target.closest('#viewer .w, #capList .term');
   if (!term || state !== 'meeting') return;
   const word = term.dataset.word || term.textContent.trim();
@@ -1277,6 +1405,7 @@ function makeQuestionButton(word, context, anchor){
 }
 
 function tip(term){
+  $('cropBox').hidden = true;
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
@@ -1285,6 +1414,7 @@ function tip(term){
 
 async function tipWord(word, context, anchor, keepHit = false){
   const seq = ++tipSeq;
+  $('cropBox').hidden = true;
   if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
   const cacheKey = `${word}_${lang}`;
   const box = $('tip');
@@ -1330,6 +1460,7 @@ async function tipWord(word, context, anchor, keepHit = false){
 
 async function tipPhrase(phrase, context, rect, keepHit = false){
   const seq = ++tipSeq;
+  $('cropBox').hidden = true;
   if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
   const box = $('tip');
   const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
@@ -1382,6 +1513,62 @@ async function tipPhrase(phrase, context, rect, keepHit = false){
   tipTimer = setTimeout(closeTip, 9000);
 }
 
+async function tipImage(dataUrl, rect){
+  const seq = ++tipSeq;
+  document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  const box = $('tip');
+  box.replaceChildren(el('b', t('영역 분석 중...')), el('div', t('이미지에서 텍스트를 읽는 중...'), 'sub'));
+  box.hidden = false;
+  positionTip(rect);
+
+  clearTimeout(tipTimer);
+
+  try {
+    const data = await askGemini('image_translate', {
+      image: dataUrl,
+      lang,
+      context: getMeetingContext()
+    });
+    if (seq !== tipSeq) return;
+
+    const srcText = (data.text || '').replace(/\s+/g, ' ').trim();
+    const output = (data.result || '').trim();
+
+    if (!srcText && !output){
+      box.replaceChildren(el('b', t('이미지 번역')), el('div', t('선택한 영역에서 텍스트를 찾지 못했습니다.'), 'sub'));
+      positionTip(rect);
+      tipTimer = setTimeout(closeTip, 4000);
+      return;
+    }
+
+    const displaySrc = srcText.length > 60 ? srcText.slice(0, 60) + '…' : (srcText || t('이미지 번역'));
+    if (srcText && output){
+      saveVocabItem({
+        source: srcText,
+        translated: output,
+        detail: data.pron || '',
+        kind: 'image'
+      });
+    }
+
+    const nodes = [
+      el('b', displaySrc),
+      el('div', output || t('이미지 번역에 실패했습니다.'))
+    ];
+    if (data.pron) nodes.push(el('div', data.pron, 'sub'));
+    if (srcText) nodes.push(makeQuestionButton(srcText, srcText, rect));
+
+    box.replaceChildren(...nodes);
+    positionTip(rect);
+  } catch (err) {
+    if (seq !== tipSeq) return;
+    console.error('이미지 영역 번역 오류:', err);
+    box.replaceChildren(el('b', t('이미지 번역')), el('div', t('이미지 번역에 실패했습니다.')));
+    positionTip(rect);
+  }
+  tipTimer = setTimeout(closeTip, 9500);
+}
+
 $('tip').addEventListener('mouseenter', () => clearTimeout(tipTimer));
 $('tip').addEventListener('mouseleave', () => {
   if (!$('tip').hidden) tipTimer = setTimeout(closeTip, 4500);
@@ -1390,6 +1577,7 @@ $('tip').addEventListener('mouseleave', () => {
 function closeTip(){
   clearTimeout(tipTimer);
   $('tip').hidden = true;
+  $('cropBox').hidden = true;
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
 }
 addEventListener('click', e => {
@@ -1456,7 +1644,6 @@ function sliceAfterNonSpace(str, count){
     if (!/\s/.test(str[i])) seen++;
     if (seen === count){
       let next = i + 1;
-      // 음성 인식 수정으로 단어 중간에 걸친 경우 다음 공백 경계로 보정
       if (next < str.length && !/\s/.test(str[next]) && !/\s/.test(str[i])){
         const spaceIdx = str.indexOf(' ', next);
         if (spaceIdx !== -1 && spaceIdx - next <= 4) next = spaceIdx + 1;
@@ -1782,9 +1969,9 @@ const TUT_SCENES = {
     {
       selector: '#begin',
       prefer: 'top',
-      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그 번역·풀이, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
-      en: { title: 'Start Meeting', desc: 'Click to enter the meeting with auto-split captions, drag-to-translate, vocabulary book, and AI summary.' },
-      vi: { title: 'Bắt đầu cuộc họp', desc: 'Nhấn để vào phòng họp với phụ đề tự tách câu, dịch bôi đen, sổ từ vựng và tóm tắt AI.' }
+      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그·이미지 번역, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
+      en: { title: 'Start Meeting', desc: 'Click to enter the meeting with auto-split captions, text/image drag translation, vocabulary book, and AI summary.' },
+      vi: { title: 'Bắt đầu cuộc họp', desc: 'Nhấn để vào phòng họp với phụ đề tự tách câu, dịch văn bản/hình ảnh, sổ từ vựng và tóm tắt AI.' }
     },
     TUT_HELP_STEP
   ],
@@ -1806,16 +1993,16 @@ const TUT_SCENES = {
     {
       selector: '#openVocab',
       prefer: 'right',
-      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장 드래그, 번역기로 확인한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
-      en: { title: 'Personal Vocabulary', desc: 'Words and sentences you click, drag, or translate are saved automatically. Review or export them anytime, even after the meeting.' },
-      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ và câu bạn nhấn, bôi đen hoặc dịch sẽ tự động lưu lại. Bạn có thể xem lại và xuất tệp trong lẫn sau cuộc họp.' }
+      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장·이미지 드래그, 번역기로 확인한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
+      en: { title: 'Personal Vocabulary', desc: 'Words, sentences, and image regions you translate are saved automatically. Review or export them anytime, even after the meeting.' },
+      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ, câu và vùng ảnh bạn đã dịch sẽ tự động lưu lại. Bạn có thể xem lại và xuất tệp trong lẫn sau cuộc họp.' }
     },
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가 & 자료 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. PDF·텍스트 자료 속 단어를 클릭하거나 문장을 드래그해 바로 확인해 보세요.' },
-      en: { title: 'Add & Translate Materials', desc: 'Upload a PDF, image, or text file alongside captions. Click any word or drag a sentence inside PDF/text documents to translate it.' },
-      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản để xem cạnh phụ đề. Nhấn vào từ hoặc bôi đen câu trong PDF/văn bản để dịch ngay.' }
+      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. 문장을 드래그하거나 이미지 위에서 사각형으로 영역을 지정해 바로 번역·풀이해 보세요.' },
+      en: { title: 'Add & Translate Materials', desc: 'Upload PDF, image, or text files alongside captions. Drag text or draw a box over an image/scanned PDF to translate it instantly.' },
+      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản cạnh phụ đề. Bôi đen chữ hoặc kéo khung vuông trên ảnh để dịch và giải thích ngay.' }
     },
     {
       selector: '#caps',
