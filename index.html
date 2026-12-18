@@ -223,8 +223,11 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 /* 단어장 모달 (회의 중 & 종료 화면 공통) */
 #vocabModal{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:35;display:flex;align-items:center;justify-content:center;padding:20px}
 #vocabModal>div{width:720px;max-width:100%;height:560px;max-height:90vh;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.2);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
-.vocab-head{display:flex;align-items:center;justify-content:space-between}
-.vocab-head .sub{font-size:13px;font-weight:600}
+.vocab-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vocab-title{display:inline-flex;align-items:center;gap:8px}
+#vocabTotal{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--primary-soft);color:#2d47b8;font-size:12.5px;font-weight:700}
+#closeVocab{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+#closeVocab:hover{background:#edf1f8;color:var(--text)}
 #vocabList{flex:1;overflow:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 4px 12px 0;display:flex;flex-direction:column;gap:10px}
 .vocab-item{position:relative;padding:12px 34px 12px 14px;border:1px solid var(--border);border-radius:12px;background:#fafbfe}
 .vocab-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:var(--muted)}
@@ -234,9 +237,9 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .vocab-def{font-size:12.5px;color:#556078;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
 .vocab-del{position:absolute;right:10px;top:10px;border:0;background:none;color:var(--muted);font-size:18px;width:24px;height:24px;padding:0;border-radius:6px;line-height:1}
 .vocab-del:hover{background:#edf1f8;color:#e5484d}
-#vocabModal .modal-foot button{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8;margin-right:6px}
+#vocabModal .modal-foot{display:flex;align-items:center;justify-content:flex-end}
+#vocabModal .modal-foot button{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
 #vocabModal .modal-foot button:hover{background:var(--primary-soft-hover)}
-#closeVocab{background:#f3f5fa!important;border-color:var(--border-strong)!important;color:#333d54!important}
 
 /* 진입 시 언어 선택 모달 */
 #langModal{
@@ -521,13 +524,15 @@ button:not(:disabled):active{transform:scale(.97)}
 <!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
 <div id="vocabModal" hidden><div>
   <div class="vocab-head">
-    <b class="big">단어장</b>
-    <span id="vocabTotal" class="sub"></span>
+    <div class="vocab-title">
+      <b class="big">단어장</b>
+      <span id="vocabTotal"></span>
+    </div>
+    <button id="closeVocab" type="button" aria-label="닫기" title="닫기">×</button>
   </div>
   <div id="vocabList"></div>
   <div class="modal-foot">
     <button id="saveVocab">텍스트 파일로 저장</button>
-    <button id="closeVocab">닫기</button>
   </div>
 </div></div>
 
