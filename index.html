@@ -140,7 +140,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .w{cursor:pointer}
 .w.hit{background:rgba(255,232,120,.85);box-shadow:0 0 0 2px rgba(255,232,120,.85);border-radius:3px}
 .pdf .w.hit{background:rgba(255,232,120,.75);box-shadow:none;mix-blend-mode:multiply}
-.pdf-hl{position:absolute;background:rgba(255,232,120,.75);border-radius:4px;pointer-events:none;mix-blend-mode:multiply}
+.pdf-hl,.drag-hl{position:absolute;background:rgba(255,232,120,.75);border-radius:4px;pointer-events:none;mix-blend-mode:multiply}
 #cropBox{
   position:fixed;
   z-index:15;
@@ -151,13 +151,14 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 }
 #caps{position:absolute;left:665px;top:0;bottom:0;right:0;border-left:1px solid var(--border)}
 #caps .head{position:absolute;left:16px;top:12px;right:96px;white-space:nowrap}
-#capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow:auto;padding-right:16px;user-select:text;-webkit-user-select:text}
-#capList ::selection,#viewer ::selection{background:rgba(255,232,120,.75)}
+#capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow-y:auto;overflow-x:hidden;padding-right:16px;user-select:text;-webkit-user-select:text}
+#capList ::selection,#viewer ::selection{background:transparent;color:inherit}
 .old{color:#9aa3b5;font-size:13.5px;line-height:1.4;margin:6px 0 14px}
 .now{font-size:21px;line-height:1.65;margin:0 0 8px;color:#1e2433}
 .now.vi{font-size:18px;line-height:1.55;color:#4a556e}
 .term{font-weight:700;cursor:pointer;border-radius:3px}
 .term.hit,.term.hit:hover{background:rgba(255,232,120,.85);box-shadow:0 0 0 2px rgba(255,232,120,.85)}
+body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shadow:none}
 #tip{position:absolute;z-index:5;width:304px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12.5px;line-height:1.6;color:#232b42;pointer-events:auto}
 #tip b{font-size:16px;display:block;margin-bottom:5px;color:#1b2540;word-break:keep-all;overflow-wrap:anywhere}
 #tip::after{content:"";position:absolute;left:var(--arrow,144px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
@@ -1208,9 +1209,10 @@ $('viewer').addEventListener('click', e => {
   tip(word);
 });
 
-/* --- PDF 텍스트 드래그(연속 하이라이트) & 이미지/스캔 PDF 사각형 영역 드래그 --- */
+/* --- PDF/자막/텍스트 연속 하이라이트 & 이미지/스캔 PDF 사각형 영역 드래그 --- */
 let pdfDrag = null;
 let imgDrag = null;
+let lockDragHl = false;
 
 function getPdfWordsOrdered(pdfEl){
   const items = [...pdfEl.querySelectorAll('.w')].map(el => ({ el, r: el.getBoundingClientRect() }));
@@ -1254,12 +1256,12 @@ function selectPdfRange(items, x1, y1, x2, y2){
   return items.slice(from, to + 1).map(i => i.el);
 }
 
-function clearPdfHighlight(){
-  document.querySelectorAll('.pdf-hl').forEach(n => n.remove());
+function clearDragHighlight(){
+  document.querySelectorAll('.pdf-hl, .drag-hl').forEach(n => n.remove());
 }
 
 function renderPdfHighlight(pdfEl, selected){
-  clearPdfHighlight();
+  clearDragHighlight();
   if (!selected.length) return;
 
   const lines = [];
@@ -1270,14 +1272,14 @@ function renderPdfHighlight(pdfEl, selected){
     const right = left + span.offsetWidth;
     const cy = top + height / 2;
 
-    const last = lines[lines.length - 1];
-    if (last && Math.abs(cy - last.cy) <= Math.max(8, Math.min(height, last.h) * 0.7)){
-      last.left = Math.min(last.left, left);
-      last.right = Math.max(last.right, right);
-      last.top = Math.min(last.top, top);
-      last.bottom = Math.max(last.bottom, top + height);
-      last.cy = (last.top + last.bottom) / 2;
-      last.h = last.bottom - last.top;
+    const line = lines.find(l => Math.abs(cy - l.cy) <= Math.max(8, Math.min(height, l.h) * 0.7));
+    if (line){
+      line.left = Math.min(line.left, left);
+      line.right = Math.max(line.right, right);
+      line.top = Math.min(line.top, top);
+      line.bottom = Math.max(line.bottom, top + height);
+      line.cy = (line.top + line.bottom) / 2;
+      line.h = line.bottom - line.top;
     } else {
       lines.push({ left, right, top, bottom: top + height, cy, h: height });
     }
@@ -1287,6 +1289,99 @@ function renderPdfHighlight(pdfEl, selected){
     const hl = el('div', undefined, 'pdf-hl');
     hl.style.cssText = `left:${line.left - 2}px;top:${line.top}px;width:${line.right - line.left + 4}px;height:${line.bottom - line.top}px`;
     pdfEl.append(hl);
+  }
+}
+
+function getSelectionArea(sel){
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const range = sel.getRangeAt(0);
+  const commonEl = range.commonAncestorContainer.nodeType === 1
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentElement;
+  const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
+  const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
+  const area = commonEl?.closest('#viewer, #capList') || anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
+  if (!area) return null;
+  if (area.id === 'viewer' && area.querySelector('.pdf') && commonEl?.closest('.pdf')) return null;
+  return { area, range, anchorEl };
+}
+
+function getRangeTextRects(range){
+  const root = range.commonAncestorContainer;
+  if (root.nodeType === 3){
+    return [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+  }
+  const rects = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())){
+    const len = node.textContent.length;
+    if (!len) continue;
+    let start, end;
+    if (node === range.startContainer && node === range.endContainer){
+      start = range.startOffset;
+      end = range.endOffset;
+    } else if (node === range.startContainer){
+      start = range.startOffset;
+      end = len;
+    } else if (node === range.endContainer){
+      start = 0;
+      end = range.endOffset;
+    } else {
+      if (range.comparePoint(node, 0) !== 0 || range.comparePoint(node, len) !== 0) continue;
+      start = 0;
+      end = len;
+    }
+    if (start >= end) continue;
+    const sub = document.createRange();
+    sub.setStart(node, start);
+    sub.setEnd(node, end);
+    for (const r of sub.getClientRects()){
+      if (r.width > 0.5 && r.height > 0.5) rects.push(r);
+    }
+  }
+  return rects;
+}
+
+function renderRangeHighlight(area, range){
+  clearDragHighlight();
+  const rects = getRangeTextRects(range);
+  if (!rects.length) return;
+
+  const stageRect = $('meeting').getBoundingClientRect();
+  const k = stageRect.width / 1337 || 1;
+  const areaRect = area.getBoundingClientRect();
+
+  const lines = [];
+  for (const r of rects){
+    const left = (r.left - areaRect.left) / k - area.clientLeft + area.scrollLeft;
+    const top = (r.top - areaRect.top) / k - area.clientTop + area.scrollTop;
+    const width = r.width / k;
+    const height = r.height / k;
+    const right = left + width;
+    const bottom = top + height;
+    const cy = top + height / 2;
+
+    const line = lines.find(l => Math.abs(cy - l.cy) <= Math.max(8, Math.min(height, l.h) * 0.7));
+    if (line){
+      line.left = Math.min(line.left, left);
+      line.right = Math.max(line.right, right);
+      line.top = Math.min(line.top, top);
+      line.bottom = Math.max(line.bottom, bottom);
+      line.cy = (line.top + line.bottom) / 2;
+      line.h = line.bottom - line.top;
+    } else {
+      lines.push({ left, right, top, bottom, cy, h: height });
+    }
+  }
+
+  const maxRight = area.clientWidth + area.scrollLeft;
+  for (const line of lines){
+    const hlLeft = Math.max(0, line.left - 2);
+    const hlRight = Math.min(maxRight, line.right + 2);
+    const hl = el('div', undefined, 'drag-hl');
+    hl.style.cssText = `left:${hlLeft}px;top:${line.top}px;width:${Math.max(4, hlRight - hlLeft)}px;height:${line.bottom - line.top}px`;
+    area.append(hl);
   }
 }
 
@@ -1324,6 +1419,28 @@ function cropMediaToDataURL(mediaEl, selRect){
   ctx.drawImage(mediaEl, sx, sy, sw, sh, 0, 0, outW, outH);
   return c.toDataURL('image/jpeg', 0.85);
 }
+
+$('work').addEventListener('mousedown', e => {
+  if (state !== 'meeting' || e.button !== 0) return;
+  if ($('tip').contains(e.target)) return;
+  document.body.classList.add('dragging');
+  if (e.target.closest('#capList, #viewer')){
+    lockDragHl = false;
+    clearDragHighlight();
+  }
+});
+
+window.addEventListener('blur', () => document.body.classList.remove('dragging'));
+
+document.addEventListener('selectionchange', () => {
+  if (state !== 'meeting' || lockDragHl || pdfDrag?.moved || imgDrag?.moved) return;
+  const hit = getSelectionArea(window.getSelection());
+  if (!hit){
+    clearDragHighlight();
+    return;
+  }
+  renderRangeHighlight(hit.area, hit.range);
+});
 
 $('viewer').addEventListener('mousedown', e => {
   if (state !== 'meeting' || e.button !== 0) return;
@@ -1386,7 +1503,7 @@ document.addEventListener('mousemove', e => {
   if (!pdfDrag.moved && Math.hypot(e.clientX - pdfDrag.startX, e.clientY - pdfDrag.startY) >= 6){
     pdfDrag.moved = true;
     document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-    clearPdfHighlight();
+    clearDragHighlight();
   }
   if (!pdfDrag.moved) return;
   const nextSel = selectPdfRange(pdfDrag.items, pdfDrag.startX, pdfDrag.startY, e.clientX, e.clientY);
@@ -1396,6 +1513,8 @@ document.addEventListener('mousemove', e => {
 
 // 여러 단어·문장 드래그 번역/풀이 + 이미지 영역 번역 (공통 mouseup)
 document.addEventListener('mouseup', e => {
+  document.body.classList.remove('dragging');
+
   if (imgDrag){
     const drag = imgDrag;
     imgDrag = null;
@@ -1438,7 +1557,7 @@ document.addEventListener('mouseup', e => {
       }
       return;
     } else if (drag.moved){
-      clearPdfHighlight();
+      clearDragHighlight();
     }
     return;
   }
@@ -1446,44 +1565,43 @@ document.addEventListener('mouseup', e => {
   if (state !== 'meeting') return;
   if ($('tip').contains(e.target)) return;
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const hit = getSelectionArea(sel);
+  if (!hit) return;
 
   const selectedText = sel.toString().replace(/\s+/g, ' ').trim();
-  if (!selectedText) return;
+  if (!selectedText){
+    clearDragHighlight();
+    return;
+  }
 
-  const range = sel.getRangeAt(0);
-  const commonEl = range.commonAncestorContainer.nodeType === 1
-    ? range.commonAncestorContainer
-    : range.commonAncestorContainer.parentElement;
-  const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
-  const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
-  const area = commonEl?.closest('#viewer, #capList') || anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
-  if (!area || (area.querySelector('.pdf') && commonEl?.closest('.pdf'))) return;
-
-  let rect = range.getBoundingClientRect();
+  let rect = hit.range.getBoundingClientRect();
   if (!rect || (!rect.width && !rect.height)){
-    const rects = range.getClientRects();
+    const rects = hit.range.getClientRects();
     if (rects.length) rect = rects[0];
   }
   if (!rect || (!rect.width && !rect.height)) return;
+
+  renderRangeHighlight(hit.area, hit.range);
+  lockDragHl = true;
+  try { sel.removeAllRanges(); } catch {}
 
   justDragged = true;
   setTimeout(() => { justDragged = false; }, 160);
 
   const words = selectedText.split(/\s+/).filter(Boolean);
-  const blockEl = anchorEl?.closest('p, pre, .block') || area;
+  const blockEl = hit.anchorEl?.closest('p, pre, .block') || hit.area;
   const context = (blockEl.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 120);
 
   if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)){
-    tipWord(strip(selectedText) || selectedText, context, rect);
+    tipWord(strip(selectedText) || selectedText, context, rect, true);
   } else {
-    tipPhrase(selectedText, context, rect);
+    tipPhrase(selectedText, context, rect, true);
   }
 });
 
 // 커서가 단어에 닿자마자 백그라운드에서 미리 뜻 요청 시작 (클릭 지연 최소화)
 $('work').addEventListener('mouseover', e => {
-  if (pdfDrag?.moved || imgDrag?.moved) return;
+  if (pdfDrag?.moved || imgDrag?.moved || document.body.classList.contains('dragging')) return;
   const term = e.target.closest('#viewer .w, #capList .term');
   if (!term || state !== 'meeting') return;
   const word = term.dataset.word || term.textContent.trim();
@@ -1554,7 +1672,8 @@ function makeQuestionButton(word, context, anchor){
 
 function tip(term){
   $('cropBox').hidden = true;
-  clearPdfHighlight();
+  lockDragHl = false;
+  clearDragHighlight();
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
@@ -1566,7 +1685,8 @@ async function tipWord(word, context, anchor, keepHit = false){
   $('cropBox').hidden = true;
   if (!keepHit){
     document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-    clearPdfHighlight();
+    lockDragHl = false;
+    clearDragHighlight();
   }
   const cacheKey = `${word}_${lang}`;
   const box = $('tip');
@@ -1615,7 +1735,8 @@ async function tipPhrase(phrase, context, rect, keepHit = false){
   $('cropBox').hidden = true;
   if (!keepHit){
     document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-    clearPdfHighlight();
+    lockDragHl = false;
+    clearDragHighlight();
   }
   const box = $('tip');
   const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
@@ -1671,7 +1792,8 @@ async function tipPhrase(phrase, context, rect, keepHit = false){
 async function tipImage(dataUrl, rect){
   const seq = ++tipSeq;
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-  clearPdfHighlight();
+  lockDragHl = false;
+  clearDragHighlight();
   const box = $('tip');
   box.replaceChildren(el('b', t('영역 분석 중...')), el('div', t('이미지에서 텍스트를 읽는 중...'), 'sub'));
   box.hidden = false;
@@ -1734,7 +1856,8 @@ function closeTip(){
   clearTimeout(tipTimer);
   $('tip').hidden = true;
   $('cropBox').hidden = true;
-  clearPdfHighlight();
+  lockDragHl = false;
+  clearDragHighlight();
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
 }
 addEventListener('click', e => {
