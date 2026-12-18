@@ -1551,23 +1551,23 @@ const TUT_SCENES = {
     {
       selector: '#language',
       prefer: 'bottom',
-      ko: { title: '사용 언어 변경', desc: '화면 안내와 실시간 자막 번역에 사용할 언어를 여기서 언제든 다시 변경할 수 있습니다.' },
-      en: { title: 'Change Language', desc: 'You can change the interface and live caption translation language here at any time.' },
-      vi: { title: 'Đổi ngôn ngữ', desc: 'Bạn có thể thay đổi ngôn ngữ giao diện và bản dịch phụ đề trực tiếp tại đây bất cứ lúc nào.' }
+      ko: { title: '사용 언어 변경', desc: '화면 안내, 실시간 자막 번역, 단어장에 적용할 언어를 여기서 언제든 변경할 수 있습니다.' },
+      en: { title: 'Change Language', desc: 'Change the language used for the interface, live captions, and your vocabulary book at any time.' },
+      vi: { title: 'Đổi ngôn ngữ', desc: 'Thay đổi ngôn ngữ hiển thị, dịch phụ đề trực tiếp và sổ từ vựng tại đây bất cứ lúc nào.' }
     },
     {
       selector: '#meetFields',
       prefer: 'right',
-      ko: { title: '프로젝트·회의 이름 입력', desc: '진행할 프로젝트 이름과 회의 제목을 입력합니다. 비워두면 기본 이름으로 회의가 생성됩니다.' },
-      en: { title: 'Project & Meeting Name', desc: 'Enter your project name and meeting title here. Default names will be used if left blank.' },
-      vi: { title: 'Nhập tên dự án & cuộc họp', desc: 'Nhập tên dự án và tiêu đề cuộc họp tại đây. Nếu để trống, hệ thống sẽ dùng tên mặc định.' }
+      ko: { title: '프로젝트·회의 이름 입력', desc: '진행할 프로젝트 이름과 회의 제목을 입력하세요. 비워두면 기본 이름으로 회의가 시작됩니다.' },
+      en: { title: 'Project & Meeting Name', desc: 'Enter your project name and meeting title. Default names will be used if left blank.' },
+      vi: { title: 'Nhập tên dự án & cuộc họp', desc: 'Nhập tên dự án và tiêu đề cuộc họp. Nếu để trống, hệ thống sẽ dùng tên mặc định.' }
     },
     {
       selector: '#begin',
       prefer: 'top',
-      ko: { title: '회의 시작하기', desc: '설정이 끝나면 이 버튼을 눌러 실시간 자막·번역·요약 기능이 있는 회의 화면으로 입장하세요.' },
-      en: { title: 'Start Meeting', desc: 'Once ready, click here to enter the meeting screen with live captions, translation, and AI summary.' },
-      vi: { title: 'Bắt đầu cuộc họp', desc: 'Khi đã sẵn sàng, nhấn nút này để vào màn hình họp với phụ đề, dịch và tóm tắt AI trực tiếp.' }
+      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그 번역, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
+      en: { title: 'Start Meeting', desc: 'Click to enter the meeting with auto-split captions, drag-to-translate, vocabulary book, and AI summary.' },
+      vi: { title: 'Bắt đầu cuộc họp', desc: 'Nhấn để vào phòng họp với phụ đề tự tách câu, dịch bôi đen, sổ từ vựng và tóm tắt AI.' }
     },
     TUT_HELP_STEP
   ],
@@ -1577,42 +1577,42 @@ const TUT_SCENES = {
       prefer: 'bottom',
       ko: { title: '실시간 회의 흐름', desc: '대화가 진행되면 현재 회의가 어떤 주제로 흘러가고 있는지 AI가 한 줄로 정리해 보여줍니다.' },
       en: { title: 'Live Meeting Flow', desc: 'As the discussion progresses, AI summarizes the current topic and flow in a single line here.' },
-      vi: { title: 'Diễn biến cuộc họp', desc: 'AI tự động tóm tắt chủ đề và dòng chảy hiện tại của cuộc họp ngay tại đây.' }
+      vi: { title: 'Diễn biến cuộc họp', desc: 'AI tự động tóm tắt chủ đề và dòng chảy hiện tại của cuộc họp thành một dòng tại đây.' }
     },
     {
       selector: '#notes',
       prefer: 'right',
       ko: { title: 'AI 실시간 요약', desc: '회의 중 나온 결정 사항과 논의 중인 안건을 자동으로 분류해 정리합니다.' },
       en: { title: 'Real-time AI Summary', desc: 'Key decisions and ongoing discussion topics are automatically organized here.' },
-      vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận sẽ được AI tự động phân loại tại đây.' }
+      vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận được AI tự động phân loại tại đây.' }
     },
     {
       selector: '#openVocab',
       prefer: 'right',
-      ko: { title: '나만의 단어장', desc: '회의 중 클릭·드래그하거나 번역기로 번역한 표현이 자동 저장됩니다. 회의 중에도, 종료 후에도 다시 보고 파일로 저장할 수 있어요.' },
-      en: { title: 'Personal Vocabulary', desc: 'Words and sentences you translate are saved automatically. Review or export them during or after the meeting.' },
-      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Các từ và câu bạn đã dịch được tự động lưu lại. Bạn có thể xem lại hoặc xuất tệp trong và sau cuộc họp.' }
+      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장 드래그, 번역기로 번역한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
+      en: { title: 'Personal Vocabulary', desc: 'Words and sentences you click, drag, or translate are saved automatically. Review or export them anytime, even after the meeting.' },
+      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ và câu bạn nhấn, bôi đen hoặc dịch sẽ tự động lưu lại. Bạn có thể xem lại và xuất tệp trong lẫn sau cuộc họp.' }
     },
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가하기', desc: 'PDF, 이미지, 텍스트 자료를 올리면 화면이 분할되어 자료와 실시간 자막을 함께 볼 수 있습니다.' },
-      en: { title: 'Add Meeting Materials', desc: 'Upload a PDF, image, or text file to view your materials side by side with live captions.' },
-      vi: { title: 'Thêm tài liệu họp', desc: 'Tải lên tệp PDF, hình ảnh hoặc văn bản để xem song song cùng phụ đề trực tiếp.' }
+      ko: { title: '회의 자료 추가 & 자료 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. 자료 속 단어를 클릭하거나 문장을 드래그해 바로 번역해 보세요.' },
+      en: { title: 'Add & Translate Materials', desc: 'Upload a PDF, image, or text file alongside captions. Click any word or drag a sentence inside the document to translate it.' },
+      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản để xem cạnh phụ đề. Nhấn vào từ hoặc bôi đen câu trong tài liệu để dịch ngay.' }
     },
     {
       selector: '#caps',
       prefer: 'bottom',
-      ko: { title: '실시간 자막 & 클릭·드래그 번역', desc: '긴 말도 문장 단위로 자동 분리되어 표시됩니다. 단어를 클릭하거나 여러 단어·문장을 드래그하면 번역과 질문 추천이 바로 뜹니다.' },
-      en: { title: 'Live Captions & Click/Drag Translate', desc: 'Long speech splits into clean sentences automatically. Click a word or drag any phrase to translate and get suggested questions.' },
-      vi: { title: 'Phụ đề trực tiếp & Dịch nhấn/bôi đen', desc: 'Lời nói dài được tự động tách thành từng câu. Nhấn vào từ hoặc bôi đen cả câu để dịch và xem gợi ý câu hỏi.' }
+      ko: { title: '자동 문장 자막 & 클릭·드래그 번역', desc: '긴 발화도 문장 끝을 인식해 자동으로 잘라 보여줍니다. 단어 클릭은 물론 여러 단어·문장을 드래그하면 번역과 질문 추천이 뜹니다.' },
+      en: { title: 'Auto-Split Captions & Drag Translate', desc: 'Long speech automatically splits at sentence endings. Click a word or drag multiple words/sentences for translation and suggested questions.' },
+      vi: { title: 'Phụ đề tự tách câu & Dịch bôi đen', desc: 'Lời nói dài tự động tách theo hết câu cho dễ đọc. Nhấn từ hoặc bôi đen cụm từ/câu để xem bản dịch và gợi ý câu hỏi.' }
     },
     {
       selector: '#trans',
       prefer: 'top',
-      ko: { title: '양방향 번역기 & 음성 버튼', desc: '하고 싶은 말을 입력하거나 왼쪽 마이크 아이콘으로 말하면 회의 맥락에 맞게 번역해 줍니다. 번역 후 스피커 아이콘으로 발음도 들을 수 있어요.' },
-      en: { title: 'Translator & Voice Buttons', desc: 'Type or tap the mic icon to translate in the context of the meeting, and tap the speaker icon to hear the pronunciation.' },
-      vi: { title: 'Trình dịch & Nút giọng nói', desc: 'Nhập văn bản hoặc nhấn biểu tượng micro để dịch theo ngữ cảnh cuộc họp, và nhấn biểu tượng loa để nghe phát âm.' }
+      ko: { title: '맥락 반영 번역기 & 음성 버튼', desc: '입력하거나 마이크로 말하면 현재 회의 맥락에 맞게 번역하고 단어장에 자동 저장합니다. 스피커 아이콘으로 발음도 들을 수 있어요.' },
+      en: { title: 'Context-Aware Translator', desc: 'Type or tap the mic to translate in the meeting context—results auto-save to your vocabulary. Tap the speaker icon to hear pronunciation.' },
+      vi: { title: 'Trình dịch theo ngữ cảnh', desc: 'Nhập hoặc nhấn micro để dịch sát ngữ cảnh cuộc họp và tự lưu vào sổ từ vựng. Nhấn biểu tượng loa để nghe phát âm.' }
     },
     {
       selector: '#pause',
@@ -1624,9 +1624,9 @@ const TUT_SCENES = {
     {
       selector: '#stop',
       prefer: 'bottom',
-      ko: { title: '회의 종료하기', desc: '회의가 끝나면 이 버튼을 눌러 종료하세요. 최종 회의 요약, 단어장, 활동 리포트를 확인하고 저장할 수 있습니다.' },
-      en: { title: 'End Meeting', desc: 'Click here when finished to end the session, review your summary, vocabulary, and activity report, and save them.' },
-      vi: { title: 'Kết thúc cuộc họp', desc: 'Nhấn nút này khi cuộc họp kết thúc để xem tóm tắt, sổ từ vựng, báo cáo hoạt động và lưu lại.' }
+      ko: { title: '회의 종료하기', desc: '회의를 마치고 최종 요약, 활동 리포트, 저장된 단어장을 한눈에 확인하고 파일로 저장할 수 있습니다.' },
+      en: { title: 'End Meeting', desc: 'Finish the session to review your final summary, activity report, and saved vocabulary book, and export them.' },
+      vi: { title: 'Kết thúc cuộc họp', desc: 'Kết thúc phiên họp để xem tóm tắt cuối cùng, báo cáo hoạt động, sổ từ vựng đã lưu và tải xuống.' }
     },
     TUT_HELP_STEP
   ]
