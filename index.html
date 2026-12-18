@@ -130,12 +130,25 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #viewer{position:absolute;left:12px;top:62px;width:642px;height:286px;border:1px solid var(--border);border-radius:10px;background:#f5f7fb;overflow:auto;user-select:text;-webkit-user-select:text}
 #doc{width:553px;min-height:100%;margin:0 auto;background:#fff;padding:0 25px 130px}
 #doc.empty{display:flex;align-items:center;justify-content:center;padding:0}
-#doc table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.6}
-#doc td,#doc th{padding:6px 3px;border-bottom:1px solid #e6ebf2;text-align:left}
-#doc th{background:#132b35;color:#fff}
+#doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6;margin:12px 0}
+#doc td,#doc th{padding:7px 8px;border:1px solid #dfe6f0;text-align:left;vertical-align:top}
+#doc th{background:#edf1f8;color:#1e2433;font-weight:700}
 .band{margin:25px -25px 0;background:#c97474;color:#fff;padding:6px 25px;font-size:11px;font-weight:700}
-#doc h3{font-size:18px;color:#132b35;margin:12px 0}
-#doc pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:2.4;margin:0;padding-top:16px}
+#doc h1{font-size:21px;color:#1e2433;margin:18px 0 10px;line-height:1.4}
+#doc h2{font-size:18px;color:#1e2433;margin:16px 0 8px;line-height:1.4}
+#doc h3{font-size:16px;color:#27314a;margin:14px 0 6px;line-height:1.45}
+#doc pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:2.1;margin:0;padding-top:16px}
+.office-doc{padding-top:18px;font-size:15px;line-height:1.85;color:#1e2433;word-break:keep-all;overflow-wrap:anywhere}
+.office-doc p{margin:0 0 10px}
+.office-doc ul,.office-doc ol{margin:0 0 12px;padding-left:22px}
+.office-doc li{margin-bottom:4px}
+.office-doc .img-wrap{margin:12px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.slide-list{padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.slide-card{border:1px solid var(--border);border-radius:12px;background:#fafbfe;padding:14px 16px;font-size:15px;line-height:1.8;color:#1e2433;word-break:keep-all;overflow-wrap:anywhere}
+.slide-badge{display:inline-block;background:var(--primary-soft);color:#2d47b8;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.slide-card p{margin:0 0 7px}
+.slide-card p:last-child{margin-bottom:0}
+.slide-card .img-wrap{margin:10px 0 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
 .img-wrap{position:relative;margin:0 -25px;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .img-wrap img{width:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 .pdf{position:relative;margin:0 -25px 10px;user-select:none;-webkit-user-select:none;cursor:text}
@@ -210,6 +223,44 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
   70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}
   100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}
 }
+
+/* 파일 드래그 앤 드롭 오버레이 */
+#dropOverlay{
+  position:fixed;
+  inset:0;
+  z-index:80000;
+  background:rgba(30,41,82,.42);
+  backdrop-filter:blur(3px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  pointer-events:none;
+}
+#dropCard{
+  width:460px;
+  max-width:100%;
+  background:#ffffff;
+  border:2.5px dashed var(--primary);
+  border-radius:22px;
+  box-shadow:0 20px 50px rgba(15,23,42,.26);
+  padding:36px 28px;
+  text-align:center;
+}
+.drop-icon{
+  width:56px;
+  height:56px;
+  margin:0 auto 14px;
+  border-radius:16px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.drop-icon svg{width:28px;height:28px}
+#dropCard h3{margin:0 0 8px;font-size:19px;font-weight:700;color:#1e2433}
+#dropCard p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
 
 /* 모달 */
 #dim{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:20;display:flex;align-items:center;justify-content:center}
@@ -373,8 +424,8 @@ button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
 .term,.w{transition:background-color .2s}.term:hover,.w:hover{background:#e9eefc}
 .pdf .w:hover{background:rgba(79,107,237,.18)}
-#setup,#meeting,#end,#dim,#minutes,#vocabModal,#tutLayer,#langModal{animation:fade .3s ease}
-.card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#langCard{animation:rise .35s ease}
+#setup,#meeting,#end,#dim,#minutes,#vocabModal,#dropOverlay,#tutLayer,#langModal{animation:fade .25s ease}
+.card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#dropCard,#langCard{animation:rise .3s ease}
 #tip,.block{animation:rise .25s ease}
 .tab{animation:fade .25s}
 #rec.on{animation:pulse 1.4s infinite}
@@ -453,7 +504,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <div id="notes"></div>
       <button id="openVocab"><span>단어장</span><span id="vocabCount">0</span></button>
       <button id="add">+ 자료 추가하기</button>
-      <input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden>
+      <input type="file" id="file" accept=".pdf,.docx,.pptx,.hwpx,.txt,.md,image/*" multiple hidden>
     </div>
     <div class="box" id="work">
       <div class="head m">
@@ -521,6 +572,17 @@ button:not(:disabled):active{transform:scale(.97)}
 <!-- 이미지 영역 선택 박스 -->
 <div id="cropBox" hidden></div>
 
+<!-- 파일 드래그 앤 드롭 오버레이 -->
+<div id="dropOverlay" hidden>
+  <div id="dropCard">
+    <div class="drop-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    </div>
+    <h3>파일을 여기에 놓아 자료로 추가하세요</h3>
+    <p>PDF · DOCX · PPTX · HWPX · TXT · MD · 이미지</p>
+  </div>
+</div>
+
 <!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
 <div id="vocabModal" hidden><div>
   <div class="vocab-head">
@@ -575,6 +637,8 @@ button:not(:disabled):active{transform:scale(.97)}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
@@ -669,6 +733,15 @@ const UI = {
   "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."],
   "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"],
   "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."],
+  "DOCX 라이브러리를 불러오지 못했습니다.": ["Could not load the DOCX library.", "Không tải được thư viện DOCX."],
+  "문서 압축 해제 라이브러리를 불러오지 못했습니다.": ["Could not load the document parser library.", "Không tải được thư viện đọc tài liệu."],
+  "문서에서 읽을 수 있는 내용을 찾지 못했습니다.": ["No readable content found in this document.", "Không tìm thấy nội dung có thể đọc trong tài liệu này."],
+  "구형 .hwp 파일은 지원하지 않습니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.": ["Legacy .hwp files are not supported. Please save as PDF or .hwpx.", "Không hỗ trợ tệp .hwp cũ. Hãy lưu dưới dạng PDF hoặc .hwpx."],
+  "구형 .doc/.ppt 파일은 지원하지 않습니다. .docx/.pptx 또는 PDF로 저장해 올려주세요.": ["Legacy .doc/.ppt files are not supported. Please save as .docx/.pptx or PDF.", "Không hỗ trợ .doc/.ppt cũ. Hãy lưu dưới dạng .docx/.pptx hoặc PDF."],
+  "지원하지 않는 파일 형식입니다. (PDF, DOCX, PPTX, HWPX, TXT, MD, 이미지)": ["Unsupported file type. (PDF, DOCX, PPTX, HWPX, TXT, MD, Images)", "Định dạng tệp không được hỗ trợ. (PDF, DOCX, PPTX, HWPX, TXT, MD, Ảnh)"],
+  "파일을 여기에 놓아 자료로 추가하세요": ["Drop files here to add as materials", "Thả tệp vào đây để thêm làm tài liệu"],
+  "PDF · DOCX · PPTX · HWPX · TXT · MD · 이미지": ["PDF · DOCX · PPTX · HWPX · TXT · MD · Images", "PDF · DOCX · PPTX · HWPX · TXT · MD · Hình ảnh"],
+  "슬라이드": ["Slide", "Trang chiếu"],
   "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."],
   "설명 불러오는 중...": ["Loading explanation...", "Đang tải giải thích..."],
   "설명을 불러오지 못했습니다.": ["Could not load explanation.", "Không thể tải giải thích."],
@@ -683,7 +756,7 @@ const UI = {
 };
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
-const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, #doc table, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
+const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, .office-doc, .slide-card, #doc table, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
 function localize(node){
   if (node.nodeType === 3){
     if (node.parentElement?.closest(SKIP)) return;
@@ -903,22 +976,238 @@ function wordNodes(text){
 }
 function wrapWords(root){
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
+  while (walker.nextNode()){
+    const parent = walker.currentNode.parentElement;
+    if (parent?.closest('.slide-badge, script, style')) continue;
+    nodes.push(walker.currentNode);
+  }
   nodes.forEach(n => n.replaceWith(...wordNodes(n.textContent)));
 }
 
-/* ---------- 자료 ---------- */
+/* ---------- 자료 파싱 (PDF / DOCX / PPTX / HWPX / TXT / MD / 이미지) ---------- */
+function resolveZipPath(baseDir, relTarget){
+  const parts = (baseDir + '/' + relTarget).split('/');
+  const stack = [];
+  for (const p of parts){
+    if (!p || p === '.') continue;
+    if (p === '..') stack.pop();
+    else stack.push(p);
+  }
+  return stack.join('/');
+}
+
+async function parseDocx(file){
+  if (!window.mammoth) throw new Error('DOCX 라이브러리를 불러오지 못했습니다.');
+  const { value: html } = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+  const parsed = new DOMParser().parseFromString(html || '', 'text/html');
+  parsed.querySelectorAll('script, style, iframe, object').forEach(n => n.remove());
+  parsed.querySelectorAll('*').forEach(node => {
+    for (const attr of [...node.attributes]){
+      if (/^on/i.test(attr.name)) node.removeAttribute(attr.name);
+    }
+  });
+
+  const wrap = el('div', undefined, 'office-doc');
+  while (parsed.body.firstChild) wrap.append(parsed.body.firstChild);
+
+  // DOCX 내 삽입 이미지도 사각형 영역 번역 지원
+  wrap.querySelectorAll('img').forEach(img => {
+    img.draggable = false;
+    const holder = el('div', undefined, 'img-wrap');
+    img.replaceWith(holder);
+    holder.append(img);
+  });
+
+  if (!wrap.textContent.trim() && !wrap.querySelector('img')){
+    throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
+  }
+  wrapWords(wrap);
+  return wrap;
+}
+
+async function parsePptx(file){
+  if (!window.JSZip) throw new Error('문서 압축 해제 라이브러리를 불러오지 못했습니다.');
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const slideEntries = Object.keys(zip.files)
+    .map(path => {
+      const m = path.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
+      return m ? { path, num: Number(m[1]) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.num - b.num);
+
+  if (!slideEntries.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
+
+  const list = el('div', undefined, 'slide-list');
+  const parser = new DOMParser();
+
+  for (const { path, num } of slideEntries){
+    const xmlStr = await zip.file(path).async('string');
+    const xml = parser.parseFromString(xmlStr, 'application/xml');
+    const card = el('div', undefined, 'slide-card');
+    card.append(el('div', `${t('슬라이드')} ${num}`, 'slide-badge'));
+
+    let hasContent = false;
+    const allEls = xml.getElementsByTagName('*');
+    for (let i = 0; i < allEls.length; i++){
+      const node = allEls[i];
+      if (node.localName !== 'p') continue;
+      const tNodes = [...node.getElementsByTagName('*')].filter(n => n.localName === 't');
+      const lineText = tNodes.map(n => n.textContent).join('').replace(/\s+/g, ' ').trim();
+      if (!lineText) continue;
+      card.append(el('p', lineText));
+      hasContent = true;
+    }
+
+    // 슬라이드 첨부 이미지 추출
+    const relsPath = `ppt/slides/_rels/slide${num}.xml.rels`;
+    const relsFile = zip.file(relsPath);
+    if (relsFile){
+      const relsXml = parser.parseFromString(await relsFile.async('string'), 'application/xml');
+      const rels = [...relsXml.getElementsByTagName('*')].filter(n => n.localName === 'Relationship');
+      const seenTargets = new Set();
+      for (const rel of rels){
+        const type = rel.getAttribute('Type') || '';
+        const target = rel.getAttribute('Target') || '';
+        if (!type.endsWith('/image') || !target || /^https?:/i.test(target)) continue;
+        const imgPath = resolveZipPath('ppt/slides', target);
+        if (seenTargets.has(imgPath) || !/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(imgPath)) continue;
+        seenTargets.add(imgPath);
+        const imgEntry = zip.file(imgPath);
+        if (!imgEntry) continue;
+        const blob = await imgEntry.async('blob');
+        const imgWrap = el('div', undefined, 'img-wrap');
+        const img = el('img');
+        img.src = URL.createObjectURL(blob);
+        img.alt = `${t('슬라이드')} ${num}`;
+        img.draggable = false;
+        imgWrap.append(img);
+        card.append(imgWrap);
+        hasContent = true;
+      }
+    }
+
+    if (hasContent){
+      wrapWords(card);
+      list.append(card);
+    }
+  }
+
+  if (!list.children.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
+  return list;
+}
+
+function directTextExcludingTables(node){
+  let out = '';
+  const walk = cur => {
+    for (const child of cur.childNodes){
+      if (child.nodeType !== 1) continue;
+      if (child.localName === 'tbl') continue;
+      if (child.localName === 't') out += child.textContent;
+      else if (child.localName === 'lineBreak') out += ' ';
+      else walk(child);
+    }
+  };
+  walk(node);
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function buildHwpxTable(tblNode){
+  const table = el('table');
+  const rows = [...tblNode.childNodes].filter(n => n.nodeType === 1 && n.localName === 'tr');
+  for (const trNode of rows){
+    const tr = el('tr');
+    const cells = [...trNode.childNodes].filter(n => n.nodeType === 1 && n.localName === 'tc');
+    for (const tcNode of cells){
+      const td = el('td');
+      const ps = [...tcNode.getElementsByTagName('*')].filter(n => n.localName === 'p');
+      const lines = [];
+      for (const p of ps){
+        const txt = directTextExcludingTables(p);
+        if (txt) lines.push(txt);
+      }
+      lines.forEach((line, idx) => {
+        if (idx > 0) td.append(el('br'));
+        td.append(document.createTextNode(line));
+      });
+      tr.append(td);
+    }
+    if (tr.children.length) table.append(tr);
+  }
+  return table.children.length ? table : null;
+}
+
+async function parseHwpx(file){
+  if (!window.JSZip) throw new Error('문서 압축 해제 라이브러리를 불러오지 못했습니다.');
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const sections = Object.keys(zip.files)
+    .map(path => {
+      const m = path.match(/^Contents\/section(\d+)\.xml$/i);
+      return m ? { path, num: Number(m[1]) } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.num - b.num);
+
+  if (!sections.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
+
+  const wrap = el('div', undefined, 'office-doc');
+  const parser = new DOMParser();
+
+  for (const { path } of sections){
+    const xmlStr = await zip.file(path).async('string');
+    const xml = parser.parseFromString(xmlStr, 'application/xml');
+    const root = xml.documentElement;
+    if (!root) continue;
+
+    for (const node of root.childNodes){
+      if (node.nodeType !== 1) continue;
+      if (node.localName === 'p'){
+        const text = directTextExcludingTables(node);
+        if (text) wrap.append(el('p', text));
+        const nestedTables = [...node.getElementsByTagName('*')].filter(n => {
+          if (n.localName !== 'tbl') return false;
+          let cur = n.parentNode;
+          while (cur && cur !== node){
+            if (cur.localName === 'tbl') return false;
+            cur = cur.parentNode;
+          }
+          return true;
+        });
+        for (const tbl of nestedTables){
+          const tableEl = buildHwpxTable(tbl);
+          if (tableEl) wrap.append(tableEl);
+        }
+      } else if (node.localName === 'tbl'){
+        const tableEl = buildHwpxTable(node);
+        if (tableEl) wrap.append(tableEl);
+      }
+    }
+  }
+
+  if (!wrap.textContent.trim()) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
+  wrapWords(wrap);
+  return wrap;
+}
+
 async function fileDoc(file){
+  const name = file.name || '';
+  if (/\.hwp$/i.test(name)){
+    throw new Error('구형 .hwp 파일은 지원하지 않습니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.');
+  }
+  if (/\.(doc|ppt)$/i.test(name)){
+    throw new Error('구형 .doc/.ppt 파일은 지원하지 않습니다. .docx/.pptx 또는 PDF로 저장해 올려주세요.');
+  }
+
   const d = el('div');
-  if (file.type.startsWith('image/')){
+  if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name)){
     const wrap = el('div', undefined, 'img-wrap');
     const img = el('img');
     img.src = URL.createObjectURL(file);
-    img.alt = file.name;
+    img.alt = name;
     img.draggable = false;
     wrap.append(img);
     d.append(wrap);
-  } else if (/\.pdf$/i.test(file.name)){
+  } else if (/\.pdf$/i.test(name)){
     if (!window.pdfjsLib) throw new Error('PDF 라이브러리를 불러오지 못했습니다.');
     const cdn = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
     pdfjsLib.GlobalWorkerOptions.workerSrc = cdn + 'build/pdf.worker.min.js';
@@ -956,11 +1245,20 @@ async function fileDoc(file){
       if (!wordCount) wrap.classList.add('pdf-scan');
       d.append(wrap);
     }
-  } else {
+  } else if (/\.docx$/i.test(name)){
+    d.append(await parseDocx(file));
+  } else if (/\.pptx$/i.test(name)){
+    d.append(await parsePptx(file));
+  } else if (/\.hwpx$/i.test(name)){
+    d.append(await parseHwpx(file));
+  } else if (/\.(txt|md)$/i.test(name) || file.type.startsWith('text/')){
     const pre = el('pre', await file.text()); wrapWords(pre); d.append(pre);
+  } else {
+    throw new Error('지원하지 않는 파일 형식입니다. (PDF, DOCX, PPTX, HWPX, TXT, MD, 이미지)');
   }
   return d;
 }
+
 function addDoc(node, title){
   ++added;
   docs.push({ name: title || (t('자료') + ' ' + added), node });
@@ -984,17 +1282,62 @@ function renderDocs(){
   if (docs.length) $('doc').append(docs[active].node);
   $('viewer').scrollTop = 0;
 }
+
+async function handleFiles(fileList){
+  const files = [...(fileList || [])];
+  for (const file of files){
+    try {
+      const fileName = file.name.replace(/\.[^.]+$/, '');
+      addDoc(await fileDoc(file), fileName);
+    } catch (err) {
+      alert(t('자료를 열 수 없습니다') + ` (${file.name}): ` + t(err.message));
+    }
+  }
+}
+
 $('add').onclick = () => $('file').click();
 $('file').onchange = async e => {
-  const file = e.target.files[0];
+  const files = [...e.target.files];
   e.target.value = '';
-  if (!file) return;
-  try {
-    const fileName = file.name.replace(/\.[^.]+$/, '');
-    addDoc(await fileDoc(file), fileName);
-  }
-  catch (err) { alert(t('자료를 열 수 없습니다') + ': ' + t(err.message)); }
+  if (!files.length) return;
+  await handleFiles(files);
 };
+
+/* ---------- 크롬 창 전체 파일 드래그 앤 드롭 ---------- */
+const hasDraggedFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
+let dragDepth = 0;
+
+window.addEventListener('dragenter', e => {
+  if (!hasDraggedFiles(e)) return;
+  e.preventDefault();
+  dragDepth++;
+  if (state === 'meeting' && $('langModal').hidden && $('tutLayer').hidden){
+    $('dropOverlay').hidden = false;
+  }
+});
+
+window.addEventListener('dragover', e => {
+  if (!hasDraggedFiles(e)) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = state === 'meeting' ? 'copy' : 'none';
+});
+
+window.addEventListener('dragleave', e => {
+  if (!hasDraggedFiles(e)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) $('dropOverlay').hidden = true;
+});
+
+window.addEventListener('drop', async e => {
+  if (!hasDraggedFiles(e)) return;
+  e.preventDefault();
+  dragDepth = 0;
+  $('dropOverlay').hidden = true;
+  if (state !== 'meeting' || !$('langModal').hidden || !$('tutLayer').hidden) return;
+  if (e.dataTransfer?.files?.length){
+    await handleFiles(e.dataTransfer.files);
+  }
+});
 
 /* ---------- 단어 정보 캐싱 & 프리패치 ---------- */
 window._wordCache = window._wordCache || new Map();
@@ -1328,7 +1671,7 @@ document.addEventListener('mouseup', e => {
   setTimeout(() => { justDragged = false; }, 160);
 
   const words = selectedText.split(/\s+/).filter(Boolean);
-  const blockEl = anchorEl?.closest('p, td, pre, .block') || area;
+  const blockEl = anchorEl?.closest('p, td, li, h1, h2, h3, h4, pre, .block') || area;
   const context = (blockEl.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 120);
 
   if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)){
@@ -1344,7 +1687,7 @@ $('work').addEventListener('mouseover', e => {
   const term = e.target.closest('#viewer .w, #capList .term');
   if (!term || state !== 'meeting') return;
   const word = term.dataset.word || term.textContent.trim();
-  const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
+  const context = (term.closest('p, td, li, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   fetchWordInfo(word, context).catch(() => {});
 });
 
@@ -1412,7 +1755,7 @@ function makeQuestionButton(word, context, anchor){
 function tip(term){
   $('cropBox').hidden = true;
   const word = term.dataset.word || term.textContent.trim();
-  const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
+  const context = (term.closest('p, td, li, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
   tipWord(word, context, term, true);
 }
@@ -2005,9 +2348,9 @@ const TUT_SCENES = {
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. 문장을 드래그하거나 이미지 위에서 사각형으로 영역을 지정해 바로 번역·풀이해 보세요.' },
-      en: { title: 'Add & Translate Materials', desc: 'Upload PDF, image, or text files alongside captions. Drag text or draw a box over an image/scanned PDF to translate it instantly.' },
-      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản cạnh phụ đề. Bôi đen chữ hoặc kéo khung vuông trên ảnh để dịch và giải thích ngay.' }
+      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, DOCX, PPTX, HWPX, 이미지, 텍스트를 버튼이나 화면 드래그 앤 드롭으로 올릴 수 있어요. 문장을 드래그하거나 이미지 위 영역을 지정해 바로 번역·풀이해 보세요.' },
+      en: { title: 'Add & Translate Materials', desc: 'Add PDF, DOCX, PPTX, HWPX, image, or text files by button or drag-and-drop onto the window. Drag text or draw a box over images to translate instantly.' },
+      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải PDF, DOCX, PPTX, HWPX, ảnh hoặc văn bản bằng nút hoặc kéo thả vào màn hình. Bôi đen chữ hoặc kéo khung trên ảnh để dịch ngay.' }
     },
     {
       selector: '#caps',
@@ -2200,6 +2543,7 @@ $('finish').onclick = () => {
   $('dim').hidden = true;
   $('vocabModal').hidden = true;
   $('minutes').hidden = true;
+  $('dropOverlay').hidden = true;
   renderSummary();
   $('nWords').textContent = vocab.length + t('개');
   $('nAsk').textContent = asked + t('회');
