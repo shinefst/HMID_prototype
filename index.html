@@ -127,7 +127,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .tab button{border:0;background:none;height:100%;padding:0 8px;border-radius:0}
 .tab button:first-child{flex:1;text-align:left;padding-left:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .line{position:absolute;top:52px;border-top:1px solid var(--border)}
-#viewer{position:absolute;left:12px;top:62px;width:642px;height:286px;border:1px solid var(--border);border-radius:10px;background:#f5f7fb;overflow:auto}
+#viewer{position:absolute;left:12px;top:62px;width:642px;height:286px;border:1px solid var(--border);border-radius:10px;background:#f5f7fb;overflow:auto;user-select:text;-webkit-user-select:text}
 #doc{width:553px;min-height:100%;margin:0 auto;background:#fff;padding:0 25px 130px}
 #doc.empty{display:flex;align-items:center;justify-content:center;padding:0}
 #doc table{border-collapse:collapse;width:100%;font-size:11px;line-height:1.6}
@@ -136,13 +136,13 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .band{margin:25px -25px 0;background:#c97474;color:#fff;padding:6px 25px;font-size:11px;font-weight:700}
 #doc h3{font-size:18px;color:#132b35;margin:12px 0}
 #doc pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:2.4;margin:0;padding-top:16px}
-#doc img{width:100%}
-.pdf{position:relative;margin:0 -25px 10px}
-.pdf canvas{display:block;width:100%}
-.pdf .w{position:absolute;white-space:pre;color:transparent;line-height:1;overflow:hidden;user-select:text;-webkit-user-select:text}
-.pdf .w::selection{background:rgba(255,232,120,.55);color:transparent}
+#doc img{width:100%;display:block}
+.pdf{position:relative;margin:0 -25px 10px;user-select:none;-webkit-user-select:none;cursor:text}
+.pdf canvas{display:block;width:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pdf .w{position:absolute;white-space:pre;color:transparent;line-height:1;overflow:hidden;border-radius:3px}
 .w{cursor:pointer}
 .w.hit{background:rgba(255,232,120,.85);border-radius:3px}
+.pdf .w.hit{background:rgba(255,232,120,.6)}
 #caps{position:absolute;left:665px;top:0;bottom:0;right:0;border-left:1px solid var(--border)}
 #caps .head{position:absolute;left:16px;top:12px;right:96px;white-space:nowrap}
 #capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow:auto;padding-right:16px;user-select:text;-webkit-user-select:text}
@@ -152,9 +152,9 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .now.vi{font-size:18px;line-height:1.55;color:#4a556e}
 .term{font-weight:700;cursor:pointer;border-radius:4px;padding:0 2px}
 .term.hit,.term.hit:hover{background:rgba(255,232,120,.85)}
-#tip{position:absolute;z-index:5;width:296px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12.5px;line-height:1.6;color:#232b42;pointer-events:auto}
+#tip{position:absolute;z-index:5;width:304px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12.5px;line-height:1.6;color:#232b42;pointer-events:auto}
 #tip b{font-size:16px;display:block;margin-bottom:5px;color:#1b2540;word-break:keep-all;overflow-wrap:anywhere}
-#tip::after{content:"";position:absolute;left:var(--arrow,140px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#tip::after{content:"";position:absolute;left:var(--arrow,144px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
 #tip.below::after{bottom:auto;top:-8px;border-width:1px 0 0 1px}
 #tip .tip-btn{display:block;width:100%;height:30px;margin-top:10px;font-size:12px;font-weight:600;border-radius:8px;background:#ffffff;border:1px solid #c5d4ff;color:#2d47b8}
 #tip .tip-btn:hover{background:var(--primary-soft-hover)}
@@ -358,7 +358,8 @@ dt{font-weight:600;color:#333d54}
 button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .1s}
 button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
-.term,.w{transition:background-color .25s}.term:hover,.w:hover{background:#e9eefc}
+.term,.w{transition:background-color .2s}.term:hover,.w:hover{background:#e9eefc}
+.pdf .w:hover{background:rgba(79,107,237,.18)}
 #setup,#meeting,#end,#dim,#minutes,#vocabModal,#tutLayer,#langModal{animation:fade .3s ease}
 .card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#langCard{animation:rise .35s ease}
 #tip,.block{animation:rise .25s ease}
@@ -558,6 +559,7 @@ button:not(:disabled):active{transform:scale(.97)}
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 
 /* ---------- Gemini API 공통 호출 ---------- */
 async function askGemini(type, payload){
@@ -600,11 +602,14 @@ const UI = {
   "아직 저장된 번역이 없습니다.": ["No saved translations yet.", "Chưa có bản dịch nào được lưu."],
   "단어": ["Word", "Từ"],
   "드래그 번역": ["Selection", "Dịch bôi đen"],
+  "드래그 풀이": ["Explanation", "Giải thích"],
   "번역기": ["Translator", "Trình dịch"],
   "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"],
   "자료": ["Material", "Tài liệu"],
   "자막": ["Captions", "Phụ đề"],
   "회의록": ["Minutes", "Biên bản"],
+  "회의 시간": ["Duration", "Thời lượng"],
+  "전체 스크립트": ["Full transcript", "Toàn bộ nội dung"],
   "녹음": ["Record", "Ghi âm"],
   "중지": ["Stop", "Dừng"],
   "듣기": ["Listen", "Nghe"],
@@ -646,6 +651,8 @@ const UI = {
   "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"],
   "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."],
   "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."],
+  "설명 불러오는 중...": ["Loading explanation...", "Đang tải giải thích..."],
+  "설명을 불러오지 못했습니다.": ["Could not load explanation.", "Không thể tải giải thích."],
   "질문을 추천받는 중...": ["Suggesting a question...", "Đang tạo gợi ý câu hỏi..."],
   "질문을 생성하지 못했습니다.": ["Could not generate a question.", "Không tạo được câu hỏi."],
   "번역 중...": ["Translating...", "Đang dịch..."],
@@ -685,7 +692,7 @@ function setLang(value){
 new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(localize))).observe(document.body, { childList: true, subtree: true });
 
 /* ---------- 1 & 2. 상단 회의 흐름 + 좌측 실시간 회의록 (Gemini) ---------- */
-let aiSummary = { decided: [], open: [] };
+let aiSummary = { flow: '', decided: [], open: [] };
 let summaryTimer;
 
 function renderSummary(){
@@ -712,8 +719,12 @@ function updateMeetingAI(){
     const transcript = log.slice(-15).map(i => `[${i.time}] ${i.text}`).join('\n');
     try {
       const data = await askGemini('meeting_update', { transcript, lang });
-      if (data.flow) $('flow').textContent = t('회의 흐름') + '  -  ' + data.flow;
-      aiSummary = { decided: data.decided || [], open: data.open || [] };
+      if (data.flow){
+        aiSummary.flow = data.flow;
+        $('flow').textContent = t('회의 흐름') + '  -  ' + data.flow;
+      }
+      aiSummary.decided = data.decided || [];
+      aiSummary.open = data.open || [];
       renderSummary();
     } catch (e) { console.error('요약 오류:', e); }
   }, 600);
@@ -755,7 +766,7 @@ function el(tag, text, cls){
 
 /* ---------- 단어장 (회의 중 & 회의 종료 후 확인/저장) ---------- */
 let vocab = [];
-const KIND_LABEL = { word: '단어', phrase: '드래그 번역', translator: '번역기' };
+const KIND_LABEL = { word: '단어', phrase: '드래그 번역', explain: '드래그 풀이', translator: '번역기' };
 
 function saveVocabItem({ source, translated, detail = '', kind = 'word' }){
   const src = (source || '').replace(/\s+/g, ' ').trim();
@@ -850,6 +861,7 @@ function saveVocabFile(){
 $('openVocab').onclick = openVocabModal;
 $('openVocabEnd').onclick = openVocabModal;
 $('closeVocab').onclick = () => $('vocabModal').hidden = true;
+$('vocabModal').onclick = e => { if (e.target === $('vocabModal')) $('vocabModal').hidden = true; };
 $('saveVocab').onclick = saveVocabFile;
 
 /* ---------- 단어 감싸기 ---------- */
@@ -893,16 +905,19 @@ async function fileDoc(file){
       wrap.append(canvas);
       for (const item of (await page.getTextContent()).items){
         if (!item.str.trim()) continue;
-        const [, , , , x, y] = pdfjsLib.Util.transform(view.transform, item.transform);
-        const h = item.height * scale, full = measure.measureText(item.str).width || 1;
-        const ratio = item.width * scale / full;
+        const tx = pdfjsLib.Util.transform(view.transform, item.transform);
+        const x = tx[4], y = tx[5];
+        const h = Math.max(8, Math.hypot(tx[2], tx[3]) || (item.height * scale) || 12);
+        const full = measure.measureText(item.str).width || 1;
+        const ratio = (item.width * scale) / full;
         for (const m of item.str.matchAll(/\S+/g)){
           const word = strip(m[0]);
           if (!word) continue;
           const start = m.index + m[0].indexOf(word);
-          const span = el('span', word + ' ', 'w');
+          const span = el('span', word, 'w');
           span.dataset.word = word;
-          span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${measure.measureText(word).width * ratio}px;height:${h * 1.2}px;font-size:${h}px`;
+          const wPx = Math.max(8, measure.measureText(word).width * ratio);
+          span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${wPx}px;height:${h * 1.25}px;font-size:${h}px`;
           wrap.append(span);
         }
       }
@@ -972,7 +987,7 @@ function fetchWordInfo(word, context){
   return req;
 }
 
-/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역 말풍선 (Gemini) ---------- */
+/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역/풀이 말풍선 (Gemini) ---------- */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 let log = [], minutes = null, interim = '', micBlocked = false, translator = Promise.resolve(null);
 let justDragged = false;
@@ -984,6 +999,31 @@ function makeTranslator(){
 }
 function scrollCaps(stick){ if (stick) $('capList').scrollTop = $('capList').scrollHeight; }
 const nearBottom = () => $('capList').scrollHeight - $('capList').scrollTop - $('capList').clientHeight < 60;
+
+async function translateCaption(cleaned){
+  if (lang === 'ko') return '';
+  const demo = DEMO_CAPTIONS.find(c => norm(c.ko) === norm(cleaned));
+  if (demo && demo[lang]) return demo[lang];
+  try {
+    const trObj = await translator;
+    if (trObj){
+      const out = await trObj.translate(cleaned);
+      if (out) return out;
+    }
+  } catch {}
+  try {
+    const data = await askGemini('translate', {
+      text: cleaned,
+      from: '한국어',
+      to: LANGS[lang].name,
+      lang,
+      context: getMeetingContext()
+    });
+    return data.result || '';
+  } catch {
+    return '';
+  }
+}
 
 function addUtterance(text){
   const cleaned = (text || '').replace(/\s+/g, ' ').trim();
@@ -1005,12 +1045,13 @@ function addUtterance(text){
   $('capList').insertBefore(block, $('interim'));
   scrollCaps(stick);
   updateMeetingAI();
-  const demo = lang !== 'ko' && DEMO_CAPTIONS.find(c => norm(c.ko) === norm(cleaned));
-  (demo && demo[lang] ? Promise.resolve(demo[lang]) : translator.then(trObj => trObj && trObj.translate(cleaned))).then(out => {
+  translateCaption(cleaned).then(out => {
     if (!out) return;
     const follow = nearBottom();
-    item.tr = tr.textContent = out; scrollCaps(follow); renderLog();
-  }).catch(() => {});
+    item.tr = tr.textContent = out;
+    scrollCaps(follow);
+    renderLog();
+  });
   renderLog();
 }
 function setInterim(text){
@@ -1018,7 +1059,7 @@ function setInterim(text){
   interim = text; $('interim').textContent = text; scrollCaps(stick);
 }
 
-// 자료 내 단어 클릭 시 말풍선 번역 표시
+// 자료 내 단어 클릭 시 말풍선 표시
 $('viewer').addEventListener('click', e => {
   if (justDragged) return;
   const word = e.target.closest('.w');
@@ -1027,26 +1068,131 @@ $('viewer').addEventListener('click', e => {
   tip(word);
 });
 
-// 여러 단어·문장 드래그 번역 (자막 & 자료 공통)
-$('work').addEventListener('mouseup', e => {
+/* --- PDF 전용 드래그 선택 (absolute 단어 레이어 안정 지원) --- */
+let pdfDrag = null;
+
+function getPdfWordsOrdered(pdfEl){
+  const items = [...pdfEl.querySelectorAll('.w')].map(el => ({ el, r: el.getBoundingClientRect() }));
+  items.sort((a, b) => {
+    const cyA = a.r.top + a.r.height / 2;
+    const cyB = b.r.top + b.r.height / 2;
+    const tol = Math.max(8, Math.min(a.r.height, b.r.height) * 0.65);
+    return Math.abs(cyA - cyB) <= tol ? a.r.left - b.r.left : cyA - cyB;
+  });
+  return items;
+}
+
+function findNearestPdfIdx(items, x, y){
+  let best = -1, minDist = Infinity;
+  for (let i = 0; i < items.length; i++){
+    const r = items[i].r;
+    const dx = Math.max(r.left - x, 0, x - r.right);
+    const dy = Math.max(r.top - y, 0, y - r.bottom);
+    const d = Math.hypot(dx, dy * 1.5);
+    if (d < minDist){ minDist = d; best = i; }
+  }
+  return best;
+}
+
+function selectPdfRange(items, x1, y1, x2, y2){
+  if (!items.length) return [];
+  const dy = Math.abs(y2 - y1);
+  if (dy < 22){
+    const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+    const midY = (y1 + y2) / 2;
+    const lineHits = items.filter(({ r }) => {
+      const cy = r.top + r.height / 2;
+      return Math.abs(cy - midY) <= Math.max(14, r.height * 0.9) && r.right >= minX && r.left <= maxX;
+    });
+    if (lineHits.length) return lineHits.map(i => i.el);
+  }
+  const idxA = findNearestPdfIdx(items, x1, y1);
+  const idxB = findNearestPdfIdx(items, x2, y2);
+  if (idxA === -1 || idxB === -1) return [];
+  const from = Math.min(idxA, idxB), to = Math.max(idxA, idxB);
+  return items.slice(from, to + 1).map(i => i.el);
+}
+
+$('viewer').addEventListener('mousedown', e => {
+  if (state !== 'meeting' || e.button !== 0) return;
+  const pdfEl = e.target.closest('.pdf');
+  if (!pdfEl) return;
+  const items = getPdfWordsOrdered(pdfEl);
+  if (!items.length) return;
+  e.preventDefault();
+  pdfDrag = { pdfEl, items, startX: e.clientX, startY: e.clientY, moved: false, selected: [] };
+});
+
+document.addEventListener('mousemove', e => {
+  if (!pdfDrag) return;
+  if (!pdfDrag.moved && Math.hypot(e.clientX - pdfDrag.startX, e.clientY - pdfDrag.startY) >= 6){
+    pdfDrag.moved = true;
+    document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  }
+  if (!pdfDrag.moved) return;
+  const nextSel = selectPdfRange(pdfDrag.items, pdfDrag.startX, pdfDrag.startY, e.clientX, e.clientY);
+  const prevSet = new Set(pdfDrag.selected);
+  const nextSet = new Set(nextSel);
+  for (const el of prevSet) if (!nextSet.has(el)) el.classList.remove('hit');
+  for (const el of nextSet) if (!prevSet.has(el)) el.classList.add('hit');
+  pdfDrag.selected = nextSel;
+});
+
+// 여러 단어·문장 드래그 번역/풀이 (PDF + 텍스트 자료 + 자막 공통)
+document.addEventListener('mouseup', e => {
+  if (pdfDrag){
+    const drag = pdfDrag;
+    pdfDrag = null;
+    if (drag.moved && drag.selected.length){
+      justDragged = true;
+      setTimeout(() => { justDragged = false; }, 160);
+      const rects = drag.selected.map(s => s.getBoundingClientRect());
+      const combinedRect = {
+        left: Math.min(...rects.map(r => r.left)),
+        top: Math.min(...rects.map(r => r.top)),
+        right: Math.max(...rects.map(r => r.right)),
+        bottom: Math.max(...rects.map(r => r.bottom)),
+        width: Math.max(...rects.map(r => r.right)) - Math.min(...rects.map(r => r.left)),
+        height: Math.max(...rects.map(r => r.bottom)) - Math.min(...rects.map(r => r.top))
+      };
+      const phrase = drag.selected.map(s => s.dataset.word || s.textContent.trim()).join(' ').trim();
+      const context = drag.items.slice(0, 40).map(i => i.el.dataset.word).join(' ').slice(0, 140);
+      if (drag.selected.length === 1){
+        tipWord(phrase, context, combinedRect, true);
+      } else {
+        tipPhrase(phrase, context, combinedRect, true);
+      }
+      return;
+    }
+    return;
+  }
+
   if (state !== 'meeting') return;
   if ($('tip').contains(e.target)) return;
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed) return;
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
 
   const selectedText = sel.toString().replace(/\s+/g, ' ').trim();
   if (!selectedText) return;
 
+  const range = sel.getRangeAt(0);
+  const commonEl = range.commonAncestorContainer.nodeType === 1
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentElement;
   const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
   const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
-  const area = anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
-  if (!area) return;
+  const area = commonEl?.closest('#viewer, #capList') || anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
+  if (!area || area.querySelector('.pdf') && commonEl?.closest('.pdf')) return;
 
-  const rect = sel.getRangeAt(0).getBoundingClientRect();
+  let rect = range.getBoundingClientRect();
+  if (!rect || (!rect.width && !rect.height)){
+    const rects = range.getClientRects();
+    if (rects.length) rect = rects[0];
+  }
   if (!rect || (!rect.width && !rect.height)) return;
 
   justDragged = true;
-  setTimeout(() => { justDragged = false; }, 140);
+  setTimeout(() => { justDragged = false; }, 160);
 
   const words = selectedText.split(/\s+/).filter(Boolean);
   const blockEl = anchorEl?.closest('p, td, pre, .block') || area;
@@ -1061,12 +1207,24 @@ $('work').addEventListener('mouseup', e => {
 
 // 커서가 단어에 닿자마자 백그라운드에서 미리 뜻 요청 시작 (클릭 지연 최소화)
 $('work').addEventListener('mouseover', e => {
+  if (pdfDrag?.moved) return;
   const term = e.target.closest('#viewer .w, #capList .term');
   if (!term || state !== 'meeting') return;
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   fetchWordInfo(word, context).catch(() => {});
 });
+
+function isSameAsUserLang(text, userLang){
+  const koCount = (text.match(/[가-힣]/g) || []).length;
+  const viSpecial = (text.match(/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi) || []).length;
+  const latinCount = (text.match(/[a-zA-Z]/g) || []).length;
+
+  if (userLang === 'ko') return koCount > 0 && koCount >= latinCount * 0.2;
+  if (userLang === 'vi') return koCount === 0 && viSpecial > 0;
+  if (userLang === 'en') return koCount === 0 && viSpecial === 0 && latinCount > 0;
+  return false;
+}
 
 let tipTimer;
 let tipSeq = 0;
@@ -1081,7 +1239,7 @@ function positionTip(targetOrRect){
   const cx = (r.left + r.width / 2 - s.left) / k;
   const top = (r.top - s.top) / k;
   const bottom = (r.bottom - s.top) / k;
-  const boxW = box.offsetWidth || 296;
+  const boxW = box.offsetWidth || 304;
   const boxH = box.offsetHeight || 110;
   const left = Math.max(10, Math.min(cx - boxW / 2, 1337 - boxW - 10));
 
@@ -1122,11 +1280,12 @@ function tip(term){
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
-  tipWord(word, context, term);
+  tipWord(word, context, term, true);
 }
 
-async function tipWord(word, context, anchor){
+async function tipWord(word, context, anchor, keepHit = false){
   const seq = ++tipSeq;
+  if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
   const cacheKey = `${word}_${lang}`;
   const box = $('tip');
   if (!window._wordCache.has(cacheKey)){
@@ -1151,7 +1310,7 @@ async function tipWord(word, context, anchor){
 
     const nodes = [
       el('b', title),
-      el('div', mainDef || '설명을 불러오지 못했습니다.')
+      el('div', mainDef || t('설명을 불러오지 못했습니다.'))
     ];
     if (lang !== 'ko' && info.koDef && info.koDef !== mainDef){
       nodes.push(el('div', info.koDef, 'sub'));
@@ -1163,46 +1322,51 @@ async function tipWord(word, context, anchor){
   } catch (err) {
     if (seq !== tipSeq) return;
     console.error('단어 뜻 불러오기 오류:', err);
-    box.replaceChildren(el('b', word), el('div', '뜻을 불러오지 못했습니다. 다시 클릭해 보세요.'));
+    box.replaceChildren(el('b', word), el('div', t('설명을 불러오지 못했습니다.')));
     positionTip(anchor);
   }
   tipTimer = setTimeout(closeTip, 7500);
 }
 
-async function tipPhrase(phrase, context, rect){
+async function tipPhrase(phrase, context, rect, keepHit = false){
   const seq = ++tipSeq;
-  document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
   const box = $('tip');
   const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
-  box.replaceChildren(el('b', displaySrc), el('div', t('번역 중...'), 'sub'));
+  const sameLang = isSameAsUserLang(phrase, lang);
+
+  box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명 불러오는 중...') : t('번역 중...'), 'sub'));
   box.hidden = false;
   positionTip(rect);
 
   clearTimeout(tipTimer);
 
-  const hasKorean = /[가-힣]/.test(phrase);
-  const from = hasKorean ? '한국어' : '자동 감지';
-  const to = hasKorean
-    ? (lang === 'ko' ? 'English' : LANGS[lang].name)
-    : (lang === 'en' ? '한국어' : LANGS[lang].name);
-
   try {
-    const data = await askGemini('translate', { text: phrase, from, to, lang, context: getMeetingContext() });
+    const meetingCtx = getMeetingContext();
+    const data = sameLang
+      ? await askGemini('explain', { text: phrase, lang, context: meetingCtx })
+      : await askGemini('translate', {
+          text: phrase,
+          from: /[가-힣]/.test(phrase) ? '한국어' : '자동 감지',
+          to: LANGS[lang].name,
+          lang,
+          context: meetingCtx
+        });
     if (seq !== tipSeq) return;
 
-    const translated = data.result || '';
-    if (translated){
+    const output = data.result || '';
+    if (output){
       saveVocabItem({
         source: phrase,
-        translated,
+        translated: output,
         detail: data.pron || '',
-        kind: 'phrase'
+        kind: sameLang ? 'explain' : 'phrase'
       });
     }
 
     const nodes = [
       el('b', displaySrc),
-      el('div', translated || t('번역에 실패했습니다.'))
+      el('div', output || (sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.')))
     ];
     if (data.pron) nodes.push(el('div', data.pron, 'sub'));
     nodes.push(makeQuestionButton(phrase, context, rect));
@@ -1211,8 +1375,8 @@ async function tipPhrase(phrase, context, rect){
     positionTip(rect);
   } catch (err) {
     if (seq !== tipSeq) return;
-    console.error('드래그 번역 오류:', err);
-    box.replaceChildren(el('b', displaySrc), el('div', t('번역에 실패했습니다.')));
+    console.error('드래그 번역/풀이 오류:', err);
+    box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.')));
     positionTip(rect);
   }
   tipTimer = setTimeout(closeTip, 9000);
@@ -1290,7 +1454,15 @@ function sliceAfterNonSpace(str, count){
   let seen = 0;
   for (let i = 0; i < str.length; i++){
     if (!/\s/.test(str[i])) seen++;
-    if (seen === count) return str.slice(i + 1).trimStart();
+    if (seen === count){
+      let next = i + 1;
+      // 음성 인식 수정으로 단어 중간에 걸친 경우 다음 공백 경계로 보정
+      if (next < str.length && !/\s/.test(str[next]) && !/\s/.test(str[i])){
+        const spaceIdx = str.indexOf(' ', next);
+        if (spaceIdx !== -1 && spaceIdx - next <= 4) next = spaceIdx + 1;
+      }
+      return str.slice(next).trimStart();
+    }
   }
   return '';
 }
@@ -1330,7 +1502,7 @@ function startListening(){
         committedByIdx.delete(i);
       } else if (remaining){
         const parts = splitSentences(remaining);
-        if (parts.length > 1 && parts[parts.length - 1].length >= 4){
+        if (parts.length > 1 && parts[parts.length - 1].length >= 6){
           const toCommit = parts.slice(0, -1);
           let addedNonSpace = 0;
           for (const sent of toCommit){
@@ -1379,28 +1551,73 @@ function stopListening(){
 
 function renderLog(){
   $('logList').textContent = '';
-  if (!log.length) $('logList').textContent = '아직 기록된 내용이 없습니다.';
+  if (!log.length) $('logList').textContent = t('아직 기록된 내용이 없습니다.');
   for (const item of log){
     const p = el('p'); p.append(el('b', `[${item.time}] `), item.text);
     if (item.tr) p.append(el('br'), el('span', item.tr, 'sub'));
     $('logList').append(p);
   }
 }
+
+/* ---------- 회의록 저장 (완료 화면 요약 버전 + 전체 스크립트 통합) ---------- */
 function saveLog(){
-  const body = log.map(i => `[${i.time}] ${i.text}` + (i.tr ? `\r\n        ${i.tr}` : '')).join('\r\n');
-  const groups = [['결정 사항', aiSummary.decided], ['논의 중', aiSummary.open]];
-  const summary = groups.map(([name, items]) => `[${t(name)}]\r\n` + items.map(i => '- ' + i.title + '\r\n  ' + i.text).join('\r\n')).join('\r\n\r\n');
+  const line = '========================================';
+  const titleText = $('title').textContent.trim();
+  const dateText = $('date').textContent.trim();
+
+  const headerSection = [
+    line,
+    `${titleText} (${dateText})`,
+    `${t('회의 시간')}: ${clock()}`,
+    line
+  ].join('\r\n');
+
+  const flowLine = aiSummary.flow || t('아직 기록된 내용이 없습니다.');
+  const formatGroup = (name, items) => {
+    const body = items.length
+      ? [...items].reverse().map(i => `- ${i.title}\r\n  ${i.text}`).join('\r\n')
+      : `- ${t('아직 없어요.')}`;
+    return `■ ${t(name)}\r\n${body}`;
+  };
+
+  const summarySection = [
+    `[${t('회의 요약')}]`,
+    `■ ${t('회의 흐름')}\r\n- ${flowLine}`,
+    formatGroup('결정 사항', aiSummary.decided),
+    formatGroup('논의 중', aiSummary.open)
+  ].join('\r\n\r\n');
+
+  const activitySection = [
+    `[${t('나의 활동 요약')}]`,
+    `- ${t('번역한 항목')}: ${vocab.length}${t('개')}`,
+    `- ${t('질문 추천받기')}: ${asked}${t('회')}`,
+    `- ${t('추가한 자료')}: ${added}${t('개')}`
+  ].join('\r\n');
+
+  const scriptBody = log.length
+    ? log.map(i => `[${i.time}] ${i.text}` + (i.tr ? `\r\n        ${i.tr}` : '')).join('\r\n')
+    : t('아직 기록된 내용이 없습니다.');
+
+  const scriptSection = [
+    line,
+    `[${t('전체 스크립트')}]`,
+    scriptBody
+  ].join('\r\n');
+
+  const fullText = [headerSection, summarySection, activitySection, scriptSection].join('\r\n\r\n');
   const a = el('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + $('title').textContent + ' ' + $('date').textContent + '\r\n\r\n' + (summary ? summary + '\r\n\r\n' : '') + body], { type: 'text/plain' }));
-  a.download = '회의록.txt'; a.click();
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + fullText], { type: 'text/plain;charset=utf-8' }));
+  a.download = '회의록.txt';
+  a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-$('openLog').onclick = () => { renderLog(); $('minutes').hidden = false; };
+
+$('openLog').onclick = () => { closeTip(); renderLog(); $('minutes').hidden = false; };
 $('closeLog').onclick = () => $('minutes').hidden = true;
+$('minutes').onclick = e => { if (e.target === $('minutes')) $('minutes').hidden = true; };
 $('saveLog').onclick = $('saveEnd').onclick = saveLog;
 
 /* ---------- 4. 하단 번역기 (Gemini + 맥락 반영 + 단어장 자동 기록 + 아이콘 버튼) ---------- */
-const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 let transTimer;
 
 function getMeetingContext(){
@@ -1565,7 +1782,7 @@ const TUT_SCENES = {
     {
       selector: '#begin',
       prefer: 'top',
-      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그 번역, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
+      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그 번역·풀이, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
       en: { title: 'Start Meeting', desc: 'Click to enter the meeting with auto-split captions, drag-to-translate, vocabulary book, and AI summary.' },
       vi: { title: 'Bắt đầu cuộc họp', desc: 'Nhấn để vào phòng họp với phụ đề tự tách câu, dịch bôi đen, sổ từ vựng và tóm tắt AI.' }
     },
@@ -1589,21 +1806,21 @@ const TUT_SCENES = {
     {
       selector: '#openVocab',
       prefer: 'right',
-      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장 드래그, 번역기로 번역한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
+      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장 드래그, 번역기로 확인한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
       en: { title: 'Personal Vocabulary', desc: 'Words and sentences you click, drag, or translate are saved automatically. Review or export them anytime, even after the meeting.' },
       vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ và câu bạn nhấn, bôi đen hoặc dịch sẽ tự động lưu lại. Bạn có thể xem lại và xuất tệp trong lẫn sau cuộc họp.' }
     },
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가 & 자료 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. 자료 속 단어를 클릭하거나 문장을 드래그해 바로 번역해 보세요.' },
-      en: { title: 'Add & Translate Materials', desc: 'Upload a PDF, image, or text file alongside captions. Click any word or drag a sentence inside the document to translate it.' },
-      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản để xem cạnh phụ đề. Nhấn vào từ hoặc bôi đen câu trong tài liệu để dịch ngay.' }
+      ko: { title: '회의 자료 추가 & 자료 번역', desc: 'PDF, 이미지, 텍스트를 올리면 자막과 나란히 표시됩니다. PDF·텍스트 자료 속 단어를 클릭하거나 문장을 드래그해 바로 확인해 보세요.' },
+      en: { title: 'Add & Translate Materials', desc: 'Upload a PDF, image, or text file alongside captions. Click any word or drag a sentence inside PDF/text documents to translate it.' },
+      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải lên PDF, ảnh hoặc văn bản để xem cạnh phụ đề. Nhấn vào từ hoặc bôi đen câu trong PDF/văn bản để dịch ngay.' }
     },
     {
       selector: '#caps',
       prefer: 'bottom',
-      ko: { title: '자동 문장 자막 & 클릭·드래그 번역', desc: '긴 발화도 문장 끝을 인식해 자동으로 잘라 보여줍니다. 단어 클릭은 물론 여러 단어·문장을 드래그하면 번역과 질문 추천이 뜹니다.' },
+      ko: { title: '자동 문장 자막 & 클릭·드래그 번역', desc: '긴 발화도 문장 끝을 인식해 자동으로 잘라 보여줍니다. 단어 클릭은 물론 여러 단어·문장을 드래그하면 내 언어로 번역·풀이와 질문 추천이 뜹니다.' },
       en: { title: 'Auto-Split Captions & Drag Translate', desc: 'Long speech automatically splits at sentence endings. Click a word or drag multiple words/sentences for translation and suggested questions.' },
       vi: { title: 'Phụ đề tự tách câu & Dịch bôi đen', desc: 'Lời nói dài tự động tách theo hết câu cho dễ đọc. Nhấn từ hoặc bôi đen cụm từ/câu để xem bản dịch và gợi ý câu hỏi.' }
     },
@@ -1624,9 +1841,9 @@ const TUT_SCENES = {
     {
       selector: '#stop',
       prefer: 'bottom',
-      ko: { title: '회의 종료하기', desc: '회의를 마치고 최종 요약, 활동 리포트, 저장된 단어장을 한눈에 확인하고 파일로 저장할 수 있습니다.' },
-      en: { title: 'End Meeting', desc: 'Finish the session to review your final summary, activity report, and saved vocabulary book, and export them.' },
-      vi: { title: 'Kết thúc cuộc họp', desc: 'Kết thúc phiên họp để xem tóm tắt cuối cùng, báo cáo hoạt động, sổ từ vựng đã lưu và tải xuống.' }
+      ko: { title: '회의 종료하기', desc: '회의를 마치고 최종 요약, 활동 리포트, 저장된 단어장을 확인하고 요약+전체 스크립트 회의록으로 저장할 수 있습니다.' },
+      en: { title: 'End Meeting', desc: 'Finish the session to review your summary, activity report, and vocabulary book, and export the summary + full transcript.' },
+      vi: { title: 'Kết thúc cuộc họp', desc: 'Kết thúc phiên họp để xem tóm tắt, báo cáo hoạt động, sổ từ vựng và tải xuống biên bản đầy đủ.' }
     },
     TUT_HELP_STEP
   ]
@@ -1738,6 +1955,7 @@ $('tutSkip').onclick = endTutorial;
 $('helpTut').onclick = () => startTutorial(state);
 addEventListener('keydown', e => {
   if (!$('vocabModal').hidden && e.key === 'Escape'){ $('vocabModal').hidden = true; return; }
+  if (!$('minutes').hidden && e.key === 'Escape'){ $('minutes').hidden = true; return; }
   if ($('tutLayer').hidden) return;
   if (e.key === 'Escape') endTutorial();
   else if (e.key === 'ArrowRight' || e.key === 'Enter') $('tutNext').click();
@@ -1757,7 +1975,7 @@ $('begin').onclick = () => {
   $('title').textContent = ($('project').value || t('프로젝트 001')) + ' / ' + ($('meet').value || t('회의 001'));
   const d = new Date();
   $('date').textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}`;
-  seconds = 0; paused = false; log = []; vocab = []; asked = 0; added = 0; aiSummary = { decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
+  seconds = 0; paused = false; log = []; vocab = []; asked = 0; added = 0; aiSummary = { flow: '', decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
   updateVocabBadge();
   show('meeting');
   $('capList').innerHTML = '<div style="color:#999">지난 발화</div><div id="interim"></div>';
@@ -1789,6 +2007,7 @@ $('finish').onclick = () => {
   speechSynthesis.cancel();
   $('dim').hidden = true;
   $('vocabModal').hidden = true;
+  $('minutes').hidden = true;
   renderSummary();
   $('nWords').textContent = vocab.length + t('개');
   $('nAsk').textContent = asked + t('회');

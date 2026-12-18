@@ -28,7 +28,7 @@ ${payload.transcript}
   "open": [{ "title": "논의 주제(${langName})", "text": "짧은 한 문장(${langName})" }]
 }`;
   } else if (type === 'word_info') {
-    prompt = `회의 중 등장한 단어 "${payload.word}"를 설명해 주세요. (참고 문맥: "${payload.context || ''}")
+    prompt = `회의 중 등장한 단어 "${payload.word}"를 15단어 이내로 쉽게 설명해 주세요. (참고 문맥: "${payload.context || ''}")
 반드시 아래 JSON 형식으로만 응답하세요.
 {
   "word": "${payload.word}",
@@ -38,13 +38,30 @@ ${payload.transcript}
   "example": "회의에서 쓸 법한 짧은 한국어 예문(1문장)"
 }`;
   } else if (type === 'question') {
-    prompt = `외국인 팀원이 회의 중 "${payload.word}"라는 단어를 이해하지 못해 질문하려 합니다. (문맥: "${payload.context || ''}")
+    const speaker = payload.lang === 'ko' ? '팀원이' : '외국인 팀원이';
+    prompt = `${speaker} 회의 중 "${payload.word}" 표현이나 내용을 더 정확히 이해하기 위해 질문하려 합니다. (참고 문맥: "${payload.context || ''}")
 반드시 아래 JSON 형식으로만 응답하세요.
 {
-  "ko": "자연스러운 한국어 질문 1문장 (예: OOO은 어떤 의미인가요?)",
+  "ko": "회의에서 바로 물어보기 자연스러운 정중한 한국어 질문 1문장 (해요체)",
   "translated": "위 질문의 ${langName} 번역",
-  "pron": "위 한국어 질문의 로마자(${langName} 화자가 읽기 쉬운) 발음"
+  "pron": "${payload.lang === 'ko' ? '' : `위 한국어 질문의 로마자(${langName} 화자가 읽기 쉬운) 발음`}"
 }`;
+  } else if (type === 'explain') {
+    prompt = `당신은 팀 프로젝트 회의 도우미입니다.
+아래 [회의 맥락]을 참고하여 [선택한 내용]이 어떤 뜻인지 ${langName}로 알기 쉽게 1~2문장으로 핵심 풀이해 주세요.
+어려운 전문 용어나 외래어가 포함되어 있다면 쉬운 일상 표현으로 풀어서 설명하세요.
+
+반드시 아래 JSON 형식으로만 응답하세요.
+{
+  "result": "${langName}로 작성한 쉬운 설명(1~2문장)",
+  "pron": ""
+}
+
+[회의 맥락]
+${payload.context || '(아직 기록된 회의 내용 없음)'}
+
+[선택한 내용]
+"${payload.text}"`;
   } else if (type === 'translate') {
     prompt = `당신은 다국어 팀 프로젝트 회의의 실시간 통역 도우미입니다.
 아래 [회의 맥락]을 참고하여 [번역할 문장]을 ${payload.from}에서 ${payload.to}로 자연스럽게 번역하세요.
@@ -56,7 +73,7 @@ ${payload.transcript}
 4. 반드시 아래 JSON 형식으로만 응답하세요.
 {
   "result": "번역된 문장",
-  "pron": "도착 언어(${payload.to})가 한국어일 때만 로마자 발음 표기, 한국어가 아니면 빈 문자열"
+  "pron": "도착 언어(${payload.to})가 한국어일 때만 외국인이 읽을 수 있는 로마자 발음 표기, 한국어가 아니면 빈 문자열"
 }
 
 [회의 맥락]
@@ -68,7 +85,7 @@ ${payload.context || '(아직 기록된 회의 내용 없음)'}
     return res.status(400).json({ error: 'Invalid type' });
   }
 
-  const fastTypes = ['word_info', 'translate'];
+  const fastTypes = ['word_info', 'translate', 'explain'];
   const primaryModel = fastTypes.includes(type) ? 'gemini-3.5-flash-lite' : MODEL;
 
   const callGateway = (modelName) => fetch(`${BASE_URL}/chat/completions`, {
@@ -80,7 +97,7 @@ ${payload.context || '(아직 기록된 회의 내용 없음)'}
     body: JSON.stringify({
       model: modelName,
       messages: [
-        { role: 'system', content: 'Reply with compact valid JSON only. Keep definitions under 15 words.' },
+        { role: 'system', content: 'Reply with valid JSON only.' },
         { role: 'user', content: prompt }
       ],
       temperature: 0.2,
