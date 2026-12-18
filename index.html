@@ -130,54 +130,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #viewer{position:absolute;left:12px;top:62px;width:642px;height:286px;border:1px solid var(--border);border-radius:10px;background:#eef1f7;overflow:auto;user-select:text;-webkit-user-select:text}
 #doc{width:553px;min-height:100%;margin:0 auto;background:#fff;padding:0 25px 130px}
 #doc.empty{display:flex;align-items:center;justify-content:center;padding:0}
-.office-doc table,.slide-canvas table,.hwp-page table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.55;margin:10px 0}
-.office-doc td,.office-doc th,.slide-canvas td,.slide-canvas th,.hwp-page td,.hwp-page th{padding:6px 8px;border:1px solid #cfd8e6;text-align:left;vertical-align:top}
-.office-doc th,.slide-canvas th,.hwp-page th{background:#edf1f8;color:#1e2433;font-weight:700}
-.band{margin:25px -25px 0;background:#c97474;color:#fff;padding:6px 25px;font-size:11px;font-weight:700}
-.office-doc h1,.hwp-page h1{font-size:21px;color:#1e2433;margin:18px 0 10px;line-height:1.4}
-.office-doc h2,.hwp-page h2{font-size:18px;color:#1e2433;margin:16px 0 8px;line-height:1.4}
-.office-doc h3,.hwp-page h3{font-size:16px;color:#27314a;margin:14px 0 6px;line-height:1.45}
 #doc pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:2.1;margin:0;padding-top:16px}
-
-/* DOCX 원본 근사 렌더링 (docx-preview) */
-.docx-host{margin:0 -25px;width:553px;overflow:hidden;position:relative;background:#eef1f7}
-.docx-scale-inner{transform-origin:top left}
-.docx-host .docx-wrapper{background:#eef1f7!important;padding:12px!important;display:flex;flex-direction:column;align-items:center;gap:12px}
-.docx-host section.docx{box-shadow:0 3px 12px rgba(30,41,82,.14)!important;margin:0!important;background:#fff}
-.docx-host img{cursor:crosshair;user-select:none;-webkit-user-select:none}
-
-/* HWP / HWPX 문서 용지 스타일 */
-.hwp-doc{margin:0 -25px;padding:12px 14px 20px;background:#eef1f7}
-.hwp-page{background:#fff;border:1px solid #d9e0ec;box-shadow:0 3px 12px rgba(30,41,82,.09);padding:30px 32px;font-size:14px;line-height:1.85;color:#1e2433;word-break:keep-all;overflow-wrap:anywhere}
-.hwp-page p{margin:0 0 8px}
-.hwp-page .hwp-note{font-size:11.5px;color:var(--muted);background:#f5f7fc;border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-bottom:14px}
-.hwp-page .img-wrap{margin:12px 0;border:1px solid var(--border);border-radius:6px;overflow:hidden}
-
-/* 일반 오피스 폴백 */
-.office-doc{padding-top:18px;font-size:15px;line-height:1.85;color:#1e2433;word-break:keep-all;overflow-wrap:anywhere}
-.office-doc p{margin:0 0 10px}
-.office-doc ul,.office-doc ol{margin:0 0 12px;padding-left:22px}
-.office-doc li{margin-bottom:4px}
-.office-doc .img-wrap{margin:12px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden}
-
-/* PPTX 슬라이드 캔버스 (실제 비율·위치 근사) */
-.slide-deck{margin:0 -25px;padding:12px 14px 20px;background:#eef1f7;display:flex;flex-direction:column;gap:14px}
-.slide-frame{position:relative}
-.slide-num{font-size:11px;font-weight:700;color:#556078;margin:0 0 5px 2px}
-.slide-canvas{position:relative;width:525px;background:#ffffff;border:1px solid #d4dce8;border-radius:6px;box-shadow:0 4px 14px rgba(30,41,82,.1);overflow:hidden;color:#1e2433}
-.slide-obj{position:absolute;overflow:visible}
-.slide-obj.slide-text{padding:2px 4px;word-break:keep-all;overflow-wrap:anywhere;line-height:1.32}
-.slide-obj.slide-text p{margin:0 0 3px}
-.slide-obj.slide-text p:last-child{margin-bottom:0}
-.slide-obj.img-wrap{margin:0}
-.slide-obj.img-wrap img{width:100%;height:100%;object-fit:contain}
-.slide-obj.slide-tbl{overflow:auto}
-.slide-obj.slide-tbl table{margin:0;font-size:10.5px;background:rgba(255,255,255,.92)}
-.slide-obj.slide-tbl td,.slide-obj.slide-tbl th{padding:3px 5px}
-.slide-fallback{padding:18px 20px;font-size:13.5px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
-.slide-fallback p{margin:0 0 6px}
-.slide-fallback .img-wrap{margin:10px 0 0;border:1px solid var(--border);border-radius:6px;overflow:hidden}
-
 .img-wrap{position:relative;margin:0 -25px;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .img-wrap img{width:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 .pdf{position:relative;margin:0 -25px 10px;user-select:none;-webkit-user-select:none;cursor:text}
@@ -267,7 +220,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
   pointer-events:none;
 }
 #dropCard{
-  width:470px;
+  width:460px;
   max-width:100%;
   background:#ffffff;
   border:2.5px dashed var(--primary);
@@ -533,7 +486,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <div id="notes"></div>
       <button id="openVocab"><span>단어장</span><span id="vocabCount">0</span></button>
       <button id="add">+ 자료 추가하기</button>
-      <input type="file" id="file" accept=".pdf,.docx,.pptx,.hwpx,.hwp,.txt,.md,image/*" multiple hidden>
+      <input type="file" id="file" accept=".pdf,.txt,.md,image/*" multiple hidden>
     </div>
     <div class="box" id="work">
       <div class="head m">
@@ -608,7 +561,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
     </div>
     <h3>파일을 여기에 놓아 자료로 추가하세요</h3>
-    <p>PDF · DOCX · PPTX · HWP · HWPX · TXT · MD · 이미지</p>
+    <p>PDF · 이미지 · TXT · MD</p>
   </div>
 </div>
 
@@ -666,11 +619,6 @@ button:not(:disabled):active{transform:scale(.97)}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.5/dist/docx-preview.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/cfb@1.2.2/cfb.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
@@ -765,18 +713,10 @@ const UI = {
   "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."],
   "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"],
   "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."],
-  "DOCX 라이브러리를 불러오지 못했습니다.": ["Could not load the DOCX library.", "Không tải được thư viện DOCX."],
-  "HWP 파서 라이브러리를 불러오지 못했습니다.": ["Could not load the HWP parser library.", "Không tải được thư viện đọc HWP."],
-  "문서 압축 해제 라이브러리를 불러오지 못했습니다.": ["Could not load the document parser library.", "Không tải được thư viện đọc tài liệu."],
-  "문서에서 읽을 수 있는 내용을 찾지 못했습니다.": ["No readable content found in this document.", "Không tìm thấy nội dung có thể đọc trong tài liệu này."],
-  "암호화된 .hwp 파일은 열 수 없습니다.": ["Password-protected .hwp files cannot be opened.", "Không thể mở tệp .hwp có mật khẩu."],
-  "배포용 .hwp 문서는 미리보기 텍스트만 표시됩니다. 전체 서식은 PDF 또는 .hwpx로 저장해 올려주세요.": ["Distribution-locked .hwp file: showing preview text only. Save as PDF or .hwpx for full content.", "Tệp .hwp phân phối: chỉ hiển thị văn bản xem trước. Hãy lưu dạng PDF hoặc .hwpx để xem đầy đủ."],
-  "지원하지 않는 구형 HWP 버전입니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.": ["Unsupported legacy HWP version. Please save as PDF or .hwpx.", "Phiên bản HWP cũ không được hỗ trợ. Hãy lưu dạng PDF hoặc .hwpx."],
-  "구형 .doc/.ppt 파일은 지원하지 않습니다. .docx/.pptx 또는 PDF로 저장해 올려주세요.": ["Legacy .doc/.ppt files are not supported. Please save as .docx/.pptx or PDF.", "Không hỗ trợ tệp .doc/.ppt cũ. Hãy lưu dưới dạng .docx/.pptx hoặc PDF."],
-  "지원하지 않는 파일 형식입니다. (PDF, DOCX, PPTX, HWP, HWPX, TXT, MD, 이미지)": ["Unsupported file type. (PDF, DOCX, PPTX, HWP, HWPX, TXT, MD, Images)", "Định dạng tệp không được hỗ trợ. (PDF, DOCX, PPTX, HWP, HWPX, TXT, MD, Ảnh)"],
+  "문서 파일(.docx, .pptx, .hwp 등)은 원본 서식 유지를 위해 PDF로 저장해 올려주세요.": ["Please save Office/HWP documents (.docx, .pptx, .hwp) as PDF to preserve the original layout.", "Vui lòng lưu tệp tài liệu (.docx, .pptx, .hwp) dưới dạng PDF để giữ nguyên định dạng gốc."],
+  "지원하지 않는 파일 형식입니다. (PDF, 이미지, TXT, MD)": ["Unsupported file type. (PDF, Images, TXT, MD)", "Định dạng tệp không được hỗ trợ. (PDF, Ảnh, TXT, MD)"],
   "파일을 여기에 놓아 자료로 추가하세요": ["Drop files here to add as materials", "Thả tệp vào đây để thêm làm tài liệu"],
-  "PDF · DOCX · PPTX · HWP · HWPX · TXT · MD · 이미지": ["PDF · DOCX · PPTX · HWP · HWPX · TXT · MD · Images", "PDF · DOCX · PPTX · HWP · HWPX · TXT · MD · Hình ảnh"],
-  "슬라이드": ["Slide", "Trang chiếu"],
+  "PDF · 이미지 · TXT · MD": ["PDF · Images · TXT · MD", "PDF · Hình ảnh · TXT · MD"],
   "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."],
   "설명 불러오는 중...": ["Loading explanation...", "Đang tải giải thích..."],
   "설명을 불러오지 못했습니다.": ["Could not load explanation.", "Không thể tải giải thích."],
@@ -791,7 +731,7 @@ const UI = {
 };
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
-const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, .docx-host, .hwp-doc, .office-doc, .slide-deck, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
+const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
 function localize(node){
   if (node.nodeType === 3){
     if (node.parentElement?.closest(SKIP)) return;
@@ -1013,811 +953,18 @@ function wrapWords(root){
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
   while (walker.nextNode()){
     const parent = walker.currentNode.parentElement;
-    if (parent?.closest('.slide-num, .hwp-note, script, style, svg')) continue;
+    if (parent?.closest('script, style, svg')) continue;
     if (!walker.currentNode.textContent.trim()) continue;
     nodes.push(walker.currentNode);
   }
   nodes.forEach(n => n.replaceWith(...wordNodes(n.textContent)));
 }
 
-/* ---------- XML & 경로 헬퍼 ---------- */
-function resolveZipPath(baseDir, relTarget){
-  const parts = (baseDir + '/' + relTarget).split('/');
-  const stack = [];
-  for (const p of parts){
-    if (!p || p === '.') continue;
-    if (p === '..') stack.pop();
-    else stack.push(p);
-  }
-  return stack.join('/');
-}
-const childByLocal = (parent, name) => {
-  if (!parent) return null;
-  for (const n of parent.childNodes) if (n.nodeType === 1 && n.localName === name) return n;
-  return null;
-};
-const childrenByLocal = (parent, name) => {
-  if (!parent) return [];
-  const res = [];
-  for (const n of parent.childNodes) if (n.nodeType === 1 && n.localName === name) res.push(n);
-  return res;
-};
-const findByLocal = (root, name) => {
-  if (!root) return null;
-  for (const n of root.getElementsByTagName('*')) if (n.localName === name) return n;
-  return null;
-};
-const getAttrLocal = (node, name) => {
-  if (!node?.attributes) return '';
-  for (const a of node.attributes) if (a.localName === name) return a.value;
-  return '';
-};
-
-/* ---------- DOCX 원본 서식 렌더러 (docx-preview + mammoth 폴백) ---------- */
-function fitDocxScale(root){
-  const host = root.querySelector('.docx-host');
-  if (!host) return;
-  const inner = host.querySelector('.docx-scale-inner');
-  if (!inner) return;
-  inner.style.transform = '';
-  inner.style.width = '';
-  host.style.height = '';
-
-  const pages = [...inner.querySelectorAll('section.docx')];
-  const maxPageW = pages.reduce((m, p) => Math.max(m, p.offsetWidth || 0), 0);
-  const naturalW = Math.max(maxPageW + 24, inner.scrollWidth || 553);
-  const targetW = 553;
-  const scale = Math.min(1, targetW / naturalW);
-  inner.style.width = naturalW + 'px';
-  inner.style.transform = `scale(${scale})`;
-  host.style.height = Math.ceil(inner.scrollHeight * scale) + 'px';
-}
-
-async function parseDocx(file){
-  const buf = await file.arrayBuffer();
-
-  if (window.docx?.renderAsync){
-    try {
-      const host = el('div', undefined, 'docx-host');
-      const inner = el('div', undefined, 'docx-scale-inner');
-      host.append(inner);
-      await window.docx.renderAsync(buf.slice(0), inner, inner, {
-        className: 'docx',
-        inWrapper: true,
-        ignoreWidth: false,
-        ignoreHeight: false,
-        ignoreFonts: false,
-        breakPages: true,
-        useBase64URL: true
-      });
-      inner.querySelectorAll('img').forEach(img => { img.draggable = false; });
-      inner.querySelectorAll('section.docx').forEach(sec => wrapWords(sec));
-      if (inner.textContent.trim() || inner.querySelector('img')) return host;
-    } catch (e) {
-      console.warn('docx-preview 실패, mammoth로 폴백:', e);
-    }
-  }
-
-  if (!window.mammoth) throw new Error('DOCX 라이브러리를 불러오지 못했습니다.');
-  const { value: html } = await mammoth.convertToHtml({ arrayBuffer: buf });
-  const parsed = new DOMParser().parseFromString(html || '', 'text/html');
-  parsed.querySelectorAll('script, style, iframe, object').forEach(n => n.remove());
-  parsed.querySelectorAll('*').forEach(node => {
-    for (const attr of [...node.attributes]) if (/^on/i.test(attr.name)) node.removeAttribute(attr.name);
-  });
-
-  const wrap = el('div', undefined, 'office-doc');
-  while (parsed.body.firstChild) wrap.append(parsed.body.firstChild);
-  wrap.querySelectorAll('img').forEach(img => {
-    img.draggable = false;
-    const holder = el('div', undefined, 'img-wrap');
-    img.replaceWith(holder);
-    holder.append(img);
-  });
-  if (!wrap.textContent.trim() && !wrap.querySelector('img')){
-    throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-  }
-  wrapWords(wrap);
-  return wrap;
-}
-
-/* ---------- PPTX 슬라이드 비율·좌표 기반 렌더러 ---------- */
-function readXfrm(parentNode){
-  const spPr = childByLocal(parentNode, 'spPr');
-  const xfrm = childByLocal(spPr, 'xfrm') || childByLocal(parentNode, 'xfrm');
-  if (!xfrm) return null;
-  const off = childByLocal(xfrm, 'off');
-  const ext = childByLocal(xfrm, 'ext');
-  if (!off || !ext) return null;
-  const x = Number(off.getAttribute('x') || 0);
-  const y = Number(off.getAttribute('y') || 0);
-  const cx = Number(ext.getAttribute('cx') || 0);
-  const cy = Number(ext.getAttribute('cy') || 0);
-  if (cx <= 0 || cy <= 0) return null;
-  return { x, y, cx, cy };
-}
-
-function readSolidColor(node){
-  const fill = childByLocal(node, 'solidFill');
-  if (!fill) return '';
-  const srgb = childByLocal(fill, 'srgbClr');
-  if (srgb && srgb.getAttribute('val')) return '#' + srgb.getAttribute('val');
-  return '';
-}
-
-function getPlaceholderKey(sp){
-  const nv = childByLocal(sp, 'nvSpPr');
-  const nvPr = childByLocal(nv, 'nvPr');
-  const ph = childByLocal(nvPr, 'ph');
-  if (!ph) return null;
-  return {
-    type: ph.getAttribute('type') || '',
-    idx: ph.getAttribute('idx') || ''
-  };
-}
-
-function buildLayoutMap(layoutXml){
-  const map = { byIdx: new Map(), byType: new Map() };
-  const spTree = findByLocal(layoutXml, 'spTree');
-  if (!spTree) return map;
-  for (const sp of childrenByLocal(spTree, 'sp')){
-    const ph = getPlaceholderKey(sp);
-    const box = readXfrm(sp);
-    if (!ph || !box) continue;
-    if (ph.idx) map.byIdx.set(ph.idx, box);
-    if (ph.type && !map.byType.has(ph.type)) map.byType.set(ph.type, box);
-  }
-  return map;
-}
-
-function resolvePlaceholderBox(ph, layoutMap, slideCx, slideCy){
-  if (!ph) return null;
-  if (layoutMap){
-    if (ph.idx && layoutMap.byIdx.has(ph.idx)) return layoutMap.byIdx.get(ph.idx);
-    if (ph.type && layoutMap.byType.has(ph.type)) return layoutMap.byType.get(ph.type);
-  }
-  if (ph.type === 'title' || ph.type === 'ctrTitle'){
-    return { x: slideCx * 0.06, y: slideCy * 0.06, cx: slideCx * 0.88, cy: slideCy * 0.16 };
-  }
-  if (ph.type === 'subTitle'){
-    return { x: slideCx * 0.08, y: slideCy * 0.25, cx: slideCx * 0.84, cy: slideCy * 0.14 };
-  }
-  if (ph.type === 'body' || ph.type === 'obj'){
-    return { x: slideCx * 0.06, y: slideCy * 0.24, cx: slideCx * 0.88, cy: slideCy * 0.68 };
-  }
-  return null;
-}
-
-function renderPptTextBody(txBody, ptScale, isTitle){
-  const frag = document.createDocumentFragment();
-  let hasText = false;
-  for (const pNode of childrenByLocal(txBody, 'p')){
-    const pEl = el('p');
-    const pPr = childByLocal(pNode, 'pPr');
-    const algn = pPr?.getAttribute('algn');
-    if (algn === 'ctr') pEl.style.textAlign = 'center';
-    else if (algn === 'r') pEl.style.textAlign = 'right';
-
-    let lineHasText = false;
-    for (const child of pNode.childNodes){
-      if (child.nodeType !== 1) continue;
-      if (child.localName === 'r' || child.localName === 'fld'){
-        const tNode = childByLocal(child, 't');
-        const txt = tNode?.textContent || '';
-        if (!txt) continue;
-        lineHasText = true;
-        hasText = true;
-        const span = el('span', txt);
-        const rPr = childByLocal(child, 'rPr');
-        const szAttr = rPr?.getAttribute('sz');
-        const pt = szAttr ? Number(szAttr) / 100 : (isTitle ? 26 : 15);
-        span.style.fontSize = Math.max(9.5, Math.min(34, pt * ptScale)).toFixed(1) + 'px';
-        if (rPr?.getAttribute('b') === '1' || isTitle) span.style.fontWeight = '700';
-        if (rPr?.getAttribute('i') === '1') span.style.fontStyle = 'italic';
-        const clr = readSolidColor(rPr);
-        if (clr) span.style.color = clr;
-        pEl.append(span);
-      } else if (child.localName === 'br'){
-        pEl.append(el('br'));
-      }
-    }
-    if (lineHasText) frag.append(pEl);
-  }
-  return hasText ? frag : null;
-}
-
-function renderPptTable(tblNode){
-  const table = el('table');
-  for (const trNode of childrenByLocal(tblNode, 'tr')){
-    const tr = el('tr');
-    for (const tcNode of childrenByLocal(trNode, 'tc')){
-      const td = el('td');
-      const txBody = childByLocal(tcNode, 'txBody');
-      if (txBody){
-        const lines = [];
-        for (const p of childrenByLocal(txBody, 'p')){
-          const txt = [...p.getElementsByTagName('*')].filter(n => n.localName === 't').map(n => n.textContent).join('').trim();
-          if (txt) lines.push(txt);
-        }
-        lines.forEach((line, idx) => {
-          if (idx > 0) td.append(el('br'));
-          td.append(document.createTextNode(line));
-        });
-      }
-      tr.append(td);
-    }
-    if (tr.children.length) table.append(tr);
-  }
-  return table.children.length ? table : null;
-}
-
-function applyBoxPos(domEl, box, slideCx, slideCy){
-  domEl.style.left = ((box.x / slideCx) * 100).toFixed(2) + '%';
-  domEl.style.top = ((box.y / slideCy) * 100).toFixed(2) + '%';
-  domEl.style.width = ((box.cx / slideCx) * 100).toFixed(2) + '%';
-  domEl.style.height = ((box.cy / slideCy) * 100).toFixed(2) + '%';
-}
-
-async function parsePptx(file){
-  if (!window.JSZip) throw new Error('문서 압축 해제 라이브러리를 불러오지 못했습니다.');
-  const zip = await JSZip.loadAsync(await file.arrayBuffer());
-  const parser = new DOMParser();
-
-  // 슬라이드 원본 크기 읽기 (기본 16:9)
-  let slideCx = 12192000, slideCy = 6858000;
-  const presFile = zip.file('ppt/presentation.xml');
-  if (presFile){
-    const presXml = parser.parseFromString(await presFile.async('string'), 'application/xml');
-    const sldSz = findByLocal(presXml, 'sldSz');
-    if (sldSz){
-      const cx = Number(sldSz.getAttribute('cx'));
-      const cy = Number(sldSz.getAttribute('cy'));
-      if (cx > 0 && cy > 0){ slideCx = cx; slideCy = cy; }
-    }
-  }
-
-  const slideW = 525;
-  const slideH = Math.max(240, Math.round(slideW * (slideCy / slideCx)));
-  const ptScale = slideW / (slideCx / 12700);
-
-  const slideEntries = Object.keys(zip.files)
-    .map(path => {
-      const m = path.match(/^ppt\/slides\/slide(\d+)\.xml$/i);
-      return m ? { path, num: Number(m[1]) } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.num - b.num);
-
-  if (!slideEntries.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-
-  const deck = el('div', undefined, 'slide-deck');
-  const layoutCache = new Map();
-
-  for (const { path, num } of slideEntries){
-    const xml = parser.parseFromString(await zip.file(path).async('string'), 'application/xml');
-    const cSld = findByLocal(xml, 'cSld');
-    const spTree = findByLocal(xml, 'spTree');
-    if (!spTree) continue;
-
-    // 관계 파일에서 이미지 & 레이아웃 매핑 로드
-    const imgByRid = new Map();
-    let layoutMap = null;
-    const relsFile = zip.file(`ppt/slides/_rels/slide${num}.xml.rels`);
-    if (relsFile){
-      const relsXml = parser.parseFromString(await relsFile.async('string'), 'application/xml');
-      for (const rel of [...relsXml.getElementsByTagName('*')].filter(n => n.localName === 'Relationship')){
-        const rId = rel.getAttribute('Id') || '';
-        const type = rel.getAttribute('Type') || '';
-        const target = rel.getAttribute('Target') || '';
-        if (!target || /^https?:/i.test(target)) continue;
-        const resolved = resolveZipPath('ppt/slides', target);
-        if (type.endsWith('/image') && /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(resolved)){
-          const entry = zip.file(resolved);
-          if (entry){
-            const blob = await entry.async('blob');
-            imgByRid.set(rId, URL.createObjectURL(blob));
-          }
-        } else if (type.endsWith('/slideLayout')){
-          if (!layoutCache.has(resolved)){
-            const lf = zip.file(resolved);
-            if (lf){
-              const lXml = parser.parseFromString(await lf.async('string'), 'application/xml');
-              layoutCache.set(resolved, buildLayoutMap(lXml));
-            }
-          }
-          layoutMap = layoutCache.get(resolved) || null;
-        }
-      }
-    }
-
-    const frame = el('div', undefined, 'slide-frame');
-    frame.append(el('div', `${t('슬라이드')} ${num}`, 'slide-num'));
-    const canvas = el('div', undefined, 'slide-canvas');
-    canvas.style.height = slideH + 'px';
-
-    // 슬라이드 배경색 반영
-    const bgPr = findByLocal(childByLocal(cSld, 'bg'), 'bgPr');
-    const bgClr = readSolidColor(bgPr);
-    if (bgClr) canvas.style.background = bgClr;
-
-    let positionedCount = 0;
-    const unpositioned = [];
-
-    const mapGroupBox = (box, grp) => {
-      if (!box || !grp) return box;
-      return {
-        x: grp.offX + (box.x - grp.chOffX) * grp.scaleX,
-        y: grp.offY + (box.y - grp.chOffY) * grp.scaleY,
-        cx: box.cx * grp.scaleX,
-        cy: box.cy * grp.scaleY
-      };
-    };
-
-    const processContainer = (container, grpTransform = null) => {
-      for (const node of container.childNodes){
-        if (node.nodeType !== 1) continue;
-        const tag = node.localName;
-
-        if (tag === 'pic'){
-          const blip = findByLocal(node, 'blip');
-          const rId = getAttrLocal(blip, 'embed');
-          const url = imgByRid.get(rId);
-          if (!url) continue;
-          const rawBox = readXfrm(node);
-          const box = mapGroupBox(rawBox, grpTransform);
-          const imgWrap = el('div', undefined, box ? 'img-wrap slide-obj' : 'img-wrap');
-          const img = el('img');
-          img.src = url;
-          img.alt = `${t('슬라이드')} ${num}`;
-          img.draggable = false;
-          imgWrap.append(img);
-          if (box){
-            applyBoxPos(imgWrap, box, slideCx, slideCy);
-            canvas.append(imgWrap);
-            positionedCount++;
-          } else {
-            unpositioned.push(imgWrap);
-          }
-        } else if (tag === 'sp'){
-          const txBody = childByLocal(node, 'txBody');
-          if (!txBody) continue;
-          const ph = getPlaceholderKey(node);
-          const isTitle = ph && (ph.type === 'title' || ph.type === 'ctrTitle');
-          const frag = renderPptTextBody(txBody, ptScale, isTitle);
-          if (!frag) continue;
-
-          const rawBox = readXfrm(node) || resolvePlaceholderBox(ph, layoutMap, slideCx, slideCy);
-          const box = mapGroupBox(rawBox, grpTransform);
-          if (box){
-            const boxEl = el('div', undefined, 'slide-obj slide-text');
-            applyBoxPos(boxEl, box, slideCx, slideCy);
-            const fillClr = readSolidColor(childByLocal(node, 'spPr'));
-            if (fillClr && fillClr.toLowerCase() !== '#ffffff'){
-              boxEl.style.background = fillClr + '22';
-              boxEl.style.borderRadius = '4px';
-            }
-            boxEl.append(frag);
-            canvas.append(boxEl);
-            positionedCount++;
-          } else {
-            const pWrap = el('div');
-            pWrap.append(frag);
-            unpositioned.push(pWrap);
-          }
-        } else if (tag === 'graphicFrame'){
-          const tblNode = findByLocal(node, 'tbl');
-          if (!tblNode) continue;
-          const tblEl = renderPptTable(tblNode);
-          if (!tblEl) continue;
-          const rawBox = readXfrm(node);
-          const box = mapGroupBox(rawBox, grpTransform);
-          if (box){
-            const holder = el('div', undefined, 'slide-obj slide-tbl');
-            applyBoxPos(holder, box, slideCx, slideCy);
-            holder.append(tblEl);
-            canvas.append(holder);
-            positionedCount++;
-          } else {
-            unpositioned.push(tblEl);
-          }
-        } else if (tag === 'grpSp'){
-          const grpSpPr = childByLocal(node, 'grpSpPr');
-          const xfrm = childByLocal(grpSpPr, 'xfrm');
-          let nextGrp = grpTransform;
-          if (xfrm){
-            const off = childByLocal(xfrm, 'off');
-            const ext = childByLocal(xfrm, 'ext');
-            const chOff = childByLocal(xfrm, 'chOff');
-            const chExt = childByLocal(xfrm, 'chExt');
-            if (off && ext && chOff && chExt){
-              const cx = Number(ext.getAttribute('cx') || 0);
-              const cy = Number(ext.getAttribute('cy') || 0);
-              const chCx = Number(chExt.getAttribute('cx') || 1);
-              const chCy = Number(chExt.getAttribute('cy') || 1);
-              if (cx > 0 && cy > 0 && chCx > 0 && chCy > 0){
-                const base = mapGroupBox({
-                  x: Number(off.getAttribute('x') || 0),
-                  y: Number(off.getAttribute('y') || 0),
-                  cx, cy
-                }, grpTransform);
-                nextGrp = {
-                  offX: base.x,
-                  offY: base.y,
-                  chOffX: Number(chOff.getAttribute('x') || 0),
-                  chOffY: Number(chOff.getAttribute('y') || 0),
-                  scaleX: base.cx / chCx,
-                  scaleY: base.cy / chCy
-                };
-              }
-            }
-          }
-          processContainer(node, nextGrp);
-        }
-      }
-    };
-
-    processContainer(spTree);
-
-    if (!positionedCount && unpositioned.length){
-      canvas.style.height = 'auto';
-      canvas.style.minHeight = slideH + 'px';
-      const fb = el('div', undefined, 'slide-fallback');
-      unpositioned.forEach(item => fb.append(item));
-      canvas.append(fb);
-    }
-
-    if (positionedCount || unpositioned.length){
-      wrapWords(canvas);
-      frame.append(canvas);
-      deck.append(frame);
-    }
-  }
-
-  if (!deck.children.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-  return deck;
-}
-
-/* ---------- HWPX 파서 ---------- */
-function directTextExcludingTables(node){
-  let out = '';
-  const walk = cur => {
-    for (const child of cur.childNodes){
-      if (child.nodeType !== 1) continue;
-      if (child.localName === 'tbl') continue;
-      if (child.localName === 't') out += child.textContent;
-      else if (child.localName === 'lineBreak') out += ' ';
-      else walk(child);
-    }
-  };
-  walk(node);
-  return out.replace(/\s+/g, ' ').trim();
-}
-
-function buildHwpxTable(tblNode){
-  const table = el('table');
-  const rows = [...tblNode.childNodes].filter(n => n.nodeType === 1 && n.localName === 'tr');
-  for (const trNode of rows){
-    const tr = el('tr');
-    const cells = [...trNode.childNodes].filter(n => n.nodeType === 1 && n.localName === 'tc');
-    for (const tcNode of cells){
-      const td = el('td');
-      const ps = [...tcNode.getElementsByTagName('*')].filter(n => n.localName === 'p');
-      const lines = [];
-      for (const p of ps){
-        const txt = directTextExcludingTables(p);
-        if (txt) lines.push(txt);
-      }
-      lines.forEach((line, idx) => {
-        if (idx > 0) td.append(el('br'));
-        td.append(document.createTextNode(line));
-      });
-      tr.append(td);
-    }
-    if (tr.children.length) table.append(tr);
-  }
-  return table.children.length ? table : null;
-}
-
-async function parseHwpx(file){
-  if (!window.JSZip) throw new Error('문서 압축 해제 라이브러리를 불러오지 못했습니다.');
-  const zip = await JSZip.loadAsync(await file.arrayBuffer());
-  const sections = Object.keys(zip.files)
-    .map(path => {
-      const m = path.match(/^Contents\/section(\d+)\.xml$/i);
-      return m ? { path, num: Number(m[1]) } : null;
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.num - b.num);
-
-  if (!sections.length) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-
-  const outer = el('div', undefined, 'hwp-doc');
-  const page = el('div', undefined, 'hwp-page');
-  const parser = new DOMParser();
-
-  for (const { path } of sections){
-    const xmlStr = await zip.file(path).async('string');
-    const xml = parser.parseFromString(xmlStr, 'application/xml');
-    const root = xml.documentElement;
-    if (!root) continue;
-
-    for (const node of root.childNodes){
-      if (node.nodeType !== 1) continue;
-      if (node.localName === 'p'){
-        const text = directTextExcludingTables(node);
-        if (text) page.append(el('p', text));
-        const nestedTables = [...node.getElementsByTagName('*')].filter(n => {
-          if (n.localName !== 'tbl') return false;
-          let cur = n.parentNode;
-          while (cur && cur !== node){
-            if (cur.localName === 'tbl') return false;
-            cur = cur.parentNode;
-          }
-          return true;
-        });
-        for (const tbl of nestedTables){
-          const tableEl = buildHwpxTable(tbl);
-          if (tableEl) page.append(tableEl);
-        }
-      } else if (node.localName === 'tbl'){
-        const tableEl = buildHwpxTable(node);
-        if (tableEl) page.append(tableEl);
-      }
-    }
-  }
-
-  if (!page.textContent.trim()) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-  wrapWords(page);
-  outer.append(page);
-  return outer;
-}
-
-/* ---------- 구형 HWP 5.0 바이너리 파서 (cfb + pako) ---------- */
-function inflateHwpStream(bytes, compressed){
-  if (!compressed) return bytes;
-  try { return pako.inflateRaw(bytes); }
-  catch {
-    try { return pako.inflate(bytes); }
-    catch { return bytes; }
-  }
-}
-
-function decodeHwpParaText(bytes){
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  let out = '';
-  const len = Math.floor(bytes.byteLength / 2);
-  for (let i = 0; i < len; i++){
-    const code = view.getUint16(i * 2, true);
-    if (code >= 32){
-      out += String.fromCharCode(code);
-    } else if (code === 10){
-      out += '\n';
-    } else if (code === 13 || code === 0 || (code >= 25 && code <= 29)){
-      continue;
-    } else if (code === 24){
-      out += '-';
-    } else if (code === 30 || code === 31){
-      out += ' ';
-    } else {
-      // HWP 5.0 인라인/확장 컨트롤 (총 8 WCHAR = 16바이트)
-      if (code === 9) out += ' ';
-      i += 7;
-    }
-  }
-  return out;
-}
-
-function parseHwpRecords(bytes){
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const records = [];
-  let offset = 0;
-  while (offset + 4 <= bytes.byteLength){
-    const header = view.getUint32(offset, true);
-    offset += 4;
-    const tagId = header & 0x3FF;
-    const level = (header >> 10) & 0x3FF;
-    let size = (header >> 20) & 0xFFF;
-    if (size === 0xFFF){
-      if (offset + 4 > bytes.byteLength) break;
-      size = view.getUint32(offset, true);
-      offset += 4;
-    }
-    if (offset + size > bytes.byteLength) break;
-    records.push({ tagId, level, data: bytes.subarray(offset, offset + size) });
-    offset += size;
-  }
-  return records;
-}
-
-function buildHwpTableEl(tblState){
-  const table = el('table');
-  let cellIdx = 0;
-  const rowSizes = tblState.rowSizes.length ? tblState.rowSizes : [tblState.cells.length];
-  for (const cnt of rowSizes){
-    if (cellIdx >= tblState.cells.length) break;
-    const tr = el('tr');
-    const count = Math.max(1, cnt);
-    for (let c = 0; c < count && cellIdx < tblState.cells.length; c++){
-      const td = el('td');
-      const lines = tblState.cells[cellIdx++];
-      lines.forEach((line, idx) => {
-        if (idx > 0) td.append(el('br'));
-        td.append(document.createTextNode(line));
-      });
-      tr.append(td);
-    }
-    if (tr.children.length) table.append(tr);
-  }
-  while (cellIdx < tblState.cells.length){
-    const tr = el('tr');
-    const td = el('td');
-    tblState.cells[cellIdx++].forEach((line, idx) => {
-      if (idx > 0) td.append(el('br'));
-      td.append(document.createTextNode(line));
-    });
-    tr.append(td);
-    table.append(tr);
-  }
-  return table.children.length ? table : null;
-}
-
-function findCfbEntry(cfb, pattern){
-  for (let i = 0; i < cfb.FullPaths.length; i++){
-    if (pattern.test(cfb.FullPaths[i])) return cfb.FileIndex[i];
-  }
-  return null;
-}
-
-async function parseHwp(file){
-  if (!window.CFB || !window.pako) throw new Error('HWP 파서 라이브러리를 불러오지 못했습니다.');
-  const buf = new Uint8Array(await file.arrayBuffer());
-  let cfb;
-  try {
-    cfb = CFB.read(buf, { type: 'array' });
-  } catch {
-    throw new Error('지원하지 않는 구형 HWP 버전입니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.');
-  }
-
-  const headerEntry = findCfbEntry(cfb, /\/FileHeader$/i);
-  if (!headerEntry?.content) throw new Error('지원하지 않는 구형 HWP 버전입니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.');
-
-  const hdr = new Uint8Array(headerEntry.content);
-  const sig = new TextDecoder('ascii').decode(hdr.subarray(0, 17));
-  if (!sig.startsWith('HWP Document File')){
-    throw new Error('지원하지 않는 구형 HWP 버전입니다. 한글에서 PDF 또는 .hwpx로 저장해 올려주세요.');
-  }
-  const flags = new DataView(hdr.buffer, hdr.byteOffset, hdr.byteLength).getUint32(36, true);
-  const isCompressed = (flags & 1) !== 0;
-  const isEncrypted = (flags & 2) !== 0;
-  const isDistributed = (flags & 4) !== 0;
-
-  if (isEncrypted) throw new Error('암호화된 .hwp 파일은 열 수 없습니다.');
-
-  const outer = el('div', undefined, 'hwp-doc');
-  const page = el('div', undefined, 'hwp-page');
-
-  // 배포용 문서는 BodyText가 암호화되어 있으므로 PrvText 미리보기 텍스트로 표시
-  if (isDistributed){
-    const prv = findCfbEntry(cfb, /\/PrvText$/i);
-    if (!prv?.content) throw new Error('암호화된 .hwp 파일은 열 수 없습니다.');
-    const prvBytes = new Uint8Array(prv.content);
-    const prvText = new TextDecoder('utf-16le').decode(prvBytes).replace(/\u0000/g, '').trim();
-    if (!prvText) throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-    page.append(el('div', t('배포용 .hwp 문서는 미리보기 텍스트만 표시됩니다. 전체 서식은 PDF 또는 .hwpx로 저장해 올려주세요.'), 'hwp-note'));
-    for (const line of prvText.split(/\r?\n/)){
-      if (line.trim()) page.append(el('p', line.trim()));
-    }
-    wrapWords(page);
-    outer.append(page);
-    return outer;
-  }
-
-  // BodyText/SectionN 스트림 수집
-  const sectionEntries = [];
-  for (let i = 0; i < cfb.FullPaths.length; i++){
-    const m = cfb.FullPaths[i].match(/\/BodyText\/Section(\d+)$/i);
-    if (m && cfb.FileIndex[i]?.content){
-      sectionEntries.push({ num: Number(m[1]), content: new Uint8Array(cfb.FileIndex[i].content) });
-    }
-  }
-  sectionEntries.sort((a, b) => a.num - b.num);
-
-  let activeTable = null;
-  const flushTable = () => {
-    if (!activeTable) return;
-    const tblEl = buildHwpTableEl(activeTable);
-    if (tblEl) page.append(tblEl);
-    activeTable = null;
-  };
-
-  for (const sec of sectionEntries){
-    const stream = inflateHwpStream(sec.content, isCompressed);
-    const records = parseHwpRecords(stream);
-
-    for (const rec of records){
-      if (activeTable && rec.level <= activeTable.level){
-        flushTable();
-      }
-
-      if (rec.tagId === 71 && rec.data.byteLength >= 4){
-        // HWPTAG_CTRL_HEADER: 4바이트 역순 ASCII
-        const ctrlId = String.fromCharCode(rec.data[3], rec.data[2], rec.data[1], rec.data[0]);
-        if (ctrlId === 'tbl ' && !activeTable){
-          activeTable = { level: rec.level, rowSizes: [], cells: [], curCell: null };
-        }
-      } else if (rec.tagId === 77 && activeTable && rec.level === activeTable.level + 1 && rec.data.byteLength >= 8){
-        // HWPTAG_TABLE: 행/열 수 및 행별 셀 개수
-        const v = new DataView(rec.data.buffer, rec.data.byteOffset, rec.data.byteLength);
-        const rowCount = v.getUint16(4, true);
-        const colCount = v.getUint16(6, true);
-        const sizes = [];
-        if (18 + rowCount * 2 <= rec.data.byteLength){
-          for (let r = 0; r < rowCount; r++) sizes.push(v.getUint16(18 + r * 2, true));
-        } else {
-          for (let r = 0; r < rowCount; r++) sizes.push(colCount || 1);
-        }
-        activeTable.rowSizes = sizes;
-      } else if (rec.tagId === 72 && activeTable && rec.level === activeTable.level + 1){
-        // HWPTAG_LIST_HEADER: 새 표 셀 시작
-        activeTable.curCell = [];
-        activeTable.cells.push(activeTable.curCell);
-      } else if (rec.tagId === 67){
-        // HWPTAG_PARA_TEXT
-        const text = decodeHwpParaText(rec.data);
-        const lines = text.split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
-        if (!lines.length) continue;
-
-        if (activeTable && activeTable.curCell){
-          activeTable.curCell.push(...lines);
-        } else {
-          for (const line of lines) page.append(el('p', line));
-        }
-      }
-    }
-    flushTable();
-  }
-
-  // BinData 내 삽입 이미지 추출 (문서 하단에 함께 표시, 사각형 영역 번역 지원)
-  const mimeByExt = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
-  for (let i = 0; i < cfb.FullPaths.length; i++){
-    const m = cfb.FullPaths[i].match(/\/BinData\/[^/]+\.(png|jpe?g|gif|bmp|webp)$/i);
-    if (!m || !cfb.FileIndex[i]?.content) continue;
-    const ext = m[1].toLowerCase();
-    const rawImg = inflateHwpStream(new Uint8Array(cfb.FileIndex[i].content), isCompressed);
-    const blob = new Blob([rawImg], { type: mimeByExt[ext] || 'image/png' });
-    const imgWrap = el('div', undefined, 'img-wrap');
-    const img = el('img');
-    img.src = URL.createObjectURL(blob);
-    img.alt = file.name;
-    img.draggable = false;
-    imgWrap.append(img);
-    page.append(imgWrap);
-  }
-
-  // 본문 파싱 결과가 비어 있으면 PrvText 폴백 시도
-  if (!page.textContent.trim() && !page.querySelector('img')){
-    const prv = findCfbEntry(cfb, /\/PrvText$/i);
-    if (prv?.content){
-      const prvText = new TextDecoder('utf-16le').decode(new Uint8Array(prv.content)).replace(/\u0000/g, '').trim();
-      for (const line of prvText.split(/\r?\n/)){
-        if (line.trim()) page.append(el('p', line.trim()));
-      }
-    }
-  }
-
-  if (!page.textContent.trim() && !page.querySelector('img')){
-    throw new Error('문서에서 읽을 수 있는 내용을 찾지 못했습니다.');
-  }
-  wrapWords(page);
-  outer.append(page);
-  return outer;
-}
-
-/* ---------- 자료 통합 로더 ---------- */
+/* ---------- 자료 로더 (PDF / 이미지 / TXT / MD) ---------- */
 async function fileDoc(file){
   const name = file.name || '';
-  if (/\.(doc|ppt)$/i.test(name)){
-    throw new Error('구형 .doc/.ppt 파일은 지원하지 않습니다. .docx/.pptx 또는 PDF로 저장해 올려주세요.');
+  if (/\.(docx?|pptx?|xlsx?|hwpx?)$/i.test(name)){
+    throw new Error('문서 파일(.docx, .pptx, .hwp 등)은 원본 서식 유지를 위해 PDF로 저장해 올려주세요.');
   }
 
   const d = el('div');
@@ -1867,18 +1014,10 @@ async function fileDoc(file){
       if (!wordCount) wrap.classList.add('pdf-scan');
       d.append(wrap);
     }
-  } else if (/\.docx$/i.test(name)){
-    d.append(await parseDocx(file));
-  } else if (/\.pptx$/i.test(name)){
-    d.append(await parsePptx(file));
-  } else if (/\.hwpx$/i.test(name)){
-    d.append(await parseHwpx(file));
-  } else if (/\.hwp$/i.test(name)){
-    d.append(await parseHwp(file));
   } else if (/\.(txt|md)$/i.test(name) || file.type.startsWith('text/')){
     const pre = el('pre', await file.text()); wrapWords(pre); d.append(pre);
   } else {
-    throw new Error('지원하지 않는 파일 형식입니다. (PDF, DOCX, PPTX, HWP, HWPX, TXT, MD, 이미지)');
+    throw new Error('지원하지 않는 파일 형식입니다. (PDF, 이미지, TXT, MD)');
   }
   return d;
 }
@@ -1903,10 +1042,7 @@ function renderDocs(){
   });
   $('doc').textContent = '';
   $('doc').classList.toggle('empty', !docs.length);
-  if (docs.length){
-    $('doc').append(docs[active].node);
-    requestAnimationFrame(() => fitDocxScale($('doc')));
-  }
+  if (docs.length) $('doc').append(docs[active].node);
   $('viewer').scrollTop = 0;
 }
 
@@ -2155,12 +1291,11 @@ function cropMediaToDataURL(mediaEl, selRect){
 $('viewer').addEventListener('mousedown', e => {
   if (state !== 'meeting' || e.button !== 0) return;
 
-  // 1) 이미지 자료, DOCX 삽입 이미지, 텍스트 없는 스캔 PDF → 사각형 영역 드래그
+  // 1) 이미지 자료 또는 텍스트 없는 스캔 PDF → 사각형 영역 드래그
   const imgWrap = e.target.closest('.img-wrap');
-  const docxImg = e.target.closest('.docx-host img');
   const scanPdf = e.target.closest('.pdf.pdf-scan');
-  if (imgWrap || docxImg || scanPdf){
-    const mediaEl = imgWrap ? imgWrap.querySelector('img') : (docxImg || scanPdf.querySelector('canvas'));
+  if (imgWrap || scanPdf){
+    const mediaEl = imgWrap ? imgWrap.querySelector('img') : scanPdf.querySelector('canvas');
     if (!mediaEl) return;
     const mediaRect = mediaEl.getBoundingClientRect();
     const viewRect = $('viewer').getBoundingClientRect();
@@ -2299,7 +1434,7 @@ document.addEventListener('mouseup', e => {
   setTimeout(() => { justDragged = false; }, 160);
 
   const words = selectedText.split(/\s+/).filter(Boolean);
-  const blockEl = anchorEl?.closest('p, td, li, h1, h2, h3, h4, pre, .slide-obj, .block') || area;
+  const blockEl = anchorEl?.closest('p, pre, .block') || area;
   const context = (blockEl.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 120);
 
   if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)){
@@ -2315,7 +1450,7 @@ $('work').addEventListener('mouseover', e => {
   const term = e.target.closest('#viewer .w, #capList .term');
   if (!term || state !== 'meeting') return;
   const word = term.dataset.word || term.textContent.trim();
-  const context = (term.closest('p, td, li, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
+  const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   fetchWordInfo(word, context).catch(() => {});
 });
 
@@ -2383,7 +1518,7 @@ function makeQuestionButton(word, context, anchor){
 function tip(term){
   $('cropBox').hidden = true;
   const word = term.dataset.word || term.textContent.trim();
-  const context = (term.closest('p, td, li, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
+  const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
   tipWord(word, context, term, true);
 }
@@ -2802,9 +1937,7 @@ function getMeetingContext(){
   if (recent) parts.push(`최근 대화: ${recent}`);
 
   if (docs.length && docs[active]?.node){
-    const clone = docs[active].node.cloneNode(true);
-    clone.querySelectorAll('style, script').forEach(n => n.remove());
-    const docText = clone.textContent.replace(/\s+/g, ' ').trim().slice(0, 250);
+    const docText = docs[active].node.textContent.replace(/\s+/g, ' ').trim().slice(0, 250);
     if (docText) parts.push(`열람 중인 자료: ${docText}`);
   }
 
@@ -2978,9 +2111,9 @@ const TUT_SCENES = {
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, DOCX, PPTX, HWP, HWPX, 이미지, 텍스트를 버튼이나 화면 드래그 앤 드롭으로 올릴 수 있어요. 문장을 드래그하거나 이미지 위 영역을 지정해 바로 번역·풀이해 보세요.' },
-      en: { title: 'Add & Translate Materials', desc: 'Add PDF, DOCX, PPTX, HWP, HWPX, image, or text files by button or drag-and-drop onto the window. Drag text or draw a box over images to translate instantly.' },
-      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải PDF, DOCX, PPTX, HWP, HWPX, ảnh hoặc văn bản bằng nút hoặc kéo thả vào màn hình. Bôi đen chữ hoặc kéo khung trên ảnh để dịch ngay.' }
+      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, 이미지, 텍스트(TXT·MD)를 버튼이나 화면 드래그 앤 드롭으로 올릴 수 있어요. 문장을 드래그하거나 이미지 위 영역을 지정해 바로 번역·풀이해 보세요.' },
+      en: { title: 'Add & Translate Materials', desc: 'Add PDF, image, or text (TXT/MD) files by button or drag-and-drop onto the window. Drag text or draw a box over images to translate instantly.' },
+      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải PDF, ảnh hoặc văn bản (TXT/MD) bằng nút hoặc kéo thả vào màn hình. Bôi đen chữ hoặc kéo khung trên ảnh để dịch ngay.' }
     },
     {
       selector: '#caps',
