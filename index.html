@@ -79,11 +79,42 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #flow{left:44px;top:76px;width:1240px;height:58px;display:flex;align-items:center;padding:0 26px;font-size:18px;font-weight:600;color:#27314a;white-space:nowrap;overflow:hidden}
 #summary{left:44px;top:154px;width:218px;height:564px}
 #summary .head{position:absolute;left:14px;top:12px}
-#notes{position:absolute;left:14px;top:52px;width:190px;height:454px;overflow:auto;padding-right:4px}
+#notes{position:absolute;left:14px;top:52px;width:190px;height:414px;overflow:auto;padding-right:4px}
 .tag{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;color:#3f4c6b;font-size:11px;font-weight:700;padding:3px 10px;margin-bottom:8px}
 #notes h4{margin:0 0 3px;font-size:14px;color:#1e2433}
 #notes p{margin:0 0 12px;font-size:11.5px;line-height:1.5;color:#556078}
 .sub{color:var(--muted)}
+#openVocab{
+  position:absolute;
+  left:12px;
+  top:478px;
+  width:194px;
+  height:32px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  background:var(--chip);
+  border:1px solid var(--border);
+  color:#2c354c;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+#openVocab:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
+#vocabCount{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  height:18px;
+  padding:0 6px;
+  border-radius:999px;
+  background:var(--primary);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+}
 #add{position:absolute;left:12px;top:520px;width:194px;height:32px;border-radius:999px;font-size:12px;font-weight:700;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
 #add:hover{background:var(--primary-soft-hover)}
 
@@ -108,20 +139,23 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #doc img{width:100%}
 .pdf{position:relative;margin:0 -25px 10px}
 .pdf canvas{display:block;width:100%}
-.pdf .w{position:absolute;white-space:pre;color:transparent}
+.pdf .w{position:absolute;white-space:pre;color:transparent;line-height:1;overflow:hidden;user-select:text;-webkit-user-select:text}
+.pdf .w::selection{background:rgba(255,232,120,.55);color:transparent}
 .w{cursor:pointer}
 .w.hit{background:rgba(255,232,120,.85);border-radius:3px}
 #caps{position:absolute;left:665px;top:0;bottom:0;right:0;border-left:1px solid var(--border)}
 #caps .head{position:absolute;left:16px;top:12px;right:96px;white-space:nowrap}
-#capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow:auto;padding-right:16px}
+#capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow:auto;padding-right:16px;user-select:text;-webkit-user-select:text}
+#capList ::selection,#viewer ::selection{background:rgba(255,232,120,.75)}
 .old{color:#9aa3b5;font-size:13.5px;line-height:1.4;margin:6px 0 14px}
 .now{font-size:21px;line-height:1.65;margin:0 0 8px;color:#1e2433}
 .now.vi{font-size:18px;line-height:1.55;color:#4a556e}
 .term{font-weight:700;cursor:pointer;border-radius:4px;padding:0 2px}
 .term.hit,.term.hit:hover{background:rgba(255,232,120,.85)}
-#tip{position:absolute;z-index:5;width:276px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12px;line-height:1.6;color:#232b42;pointer-events:auto}
-#tip b{font-size:17px;display:block;margin-bottom:5px;color:#1b2540}
-#tip::after{content:"";position:absolute;left:var(--arrow,130px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#tip{position:absolute;z-index:5;width:296px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12.5px;line-height:1.6;color:#232b42;pointer-events:auto}
+#tip b{font-size:16px;display:block;margin-bottom:5px;color:#1b2540;word-break:keep-all;overflow-wrap:anywhere}
+#tip::after{content:"";position:absolute;left:var(--arrow,140px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#tip.below::after{bottom:auto;top:-8px;border-width:1px 0 0 1px}
 #tip .tip-btn{display:block;width:100%;height:30px;margin-top:10px;font-size:12px;font-weight:600;border-radius:8px;background:#ffffff;border:1px solid #c5d4ff;color:#2d47b8}
 #tip .tip-btn:hover{background:var(--primary-soft-hover)}
 #tip .tip-q{margin-top:10px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #d5dce8;font-size:12px;line-height:1.55}
@@ -175,6 +209,24 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #finish{background:var(--primary);border-color:var(--primary);color:#fff}
 #finish:hover{background:var(--primary-hover)}
 #cancel{background:#f3f5fa;border-color:var(--border-strong);color:#333d54}
+
+/* 단어장 모달 (회의 중 & 종료 화면 공통) */
+#vocabModal{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:35;display:flex;align-items:center;justify-content:center;padding:20px}
+#vocabModal>div{width:720px;max-width:100%;height:560px;max-height:90vh;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.2);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.vocab-head{display:flex;align-items:center;justify-content:space-between}
+.vocab-head .sub{font-size:13px;font-weight:600}
+#vocabList{flex:1;overflow:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 4px 12px 0;display:flex;flex-direction:column;gap:10px}
+.vocab-item{position:relative;padding:12px 34px 12px 14px;border:1px solid var(--border);border-radius:12px;background:#fafbfe}
+.vocab-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:var(--muted)}
+.vocab-kind{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:#2d47b8;font-weight:700;font-size:11px}
+.vocab-src{font-size:15px;font-weight:700;color:#1e2433;margin-bottom:3px;overflow-wrap:anywhere}
+.vocab-tr{font-size:14.5px;font-weight:600;color:var(--primary);overflow-wrap:anywhere}
+.vocab-def{font-size:12.5px;color:#556078;margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.vocab-del{position:absolute;right:10px;top:10px;border:0;background:none;color:var(--muted);font-size:18px;width:24px;height:24px;padding:0;border-radius:6px;line-height:1}
+.vocab-del:hover{background:#edf1f8;color:#e5484d}
+#vocabModal .modal-foot button{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8;margin-right:6px}
+#vocabModal .modal-foot button:hover{background:var(--primary-soft-hover)}
+#closeVocab{background:#f3f5fa!important;border-color:var(--border-strong)!important;color:#333d54!important}
 
 /* 진입 시 언어 선택 모달 */
 #langModal{
@@ -244,6 +296,11 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 dl{position:absolute;left:568px;top:94px;width:236px;margin:0;display:grid;grid-template-columns:1fr auto;gap:26px 8px;font-size:17px;line-height:1.25}
 dd{white-space:nowrap;font-weight:700;color:var(--primary);margin:0}
 dt{font-weight:600;color:#333d54}
+.end-actions{position:absolute;right:56px;top:52px;display:flex;gap:8px}
+.end-actions button{padding:8px 18px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
+.end-actions button:hover{background:var(--primary-soft-hover)}
+#openVocabEnd{background:#f3f5fa;border-color:var(--border-strong);color:#2c354c}
+#openVocabEnd:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
 
 /* 스포트라이트 튜토리얼 */
 #tutLayer{position:fixed;inset:0;z-index:90000}
@@ -302,8 +359,8 @@ button{transition:background-color .18s,border-color .18s,box-shadow .18s,transf
 button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
 .term,.w{transition:background-color .25s}.term:hover,.w:hover{background:#e9eefc}
-#setup,#meeting,#end,#dim,#minutes,#tutLayer,#langModal{animation:fade .3s ease}
-.card,#endCard,#dim>div,#minutes>div,#langCard{animation:rise .35s ease}
+#setup,#meeting,#end,#dim,#minutes,#vocabModal,#tutLayer,#langModal{animation:fade .3s ease}
+.card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#langCard{animation:rise .35s ease}
 #tip,.block{animation:rise .25s ease}
 .tab{animation:fade .25s}
 #rec.on{animation:pulse 1.4s infinite}
@@ -323,8 +380,8 @@ button:not(:disabled):active{transform:scale(.97)}
 #minutes>div{width:720px;height:540px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.2);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
 #logList{flex:1;overflow:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;font-size:15px;line-height:1.65}
 #logList p{margin:0 0 10px}
-#minutes button,#saveEnd{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
-#minutes button:hover,#saveEnd:hover{background:var(--primary-soft-hover)}
+#minutes button{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
+#minutes button:hover{background:var(--primary-soft-hover)}
 #closeLog{background:#f3f5fa!important;border-color:var(--border-strong)!important;color:#333d54!important}
 #work.caption-only > :not(#caps){display:none}
 #work.caption-only #caps{left:0;border-left:0}
@@ -380,6 +437,7 @@ button:not(:disabled):active{transform:scale(.97)}
         </span>요약
       </div>
       <div id="notes"></div>
+      <button id="openVocab"><span>단어장</span><span id="vocabCount">0</span></button>
       <button id="add">+ 자료 추가하기</button>
       <input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden>
     </div>
@@ -435,13 +493,29 @@ button:not(:disabled):active{transform:scale(.97)}
         <div id="decisions"></div>
         <div class="abs" style="left:536px;top:16px;height:282px;border-left:1px solid var(--border)"></div>
         <div class="label" style="left:557px;width:248px">나의 활동 요약</div>
-        <dl><dt>찾아본 단어</dt><dd id="nWords"></dd><dt>질문 추천받기</dt><dd id="nAsk"></dd><dt>추가한 자료</dt><dd id="nFiles"></dd></dl>
+        <dl><dt>번역한 항목</dt><dd id="nWords"></dd><dt>질문 추천받기</dt><dd id="nAsk"></dd><dt>추가한 자료</dt><dd id="nFiles"></dd></dl>
       </div>
-      <button class="abs" id="saveEnd" style="right:56px;top:52px">회의록 저장</button>
+      <div class="end-actions">
+        <button id="openVocabEnd">단어장 보기</button>
+        <button id="saveEnd">회의록 저장</button>
+      </div>
       <button class="abs big" id="again" style="left:278px;top:484px;width:384px;height:76px">새 회의 시작하기</button>
     </div>
   </section>
 </div>
+
+<!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
+<div id="vocabModal" hidden><div>
+  <div class="vocab-head">
+    <b class="big">단어장</b>
+    <span id="vocabTotal" class="sub"></span>
+  </div>
+  <div id="vocabList"></div>
+  <div class="modal-foot">
+    <button id="saveVocab">텍스트 파일로 저장</button>
+    <button id="closeVocab">닫기</button>
+  </div>
+</div></div>
 
 <!-- 진입 시 언어 선택 모달 -->
 <div id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
@@ -508,10 +582,78 @@ const DEMO_CAPTIONS = [
 ];
 
 /* ---------- 화면 언어 ---------- */
-const UI = {"아직 없어요.": ["Nothing yet.", "Chưa có."], "결정으로": ["Mark decided", "Đã quyết"], "삭제": ["Remove", "Xóa"], "contacter - 회의": ["contacter - Meeting", "contacter - Cuộc họp"], "언어": ["Language", "Ngôn ngữ"], "회의 설정": ["Meeting setup", "Cài đặt cuộc họp"], "프로젝트 이름을 입력하세요": ["Enter the project name", "Nhập tên dự án"], "회의 이름을 입력하세요": ["Enter the meeting name", "Nhập tên cuộc họp"], "프로젝트 001": ["Project 001", "Dự án 001"], "회의 001": ["Meeting 001", "Cuộc họp 001"], "회의 시작하기": ["Start meeting", "Bắt đầu họp"], "요약": ["Summary", "Tóm tắt"], "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"], "자료": ["Material", "Tài liệu"], "자막": ["Captions", "Phụ đề"], "회의록": ["Minutes", "Biên bản"], "녹음": ["Record", "Ghi âm"], "중지": ["Stop", "Dừng"], "듣기": ["Listen", "Nghe"], "도움말": ["Guide", "Hướng dẫn"], "텍스트 파일로 저장": ["Save as text file", "Lưu tệp văn bản"], "닫기": ["Close", "Đóng"], "회의를 종료할까요?": ["End the meeting?", "Kết thúc cuộc họp?"], "계속하기": ["Continue", "Tiếp tục"], "종료하기": ["End", "Kết thúc"], "회의가 종료되었습니다.": ["The meeting has ended.", "Cuộc họp đã kết thúc."], "회의록 저장": ["Save minutes", "Lưu biên bản"], "회의 요약": ["Meeting summary", "Tóm tắt cuộc họp"], "나의 활동 요약": ["My activity", "Hoạt động của tôi"], "찾아본 단어": ["Words looked up", "Từ đã tra"], "질문 추천받기": ["Suggest a question", "Gợi ý câu hỏi"], "추가한 자료": ["Materials added", "Tài liệu đã thêm"], "새 회의 시작하기": ["Start a new meeting", "Bắt đầu cuộc họp mới"], "지난 발화": ["Earlier", "Trước đó"], "말씀하시면 여기에 표시됩니다": ["Your speech will appear here", "Lời nói sẽ hiển thị ở đây"], "회의 흐름": ["Meeting flow", "Diễn biến họp"], "아직 기록된 내용이 없습니다.": ["Nothing recorded yet.", "Chưa có nội dung."], "마이크 연결 중": ["Connecting mic", "Đang kết nối mic"], "● 듣는 중": ["● Listening", "● Đang nghe"], "● 말소리 인식 중": ["● Hearing speech", "● Đang nhận giọng nói"], "일시정지": ["Paused", "Tạm dừng"], "다시 시작": ["Resume", "Tiếp tục"], "회의 종료": ["End meeting", "Kết thúc họp"], "결정 사항": ["Decisions", "Quyết định"], "논의 중": ["Under discussion", "Đang thảo luận"], "개": ["", ""], "회": ["", " lần"], "음성 인식 미지원: Chrome을 사용하세요": ["No speech recognition: use Chrome", "Không hỗ trợ nhận giọng nói: dùng Chrome"], "마이크 권한이 차단됨": ["Microphone blocked", "Micro bị chặn"], "이 브라우저에서 음성 인식 차단됨": ["Speech recognition blocked", "Nhận giọng nói bị chặn"], "마이크를 찾을 수 없음": ["No microphone found", "Không tìm thấy micro"], "음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)": ["Speech server unreachable (check Chrome, internet)", "Không kết nối được máy chủ giọng nói"], "음성 인식 오류": ["Speech recognition error", "Lỗi nhận giọng nói"], "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."], "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"], "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."], "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."], "질문을 추천받는 중...": ["Suggesting a question...", "Đang tạo gợi ý câu hỏi..."], "질문을 생성하지 못했습니다.": ["Could not generate a question.", "Không tạo được câu hỏi."], "번역 중...": ["Translating...", "Đang dịch..."], "번역에 실패했습니다.": ["Translation failed.", "Dịch thất bại."]};
+const UI = {
+  "아직 없어요.": ["Nothing yet.", "Chưa có."],
+  "결정으로": ["Mark decided", "Đã quyết"],
+  "삭제": ["Remove", "Xóa"],
+  "contacter - 회의": ["contacter - Meeting", "contacter - Cuộc họp"],
+  "언어": ["Language", "Ngôn ngữ"],
+  "회의 설정": ["Meeting setup", "Cài đặt cuộc họp"],
+  "프로젝트 이름을 입력하세요": ["Enter the project name", "Nhập tên dự án"],
+  "회의 이름을 입력하세요": ["Enter the meeting name", "Nhập tên cuộc họp"],
+  "프로젝트 001": ["Project 001", "Dự án 001"],
+  "회의 001": ["Meeting 001", "Cuộc họp 001"],
+  "회의 시작하기": ["Start meeting", "Bắt đầu họp"],
+  "요약": ["Summary", "Tóm tắt"],
+  "단어장": ["Vocabulary", "Sổ từ vựng"],
+  "단어장 보기": ["View vocabulary", "Xem sổ từ vựng"],
+  "아직 저장된 번역이 없습니다.": ["No saved translations yet.", "Chưa có bản dịch nào được lưu."],
+  "단어": ["Word", "Từ"],
+  "드래그 번역": ["Selection", "Dịch bôi đen"],
+  "번역기": ["Translator", "Trình dịch"],
+  "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"],
+  "자료": ["Material", "Tài liệu"],
+  "자막": ["Captions", "Phụ đề"],
+  "회의록": ["Minutes", "Biên bản"],
+  "녹음": ["Record", "Ghi âm"],
+  "중지": ["Stop", "Dừng"],
+  "듣기": ["Listen", "Nghe"],
+  "도움말": ["Guide", "Hướng dẫn"],
+  "텍스트 파일로 저장": ["Save as text file", "Lưu tệp văn bản"],
+  "닫기": ["Close", "Đóng"],
+  "회의를 종료할까요?": ["End the meeting?", "Kết thúc cuộc họp?"],
+  "계속하기": ["Continue", "Tiếp tục"],
+  "종료하기": ["End", "Kết thúc"],
+  "회의가 종료되었습니다.": ["The meeting has ended.", "Cuộc họp đã kết thúc."],
+  "회의록 저장": ["Save minutes", "Lưu biên bản"],
+  "회의 요약": ["Meeting summary", "Tóm tắt cuộc họp"],
+  "나의 활동 요약": ["My activity", "Hoạt động của tôi"],
+  "번역한 항목": ["Saved translations", "Mục đã dịch"],
+  "질문 추천받기": ["Suggest a question", "Gợi ý câu hỏi"],
+  "추가한 자료": ["Materials added", "Tài liệu đã thêm"],
+  "새 회의 시작하기": ["Start a new meeting", "Bắt đầu cuộc họp mới"],
+  "지난 발화": ["Earlier", "Trước đó"],
+  "말씀하시면 여기에 표시됩니다": ["Your speech will appear here", "Lời nói sẽ hiển thị ở đây"],
+  "회의 흐름": ["Meeting flow", "Diễn biến họp"],
+  "아직 기록된 내용이 없습니다.": ["Nothing recorded yet.", "Chưa có nội dung."],
+  "마이크 연결 중": ["Connecting mic", "Đang kết nối mic"],
+  "● 듣는 중": ["● Listening", "● Đang nghe"],
+  "● 말소리 인식 중": ["● Hearing speech", "● Đang nhận giọng nói"],
+  "일시정지": ["Paused", "Tạm dừng"],
+  "다시 시작": ["Resume", "Tiếp tục"],
+  "회의 종료": ["End meeting", "Kết thúc họp"],
+  "결정 사항": ["Decisions", "Quyết định"],
+  "논의 중": ["Under discussion", "Đang thảo luận"],
+  "개": ["", ""],
+  "회": ["", " lần"],
+  "음성 인식 미지원: Chrome을 사용하세요": ["No speech recognition: use Chrome", "Không hỗ trợ nhận giọng nói: dùng Chrome"],
+  "마이크 권한이 차단됨": ["Microphone blocked", "Micro bị chặn"],
+  "이 브라우저에서 음성 인식 차단됨": ["Speech recognition blocked", "Nhận giọng nói bị chặn"],
+  "마이크를 찾을 수 없음": ["No microphone found", "Không tìm thấy micro"],
+  "음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)": ["Speech server unreachable (check Chrome, internet)", "Không kết nối được máy chủ giọng nói"],
+  "음성 인식 오류": ["Speech recognition error", "Lỗi nhận giọng nói"],
+  "이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.": ["This browser has no speech recognition. Please use Chrome.", "Trình duyệt không hỗ trợ. Hãy dùng Chrome."],
+  "자료를 열 수 없습니다": ["Cannot open the file", "Không mở được tệp"],
+  "PDF 라이브러리를 불러오지 못했습니다.": ["Could not load the PDF library.", "Không tải được thư viện PDF."],
+  "뜻 불러오는 중...": ["Loading meaning...", "Đang tải nghĩa..."],
+  "질문을 추천받는 중...": ["Suggesting a question...", "Đang tạo gợi ý câu hỏi..."],
+  "질문을 생성하지 못했습니다.": ["Could not generate a question.", "Không tạo được câu hỏi."],
+  "번역 중...": ["Translating...", "Đang dịch..."],
+  "번역에 실패했습니다.": ["Translation failed.", "Dịch thất bại."]
+};
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
-const SKIP = '.block, .keep, #doc table, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
+const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, #doc table, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
 function localize(node){
   if (node.nodeType === 3){
     if (node.parentElement?.closest(SKIP)) return;
@@ -538,6 +680,7 @@ function setLang(value){
   document.title = t('contacter - 회의');
   localize(document.body);
   if (!$('tutLayer').hidden) renderTutorialStep();
+  if (!$('vocabModal').hidden) renderVocab();
 }
 new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(localize))).observe(document.body, { childList: true, subtree: true });
 
@@ -579,8 +722,8 @@ function updateMeetingAI(){
 /* ---------- 상태 ---------- */
 let lang = 'ko';
 const other = () => lang === 'ko' ? 'en' : lang;
-let state, timer, seconds, paused, docs, active, viFirst = true;
-const looked = new Set(); let asked = 0, added = 0;
+let state, timer, seconds = 0, paused, docs = [], active = 0, viFirst = true;
+let asked = 0, added = 0;
 
 function fit(){
   const s = Math.min(innerWidth / 1337, innerHeight / 752);
@@ -609,6 +752,105 @@ function el(tag, text, cls){
   if (cls) e.className = cls;
   return e;
 }
+
+/* ---------- 단어장 (회의 중 & 회의 종료 후 확인/저장) ---------- */
+let vocab = [];
+const KIND_LABEL = { word: '단어', phrase: '드래그 번역', translator: '번역기' };
+
+function saveVocabItem({ source, translated, detail = '', kind = 'word' }){
+  const src = (source || '').replace(/\s+/g, ' ').trim();
+  const tr = (translated || '').replace(/\s+/g, ' ').trim();
+  const def = (detail || '').replace(/\s+/g, ' ').trim();
+  if (!src || (!tr && !def)) return;
+
+  const nowTs = Date.now();
+  const key = norm(src);
+  const existingIdx = vocab.findIndex(v => norm(v.source) === key);
+
+  if (existingIdx !== -1){
+    const prev = vocab.splice(existingIdx, 1)[0];
+    vocab.unshift({
+      ...prev,
+      time: clock(),
+      ts: nowTs,
+      translated: tr || prev.translated,
+      detail: def || prev.detail,
+      kind
+    });
+  } else if (
+    kind === 'translator' &&
+    vocab.length &&
+    vocab[0].kind === 'translator' &&
+    nowTs - vocab[0].ts < 10000 &&
+    (src.startsWith(vocab[0].source) || vocab[0].source.startsWith(src))
+  ){
+    vocab[0] = { ...vocab[0], time: clock(), ts: nowTs, source: src, translated: tr, detail: def };
+  } else {
+    vocab.unshift({ id: nowTs + Math.random(), time: clock(), ts: nowTs, source: src, translated: tr, detail: def, kind });
+  }
+
+  updateVocabBadge();
+  if (!$('vocabModal').hidden) renderVocab();
+}
+
+function updateVocabBadge(){
+  $('vocabCount').textContent = vocab.length;
+  if (state === 'end') $('nWords').textContent = vocab.length + t('개');
+}
+
+function renderVocab(){
+  $('vocabTotal').textContent = vocab.length + t('개');
+  const list = $('vocabList');
+  list.textContent = '';
+  if (!vocab.length){
+    list.append(el('p', t('아직 저장된 번역이 없습니다.'), 'empty'));
+    return;
+  }
+  for (const item of vocab){
+    const card = el('div', undefined, 'vocab-item');
+    const meta = el('div', undefined, 'vocab-meta');
+    meta.append(el('span', t(KIND_LABEL[item.kind] || '단어'), 'vocab-kind'), el('span', `[${item.time}]`));
+    card.append(meta, el('div', item.source, 'vocab-src'));
+    if (item.translated) card.append(el('div', item.translated, 'vocab-tr'));
+    if (item.detail && item.detail !== item.translated) card.append(el('div', item.detail, 'vocab-def'));
+
+    const del = el('button', '×', 'vocab-del');
+    del.setAttribute('aria-label', t('삭제'));
+    del.onclick = () => {
+      vocab = vocab.filter(v => v.id !== item.id);
+      updateVocabBadge();
+      renderVocab();
+    };
+    card.append(del);
+    list.append(card);
+  }
+}
+
+function openVocabModal(){
+  closeTip();
+  renderVocab();
+  $('vocabModal').hidden = false;
+}
+
+function saveVocabFile(){
+  const header = `${$('title').textContent} ${$('date').textContent} - ${t('단어장')}\r\n\r\n`;
+  const lines = vocab.map((item, idx) => {
+    const parts = [`${idx + 1}. [${item.time}] (${t(KIND_LABEL[item.kind] || '단어')}) ${item.source}`];
+    if (item.translated) parts.push(`   → ${item.translated}`);
+    if (item.detail && item.detail !== item.translated) parts.push(`   - ${item.detail}`);
+    return parts.join('\r\n');
+  }).join('\r\n\r\n');
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + header + (lines || t('아직 저장된 번역이 없습니다.'))], { type: 'text/plain' }));
+  a.download = '단어장.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$('openVocab').onclick = openVocabModal;
+$('openVocabEnd').onclick = openVocabModal;
+$('closeVocab').onclick = () => $('vocabModal').hidden = true;
+$('saveVocab').onclick = saveVocabFile;
 
 /* ---------- 단어 감싸기 ---------- */
 const strip = s => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
@@ -658,9 +900,9 @@ async function fileDoc(file){
           const word = strip(m[0]);
           if (!word) continue;
           const start = m.index + m[0].indexOf(word);
-          const span = el('span', '', 'w');
+          const span = el('span', word + ' ', 'w');
           span.dataset.word = word;
-          span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${measure.measureText(word).width * ratio}px;height:${h * 1.2}px`;
+          span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${measure.measureText(word).width * ratio}px;height:${h * 1.2}px;font-size:${h}px`;
           wrap.append(span);
         }
       }
@@ -730,9 +972,10 @@ function fetchWordInfo(word, context){
   return req;
 }
 
-/* ---------- 3. 자막 & 자료 단어 클릭 시 번역 말풍선 + 질문 추천 (Gemini) ---------- */
+/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역 말풍선 (Gemini) ---------- */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
 let log = [], minutes = null, interim = '', micBlocked = false, translator = Promise.resolve(null);
+let justDragged = false;
 
 function makeTranslator(){
   translator = lang !== 'ko' && 'Translator' in self
@@ -743,21 +986,27 @@ function scrollCaps(stick){ if (stick) $('capList').scrollTop = $('capList').scr
 const nearBottom = () => $('capList').scrollHeight - $('capList').scrollTop - $('capList').clientHeight < 60;
 
 function addUtterance(text){
-  const stick = nearBottom(), item = { time: clock(), text, tr: '' };
+  const cleaned = (text || '').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return;
+  const stick = nearBottom(), item = { time: clock(), text: cleaned, tr: '' };
   log.push(item);
   $('capList').querySelectorAll('.block').forEach(b => b.classList.add('past'));
   const block = el('div', undefined, 'block'), ko = el('p', undefined, 'now'), tr = el('p', '', 'now vi');
-  ko.append(...wordNodes(text));
+  ko.append(...wordNodes(cleaned));
   ko.querySelectorAll('.w').forEach(word => {
     word.classList.add('term');
-    word.onclick = e => { e.stopPropagation(); tip(word); };
+    word.onclick = e => {
+      if (justDragged) return;
+      e.stopPropagation();
+      tip(word);
+    };
   });
   block.append(ko, tr);
   $('capList').insertBefore(block, $('interim'));
   scrollCaps(stick);
   updateMeetingAI();
-  const demo = lang !== 'ko' && DEMO_CAPTIONS.find(c => norm(c.ko) === norm(text));
-  (demo && demo[lang] ? Promise.resolve(demo[lang]) : translator.then(t => t && t.translate(text))).then(out => {
+  const demo = lang !== 'ko' && DEMO_CAPTIONS.find(c => norm(c.ko) === norm(cleaned));
+  (demo && demo[lang] ? Promise.resolve(demo[lang]) : translator.then(trObj => trObj && trObj.translate(cleaned))).then(out => {
     if (!out) return;
     const follow = nearBottom();
     item.tr = tr.textContent = out; scrollCaps(follow); renderLog();
@@ -771,10 +1020,43 @@ function setInterim(text){
 
 // 자료 내 단어 클릭 시 말풍선 번역 표시
 $('viewer').addEventListener('click', e => {
+  if (justDragged) return;
   const word = e.target.closest('.w');
   if (!word) return;
   e.stopPropagation();
   tip(word);
+});
+
+// 여러 단어·문장 드래그 번역 (자막 & 자료 공통)
+$('work').addEventListener('mouseup', e => {
+  if (state !== 'meeting') return;
+  if ($('tip').contains(e.target)) return;
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+
+  const selectedText = sel.toString().replace(/\s+/g, ' ').trim();
+  if (!selectedText) return;
+
+  const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
+  const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
+  const area = anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
+  if (!area) return;
+
+  const rect = sel.getRangeAt(0).getBoundingClientRect();
+  if (!rect || (!rect.width && !rect.height)) return;
+
+  justDragged = true;
+  setTimeout(() => { justDragged = false; }, 140);
+
+  const words = selectedText.split(/\s+/).filter(Boolean);
+  const blockEl = anchorEl?.closest('p, td, pre, .block') || area;
+  const context = (blockEl.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 120);
+
+  if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)){
+    tipWord(strip(selectedText) || selectedText, context, rect);
+  } else {
+    tipPhrase(selectedText, context, rect);
+  }
 });
 
 // 커서가 단어에 닿자마자 백그라운드에서 미리 뜻 요청 시작 (클릭 지연 최소화)
@@ -787,35 +1069,85 @@ $('work').addEventListener('mouseover', e => {
 });
 
 let tipTimer;
-function positionTip(term){
+let tipSeq = 0;
+
+function positionTip(targetOrRect){
   const box = $('tip');
-  const s = $('meeting').getBoundingClientRect(), r = term.getBoundingClientRect(), k = s.width / 1337;
-  const cx = (r.left + r.width / 2 - s.left) / k, top = (r.top - s.top) / k;
-  const left = Math.max(10, Math.min(cx - 138, 1337 - 286));
+  const s = $('meeting').getBoundingClientRect();
+  const r = typeof targetOrRect.getBoundingClientRect === 'function'
+    ? targetOrRect.getBoundingClientRect()
+    : targetOrRect;
+  const k = s.width / 1337;
+  const cx = (r.left + r.width / 2 - s.left) / k;
+  const top = (r.top - s.top) / k;
+  const bottom = (r.bottom - s.top) / k;
+  const boxW = box.offsetWidth || 296;
+  const boxH = box.offsetHeight || 110;
+  const left = Math.max(10, Math.min(cx - boxW / 2, 1337 - boxW - 10));
+
+  const placeBelow = (top - boxH - 14) < 62;
+  box.classList.toggle('below', placeBelow);
   box.style.left = left + 'px';
-  box.style.top = Math.max(60, top - box.offsetHeight - 14) + 'px';
-  box.style.setProperty('--arrow', Math.max(14, Math.min(cx - left - 7, 250)) + 'px');
+  box.style.top = placeBelow
+    ? Math.min(bottom + 14, 730 - boxH) + 'px'
+    : (top - boxH - 14) + 'px';
+  box.style.setProperty('--arrow', Math.max(16, Math.min(cx - left - 7, boxW - 26)) + 'px');
 }
 
-async function tip(term){
+function makeQuestionButton(word, context, anchor){
+  const qBtn = el('button', t('질문 추천받기'), 'tip-btn');
+  qBtn.onclick = async e => {
+    e.stopPropagation();
+    clearTimeout(tipTimer);
+    asked++;
+    qBtn.disabled = true;
+    const qBox = el('div', t('질문을 추천받는 중...'), 'tip-q sub');
+    qBtn.replaceWith(qBox);
+    positionTip(anchor);
+    try {
+      const data = await askGemini('question', { word, context, lang });
+      qBox.className = 'tip-q';
+      qBox.replaceChildren(el('div', 'Q. ' + data.ko));
+      if (lang !== 'ko' && data.translated) qBox.append(el('div', data.translated, 'sub'));
+      if (lang !== 'ko' && data.pron) qBox.append(el('hr'), el('div', '(한국어 발음) ' + data.pron, 'sub'));
+    } catch {
+      qBox.textContent = t('질문을 생성하지 못했습니다.');
+    }
+    positionTip(anchor);
+  };
+  return qBtn;
+}
+
+function tip(term){
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, td, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
-  const cacheKey = `${word}_${lang}`;
-  looked.add(word);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
+  tipWord(word, context, term);
+}
 
+async function tipWord(word, context, anchor){
+  const seq = ++tipSeq;
+  const cacheKey = `${word}_${lang}`;
   const box = $('tip');
   if (!window._wordCache.has(cacheKey)){
-    box.replaceChildren(el('b', word), el('div', '뜻 불러오는 중...', 'sub'));
+    box.replaceChildren(el('b', word), el('div', t('뜻 불러오는 중...'), 'sub'));
   }
   box.hidden = false;
-  positionTip(term);
+  positionTip(anchor);
 
   clearTimeout(tipTimer);
   try {
     const info = await fetchWordInfo(word, context);
+    if (seq !== tipSeq) return;
     const title = (lang === 'ko' || !info.translated) ? (info.word || word) : `${info.word || word} (${info.translated})`;
     const mainDef = lang === 'ko' ? (info.koDef || info.langDef) : (info.langDef || info.koDef);
+
+    saveVocabItem({
+      source: info.word || word,
+      translated: lang === 'ko' ? (info.koDef || info.translated || '') : (info.translated || info.langDef || ''),
+      detail: lang === 'ko' ? (info.example || '') : (mainDef || ''),
+      kind: 'word'
+    });
 
     const nodes = [
       el('b', title),
@@ -824,49 +1156,152 @@ async function tip(term){
     if (lang !== 'ko' && info.koDef && info.koDef !== mainDef){
       nodes.push(el('div', info.koDef, 'sub'));
     }
-
-    const qBtn = el('button', '질문 추천받기', 'tip-btn');
-    qBtn.onclick = async e => {
-      e.stopPropagation();
-      clearTimeout(tipTimer);
-      asked++;
-      qBtn.disabled = true;
-      const qBox = el('div', '질문을 추천받는 중...', 'tip-q sub');
-      qBtn.replaceWith(qBox);
-      positionTip(term);
-      try {
-        const data = await askGemini('question', { word, context, lang });
-        qBox.className = 'tip-q';
-        qBox.replaceChildren(el('div', 'Q. ' + data.ko));
-        if (lang !== 'ko' && data.translated) qBox.append(el('div', data.translated, 'sub'));
-        if (lang !== 'ko' && data.pron) qBox.append(el('hr'), el('div', '(한국어 발음) ' + data.pron, 'sub'));
-      } catch {
-        qBox.textContent = t('질문을 생성하지 못했습니다.');
-      }
-      positionTip(term);
-    };
-    nodes.push(qBtn);
+    nodes.push(makeQuestionButton(word, context, anchor));
 
     box.replaceChildren(...nodes);
-    positionTip(term);
+    positionTip(anchor);
   } catch (err) {
+    if (seq !== tipSeq) return;
     console.error('단어 뜻 불러오기 오류:', err);
     box.replaceChildren(el('b', word), el('div', '뜻을 불러오지 못했습니다. 다시 클릭해 보세요.'));
-    positionTip(term);
+    positionTip(anchor);
   }
-  tipTimer = setTimeout(closeTip, 7000);
+  tipTimer = setTimeout(closeTip, 7500);
 }
+
+async function tipPhrase(phrase, context, rect){
+  const seq = ++tipSeq;
+  document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  const box = $('tip');
+  const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
+  box.replaceChildren(el('b', displaySrc), el('div', t('번역 중...'), 'sub'));
+  box.hidden = false;
+  positionTip(rect);
+
+  clearTimeout(tipTimer);
+
+  const hasKorean = /[가-힣]/.test(phrase);
+  const from = hasKorean ? '한국어' : '자동 감지';
+  const to = hasKorean
+    ? (lang === 'ko' ? 'English' : LANGS[lang].name)
+    : (lang === 'en' ? '한국어' : LANGS[lang].name);
+
+  try {
+    const data = await askGemini('translate', { text: phrase, from, to, lang, context: getMeetingContext() });
+    if (seq !== tipSeq) return;
+
+    const translated = data.result || '';
+    if (translated){
+      saveVocabItem({
+        source: phrase,
+        translated,
+        detail: data.pron || '',
+        kind: 'phrase'
+      });
+    }
+
+    const nodes = [
+      el('b', displaySrc),
+      el('div', translated || t('번역에 실패했습니다.'))
+    ];
+    if (data.pron) nodes.push(el('div', data.pron, 'sub'));
+    nodes.push(makeQuestionButton(phrase, context, rect));
+
+    box.replaceChildren(...nodes);
+    positionTip(rect);
+  } catch (err) {
+    if (seq !== tipSeq) return;
+    console.error('드래그 번역 오류:', err);
+    box.replaceChildren(el('b', displaySrc), el('div', t('번역에 실패했습니다.')));
+    positionTip(rect);
+  }
+  tipTimer = setTimeout(closeTip, 9000);
+}
+
+$('tip').addEventListener('mouseenter', () => clearTimeout(tipTimer));
+$('tip').addEventListener('mouseleave', () => {
+  if (!$('tip').hidden) tipTimer = setTimeout(closeTip, 4500);
+});
+
 function closeTip(){
   clearTimeout(tipTimer);
   $('tip').hidden = true;
-  document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(t => t.classList.remove('hit'));
+  document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
 }
-addEventListener('click', e => { if (!$('tip').contains(e.target)) closeTip(); });
+addEventListener('click', e => {
+  if (justDragged) return;
+  if (!$('tip').contains(e.target)) closeTip();
+});
 $('capList').addEventListener('scroll', closeTip);
 $('viewer').addEventListener('scroll', closeTip);
 
-/* ---------- 실시간 음성 인식 (회의록) ---------- */
+/* ---------- 자막 문장 자동 자르기 + 실시간 음성 인식 ---------- */
 const PAUSE = 1200;
+const MAX_CAP_LEN = 46;
+const KO_END_RE = /(?:합니다|입니다|습니다|됩니다|겠습니다|있습니다|없습니다|같습니다|주세요|하세요|드려요|할게요|볼게요|갈게요|올게요|돼요|해요|예요|이에요|어요|아요|여요|네요|군요|나요|가요|까요|래요|대요|거예요|거든요|잖아요|더라고요|죠|지요|습니까|입니까|합니까|할까요|될까요|일까요)[.?!]?(?=\s+)/g;
+
+function splitSentences(text){
+  const cleaned = (text || '').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return [];
+
+  const byPunct = cleaned.split(/(?<=[.?!。！？])\s+/);
+  const chunks = [];
+
+  for (const seg of byPunct){
+    let lastIdx = 0;
+    let m;
+    KO_END_RE.lastIndex = 0;
+    while ((m = KO_END_RE.exec(seg)) !== null){
+      const endPos = m.index + m[0].length;
+      const candidate = seg.slice(lastIdx, endPos).trim();
+      if (candidate.length >= 8){
+        chunks.push(candidate);
+        lastIdx = endPos;
+      }
+    }
+    const tail = seg.slice(lastIdx).trim();
+    if (tail) chunks.push(tail);
+  }
+
+  const result = [];
+  for (const c of chunks){
+    if (c.length <= MAX_CAP_LEN){
+      result.push(c);
+      continue;
+    }
+    const words = c.split(' ');
+    let buf = '';
+    for (const w of words){
+      if (buf && (buf.length + 1 + w.length) > MAX_CAP_LEN){
+        result.push(buf);
+        buf = w;
+      } else {
+        buf = buf ? buf + ' ' + w : w;
+      }
+    }
+    if (buf) result.push(buf);
+  }
+  return result;
+}
+
+const nonSpaceLen = str => (str || '').replace(/\s+/g, '').length;
+function sliceAfterNonSpace(str, count){
+  if (count <= 0) return str;
+  let seen = 0;
+  for (let i = 0; i < str.length; i++){
+    if (!/\s/.test(str[i])) seen++;
+    if (seen === count) return str.slice(i + 1).trimStart();
+  }
+  return '';
+}
+
+function flushInterim(){
+  if (!interim) return;
+  const pending = interim;
+  setInterim('');
+  for (const sent of splitSentences(pending)) addUtterance(sent);
+}
+
 let silence;
 const status = text => { $('micStatus').textContent = text; $('micStatus').title = text; };
 function startListening(){
@@ -874,6 +1309,7 @@ function startListening(){
   if (!R){ status('음성 인식 미지원: Chrome을 사용하세요'); return; }
   if (state !== 'meeting' || paused || recog || minutes || micBlocked) return;
   const r = minutes = new R();
+  const committedByIdx = new Map();
   r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true;
   r.onstart = () => status('마이크 연결 중');
   r.onaudiostart = () => status('● 듣는 중');
@@ -883,9 +1319,30 @@ function startListening(){
     clearTimeout(silence);
     let temp = '';
     for (let i = e.resultIndex; i < e.results.length; i++){
-      const text = e.results[i][0].transcript.trim();
-      if (!e.results[i].isFinal) temp += text + ' ';
-      else if (text) addUtterance(text);
+      const full = e.results[i][0].transcript.trim();
+      const committed = committedByIdx.get(i) || 0;
+      const remaining = sliceAfterNonSpace(full, committed).trim();
+
+      if (e.results[i].isFinal){
+        if (remaining && !(committed > 0 && /^[\s.?!,。！？]+$/.test(remaining))){
+          for (const sent of splitSentences(remaining)) addUtterance(sent);
+        }
+        committedByIdx.delete(i);
+      } else if (remaining){
+        const parts = splitSentences(remaining);
+        if (parts.length > 1 && parts[parts.length - 1].length >= 4){
+          const toCommit = parts.slice(0, -1);
+          let addedNonSpace = 0;
+          for (const sent of toCommit){
+            addUtterance(sent);
+            addedNonSpace += nonSpaceLen(sent);
+          }
+          committedByIdx.set(i, committed + addedNonSpace);
+          temp += parts[parts.length - 1] + ' ';
+        } else {
+          temp += remaining + ' ';
+        }
+      }
     }
     setInterim(temp.trim());
     if (temp.trim()) silence = setTimeout(() => {
@@ -907,16 +1364,16 @@ function startListening(){
   };
   r.onend = () => {
     if (minutes !== r) return;
-    if (interim) addUtterance(interim);
-    setInterim(''); minutes = null; setTimeout(startListening, 400);
+    flushInterim();
+    minutes = null;
+    setTimeout(startListening, 400);
   };
   try { r.start(); } catch { minutes = null; setTimeout(startListening, 500); }
 }
 function stopListening(){
   clearTimeout(silence);
   const r = minutes; minutes = null;
-  if (interim) addUtterance(interim);
-  setInterim('');
+  flushInterim();
   if (r) r.abort();
 }
 
@@ -942,7 +1399,7 @@ $('openLog').onclick = () => { renderLog(); $('minutes').hidden = false; };
 $('closeLog').onclick = () => $('minutes').hidden = true;
 $('saveLog').onclick = $('saveEnd').onclick = saveLog;
 
-/* ---------- 4. 하단 번역기 (Gemini + 맥락 반영 + 아이콘 버튼) ---------- */
+/* ---------- 4. 하단 번역기 (Gemini + 맥락 반영 + 단어장 자동 기록 + 아이콘 버튼) ---------- */
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 let transTimer;
 
@@ -1000,6 +1457,14 @@ function translate(){
       $('result').className = '';
       $('pron').textContent = data.pron || '';
       $('speak').hidden = !data.result;
+      if (data.result){
+        saveVocabItem({
+          source: text,
+          translated: data.result,
+          detail: data.pron || '',
+          kind: 'translator'
+        });
+      }
     } catch {
       $('result').textContent = t('번역에 실패했습니다.');
       $('result').className = 'sub';
@@ -1122,6 +1587,13 @@ const TUT_SCENES = {
       vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận sẽ được AI tự động phân loại tại đây.' }
     },
     {
+      selector: '#openVocab',
+      prefer: 'right',
+      ko: { title: '나만의 단어장', desc: '회의 중 클릭·드래그하거나 번역기로 번역한 표현이 자동 저장됩니다. 회의 중에도, 종료 후에도 다시 보고 파일로 저장할 수 있어요.' },
+      en: { title: 'Personal Vocabulary', desc: 'Words and sentences you translate are saved automatically. Review or export them during or after the meeting.' },
+      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Các từ và câu bạn đã dịch được tự động lưu lại. Bạn có thể xem lại hoặc xuất tệp trong và sau cuộc họp.' }
+    },
+    {
       selector: '#add',
       prefer: 'right',
       ko: { title: '회의 자료 추가하기', desc: 'PDF, 이미지, 텍스트 자료를 올리면 화면이 분할되어 자료와 실시간 자막을 함께 볼 수 있습니다.' },
@@ -1131,9 +1603,9 @@ const TUT_SCENES = {
     {
       selector: '#caps',
       prefer: 'bottom',
-      ko: { title: '실시간 자막 & 단어 뜻·질문 추천', desc: '실시간 번역 자막이 표시됩니다. 이해가 안 가는 단어를 클릭하면 뜻과 질문 추천을 바로 확인할 수 있습니다.' },
-      en: { title: 'Live Captions & Word Lookup', desc: 'Real-time translated captions appear here. Click any unfamiliar word to see its meaning and suggested questions.' },
-      vi: { title: 'Phụ đề trực tiếp & Tra từ', desc: 'Phụ đề dịch trực tiếp hiển thị tại đây. Nhấn vào bất kỳ từ nào để xem nghĩa và gợi ý câu hỏi.' }
+      ko: { title: '실시간 자막 & 클릭·드래그 번역', desc: '긴 말도 문장 단위로 자동 분리되어 표시됩니다. 단어를 클릭하거나 여러 단어·문장을 드래그하면 번역과 질문 추천이 바로 뜹니다.' },
+      en: { title: 'Live Captions & Click/Drag Translate', desc: 'Long speech splits into clean sentences automatically. Click a word or drag any phrase to translate and get suggested questions.' },
+      vi: { title: 'Phụ đề trực tiếp & Dịch nhấn/bôi đen', desc: 'Lời nói dài được tự động tách thành từng câu. Nhấn vào từ hoặc bôi đen cả câu để dịch và xem gợi ý câu hỏi.' }
     },
     {
       selector: '#trans',
@@ -1152,9 +1624,9 @@ const TUT_SCENES = {
     {
       selector: '#stop',
       prefer: 'bottom',
-      ko: { title: '회의 종료하기', desc: '회의가 끝나면 이 버튼을 눌러 종료하세요. 최종 회의 요약과 나의 활동 리포트를 확인하고 회의록을 저장할 수 있습니다.' },
-      en: { title: 'End Meeting', desc: 'Click here when finished to end the session, review your summary and activity report, and save the minutes.' },
-      vi: { title: 'Kết thúc cuộc họp', desc: 'Nhấn nút này khi cuộc họp kết thúc để xem tóm tắt, báo cáo hoạt động và lưu biên bản.' }
+      ko: { title: '회의 종료하기', desc: '회의가 끝나면 이 버튼을 눌러 종료하세요. 최종 회의 요약, 단어장, 활동 리포트를 확인하고 저장할 수 있습니다.' },
+      en: { title: 'End Meeting', desc: 'Click here when finished to end the session, review your summary, vocabulary, and activity report, and save them.' },
+      vi: { title: 'Kết thúc cuộc họp', desc: 'Nhấn nút này khi cuộc họp kết thúc để xem tóm tắt, sổ từ vựng, báo cáo hoạt động và lưu lại.' }
     },
     TUT_HELP_STEP
   ]
@@ -1265,6 +1737,7 @@ $('tutBlock').onclick = e => {
 $('tutSkip').onclick = endTutorial;
 $('helpTut').onclick = () => startTutorial(state);
 addEventListener('keydown', e => {
+  if (!$('vocabModal').hidden && e.key === 'Escape'){ $('vocabModal').hidden = true; return; }
   if ($('tutLayer').hidden) return;
   if (e.key === 'Escape') endTutorial();
   else if (e.key === 'ArrowRight' || e.key === 'Enter') $('tutNext').click();
@@ -1284,7 +1757,8 @@ $('begin').onclick = () => {
   $('title').textContent = ($('project').value || t('프로젝트 001')) + ' / ' + ($('meet').value || t('회의 001'));
   const d = new Date();
   $('date').textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}`;
-  seconds = 0; paused = false; log = []; aiSummary = { decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
+  seconds = 0; paused = false; log = []; vocab = []; asked = 0; added = 0; aiSummary = { decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
+  updateVocabBadge();
   show('meeting');
   $('capList').innerHTML = '<div style="color:#999">지난 발화</div><div id="interim"></div>';
   $('flow').textContent = t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다');
@@ -1314,8 +1788,9 @@ $('finish').onclick = () => {
   if (recog) recog.stop();
   speechSynthesis.cancel();
   $('dim').hidden = true;
+  $('vocabModal').hidden = true;
   renderSummary();
-  $('nWords').textContent = looked.size + t('개');
+  $('nWords').textContent = vocab.length + t('개');
   $('nAsk').textContent = asked + t('회');
   $('nFiles').textContent = added + t('개');
   show('end');
