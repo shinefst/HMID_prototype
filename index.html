@@ -138,8 +138,9 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .pdf canvas{display:block;width:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
 .pdf .w{position:absolute;white-space:pre;color:transparent;line-height:1;overflow:hidden;border-radius:3px}
 .w{cursor:pointer}
-.w.hit{background:rgba(255,232,120,.85);border-radius:3px}
-.pdf .w.hit{background:rgba(255,232,120,.6)}
+.w.hit{background:rgba(255,232,120,.85);box-shadow:0 0 0 2px rgba(255,232,120,.85);border-radius:3px}
+.pdf .w.hit{background:rgba(255,232,120,.75);box-shadow:none;mix-blend-mode:multiply}
+.pdf-hl{position:absolute;background:rgba(255,232,120,.75);border-radius:4px;pointer-events:none;mix-blend-mode:multiply}
 #cropBox{
   position:fixed;
   z-index:15;
@@ -155,8 +156,8 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .old{color:#9aa3b5;font-size:13.5px;line-height:1.4;margin:6px 0 14px}
 .now{font-size:21px;line-height:1.65;margin:0 0 8px;color:#1e2433}
 .now.vi{font-size:18px;line-height:1.55;color:#4a556e}
-.term{font-weight:700;cursor:pointer;border-radius:4px;padding:0 2px}
-.term.hit,.term.hit:hover{background:rgba(255,232,120,.85)}
+.term{font-weight:700;cursor:pointer;border-radius:3px}
+.term.hit,.term.hit:hover{background:rgba(255,232,120,.85);box-shadow:0 0 0 2px rgba(255,232,120,.85)}
 #tip{position:absolute;z-index:5;width:304px;min-height:108px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:12px;box-shadow:0 8px 24px rgba(30,41,82,.14);padding:15px 16px;font-size:12.5px;line-height:1.6;color:#232b42;pointer-events:auto}
 #tip b{font-size:16px;display:block;margin-bottom:5px;color:#1b2540;word-break:keep-all;overflow-wrap:anywhere}
 #tip::after{content:"";position:absolute;left:var(--arrow,144px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
@@ -404,8 +405,8 @@ dt{font-weight:600;color:#333d54}
 button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .1s}
 button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
-.term,.w{transition:background-color .2s}.term:hover,.w:hover{background:#e9eefc}
-.pdf .w:hover{background:rgba(79,107,237,.18)}
+.term,.w{transition:background-color .2s}.term:hover,.w:hover{background:#e9eefc;box-shadow:0 0 0 2px #e9eefc}
+.pdf .w:hover{background:rgba(79,107,237,.18);box-shadow:none}
 #setup,#meeting,#end,#dim,#minutes,#vocabModal,#dropOverlay,#tutLayer,#langModal{animation:fade .25s ease}
 .card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#dropCard,#langCard{animation:rise .3s ease}
 #tip,.block{animation:rise .25s ease}
@@ -1207,7 +1208,7 @@ $('viewer').addEventListener('click', e => {
   tip(word);
 });
 
-/* --- PDF 텍스트 드래그 & 이미지/스캔 PDF 사각형 영역 드래그 --- */
+/* --- PDF 텍스트 드래그(연속 하이라이트) & 이미지/스캔 PDF 사각형 영역 드래그 --- */
 let pdfDrag = null;
 let imgDrag = null;
 
@@ -1251,6 +1252,42 @@ function selectPdfRange(items, x1, y1, x2, y2){
   if (idxA === -1 || idxB === -1) return [];
   const from = Math.min(idxA, idxB), to = Math.max(idxA, idxB);
   return items.slice(from, to + 1).map(i => i.el);
+}
+
+function clearPdfHighlight(){
+  document.querySelectorAll('.pdf-hl').forEach(n => n.remove());
+}
+
+function renderPdfHighlight(pdfEl, selected){
+  clearPdfHighlight();
+  if (!selected.length) return;
+
+  const lines = [];
+  for (const span of selected){
+    const top = span.offsetTop;
+    const height = span.offsetHeight;
+    const left = span.offsetLeft;
+    const right = left + span.offsetWidth;
+    const cy = top + height / 2;
+
+    const last = lines[lines.length - 1];
+    if (last && Math.abs(cy - last.cy) <= Math.max(8, Math.min(height, last.h) * 0.7)){
+      last.left = Math.min(last.left, left);
+      last.right = Math.max(last.right, right);
+      last.top = Math.min(last.top, top);
+      last.bottom = Math.max(last.bottom, top + height);
+      last.cy = (last.top + last.bottom) / 2;
+      last.h = last.bottom - last.top;
+    } else {
+      lines.push({ left, right, top, bottom: top + height, cy, h: height });
+    }
+  }
+
+  for (const line of lines){
+    const hl = el('div', undefined, 'pdf-hl');
+    hl.style.cssText = `left:${line.left - 2}px;top:${line.top}px;width:${line.right - line.left + 4}px;height:${line.bottom - line.top}px`;
+    pdfEl.append(hl);
+  }
 }
 
 function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
@@ -1349,14 +1386,12 @@ document.addEventListener('mousemove', e => {
   if (!pdfDrag.moved && Math.hypot(e.clientX - pdfDrag.startX, e.clientY - pdfDrag.startY) >= 6){
     pdfDrag.moved = true;
     document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+    clearPdfHighlight();
   }
   if (!pdfDrag.moved) return;
   const nextSel = selectPdfRange(pdfDrag.items, pdfDrag.startX, pdfDrag.startY, e.clientX, e.clientY);
-  const prevSet = new Set(pdfDrag.selected);
-  const nextSet = new Set(nextSel);
-  for (const el of prevSet) if (!nextSet.has(el)) el.classList.remove('hit');
-  for (const el of nextSet) if (!prevSet.has(el)) el.classList.add('hit');
   pdfDrag.selected = nextSel;
+  renderPdfHighlight(pdfDrag.pdfEl, nextSel);
 });
 
 // 여러 단어·문장 드래그 번역/풀이 + 이미지 영역 번역 (공통 mouseup)
@@ -1402,6 +1437,8 @@ document.addEventListener('mouseup', e => {
         tipPhrase(phrase, context, combinedRect, true);
       }
       return;
+    } else if (drag.moved){
+      clearPdfHighlight();
     }
     return;
   }
@@ -1517,6 +1554,7 @@ function makeQuestionButton(word, context, anchor){
 
 function tip(term){
   $('cropBox').hidden = true;
+  clearPdfHighlight();
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
@@ -1526,7 +1564,10 @@ function tip(term){
 async function tipWord(word, context, anchor, keepHit = false){
   const seq = ++tipSeq;
   $('cropBox').hidden = true;
-  if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  if (!keepHit){
+    document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+    clearPdfHighlight();
+  }
   const cacheKey = `${word}_${lang}`;
   const box = $('tip');
   if (!window._wordCache.has(cacheKey)){
@@ -1572,7 +1613,10 @@ async function tipWord(word, context, anchor, keepHit = false){
 async function tipPhrase(phrase, context, rect, keepHit = false){
   const seq = ++tipSeq;
   $('cropBox').hidden = true;
-  if (!keepHit) document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  if (!keepHit){
+    document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+    clearPdfHighlight();
+  }
   const box = $('tip');
   const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
   const sameLang = isSameAsUserLang(phrase, lang);
@@ -1627,6 +1671,7 @@ async function tipPhrase(phrase, context, rect, keepHit = false){
 async function tipImage(dataUrl, rect){
   const seq = ++tipSeq;
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
+  clearPdfHighlight();
   const box = $('tip');
   box.replaceChildren(el('b', t('영역 분석 중...')), el('div', t('이미지에서 텍스트를 읽는 중...'), 'sub'));
   box.hidden = false;
@@ -1689,6 +1734,7 @@ function closeTip(){
   clearTimeout(tipTimer);
   $('tip').hidden = true;
   $('cropBox').hidden = true;
+  clearPdfHighlight();
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
 }
 addEventListener('click', e => {
