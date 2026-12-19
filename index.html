@@ -45,18 +45,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #controls i.on{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
 #controls button{background:none;border:0;font-size:20px;width:30px;height:30px;padding:0;border-radius:8px;color:#3b4661;display:inline-flex;align-items:center;justify-content:center}
 #controls button:hover{background:rgba(79,107,237,.12)}
-#controls #stop{
-  width:auto;
-  height:34px;
-  padding:0 15px;
-  border-radius:999px;
-  background:#e5484d;
-  color:#ffffff;
-  font-size:13.5px;
-  font-weight:700;
-  gap:7px;
-  box-shadow:0 2px 8px rgba(229,72,77,.28);
-}
+#controls #stop{width:auto;height:34px;padding:0 15px;border-radius:999px;background:#e5484d;color:#fff;font-size:13.5px;font-weight:700;gap:7px;box-shadow:0 2px 8px rgba(229,72,77,.28)}
 #controls #stop:hover{background:#d6393e}
 #controls #stop svg{width:11px;height:11px;flex:none}
 #helpTut{font-size:14px;font-weight:700;border:1px solid var(--border-strong);background:rgba(255,255,255,.65);color:#3b4661;border-radius:50%;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center}
@@ -79,44 +68,17 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 #flow{left:44px;top:76px;width:1240px;height:58px;display:flex;align-items:center;padding:0 26px;font-size:18px;font-weight:600;color:#27314a;white-space:nowrap;overflow:hidden}
 #summary{left:44px;top:154px;width:218px;height:564px}
 #summary .head{position:absolute;left:14px;top:12px}
-#notes{position:absolute;left:14px;top:52px;width:190px;height:414px;overflow:auto;padding-right:4px}
+#notes{position:absolute;left:14px;top:52px;width:190px;height:390px;overflow:auto;padding-right:4px}
 .tag{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;color:#3f4c6b;font-size:11px;font-weight:700;padding:3px 10px;margin-bottom:8px}
 #notes h4{margin:0 0 3px;font-size:14px;color:#1e2433}
 #notes p{margin:0 0 12px;font-size:11.5px;line-height:1.5;color:#556078}
 .sub{color:var(--muted)}
-#openVocab{
-  position:absolute;
-  left:12px;
-  top:478px;
-  width:194px;
-  height:32px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700;
-  background:var(--chip);
-  border:1px solid var(--border);
-  color:#2c354c;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-}
+#openVocab{position:absolute;left:12px;top:454px;width:194px;height:32px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip);border:1px solid var(--border);color:#2c354c;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #openVocab:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
-#vocabCount{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:20px;
-  height:18px;
-  padding:0 6px;
-  border-radius:999px;
-  background:var(--primary);
-  color:#fff;
-  font-size:11px;
-  font-weight:700;
-}
-#add{position:absolute;left:12px;top:520px;width:194px;height:32px;border-radius:999px;font-size:12px;font-weight:700;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
+#vocabCount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:var(--primary);color:#fff;font-size:11px;font-weight:700}
+#add{position:absolute;left:12px;top:494px;width:194px;height:32px;border-radius:999px;font-size:12px;font-weight:700;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
 #add:hover{background:var(--primary-soft-hover)}
+#addHint{position:absolute;left:10px;top:532px;width:198px;margin:0;font-size:10.5px;line-height:1.35;color:var(--muted);text-align:center;letter-spacing:-.02em}
 
 /* 자료 & 자막 영역 */
 #work{left:282px;top:154px;width:1002px;height:362px}
@@ -141,14 +103,7 @@ header b{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-left:10px;c
 .w.hit{background:rgba(255,232,120,.85);box-shadow:0 0 0 2px rgba(255,232,120,.85);border-radius:3px}
 .pdf .w.hit{background:rgba(255,232,120,.75);box-shadow:none;mix-blend-mode:multiply}
 .pdf-hl,.drag-hl{position:absolute;background:rgba(255,232,120,.75);border-radius:4px;pointer-events:none;mix-blend-mode:multiply}
-#cropBox{
-  position:fixed;
-  z-index:15;
-  border:2px dashed var(--primary);
-  background:rgba(79,107,237,.16);
-  border-radius:6px;
-  pointer-events:none;
-}
+#cropBox{position:fixed;z-index:15;border:2px dashed var(--primary);background:rgba(79,107,237,.16);border-radius:6px;pointer-events:none}
 #caps{position:absolute;left:665px;top:0;bottom:0;right:0;border-left:1px solid var(--border)}
 #caps .head{position:absolute;left:16px;top:12px;right:96px;white-space:nowrap}
 #capList{position:absolute;left:18px;top:62px;right:10px;bottom:10px;overflow-y:auto;overflow-x:hidden;padding-right:16px;user-select:text;-webkit-user-select:text}
@@ -163,30 +118,10 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #tip b{font-size:16px;display:block;margin-bottom:5px;color:#1b2540;word-break:keep-all;overflow-wrap:anywhere}
 #tip::after{content:"";position:absolute;left:var(--arrow,144px);bottom:-8px;width:14px;height:14px;background:#eef2fb;border:solid #bcc8e8;border-width:0 1px 1px 0;transform:rotate(45deg)}
 #tip.below::after{bottom:auto;top:-8px;border-width:1px 0 0 1px}
-#tip .tip-btn{display:block;width:100%;height:30px;margin-top:10px;font-size:12px;font-weight:600;border-radius:8px;background:#ffffff;border:1px solid #c5d4ff;color:#2d47b8}
+#tip .tip-btn{display:block;width:100%;height:30px;margin-top:10px;font-size:12px;font-weight:600;border-radius:8px;background:#fff;border:1px solid #c5d4ff;color:#2d47b8}
 #tip .tip-btn:hover{background:var(--primary-soft-hover)}
-#tip .tip-q{margin-top:10px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #d5dce8;font-size:12px;line-height:1.55}
+#tip .tip-q{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #d5dce8;font-size:12px;line-height:1.55}
 #tip .tip-q hr{border:0;border-top:1px solid var(--border);margin:6px 0}
-
-/* 튜토리얼 전용 실제 화면 예시 스타일 */
-.demo-doc{padding:14px 0 16px;pointer-events:none;user-select:none}
-.demo-doc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.demo-doc-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:#2d47b8;font-size:11px;font-weight:700}
-.demo-doc-title{font-size:16px;font-weight:700;color:#1e2433;margin:0 0 8px}
-.demo-doc-p{font-size:13.5px;line-height:1.75;color:#2c354c;margin:0 0 12px}
-.demo-hl{background:rgba(255,232,120,.85);border-radius:4px;padding:1px 4px;font-weight:700;color:#1e2433}
-.demo-img-card{position:relative;border:1px solid var(--border);border-radius:10px;background:linear-gradient(135deg,#f8faff,#eef3fc);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.demo-chart{display:flex;align-items:flex-end;gap:7px;height:68px;padding:6px 10px;background:#fff;border:1px solid var(--border);border-radius:8px;flex:none}
-.demo-chart i{display:block;width:14px;border-radius:4px 4px 0 0;background:#b9c8fb;font-style:normal}
-.demo-chart i:nth-child(2){background:#7e96f7}
-.demo-chart i:nth-child(3){background:#4f6bed}
-.demo-img-copy{flex:1;font-size:12px;line-height:1.5;color:#333d54}
-.demo-img-copy b{display:block;font-size:13px;color:#1e2433;margin-bottom:2px}
-.demo-crop{position:absolute;right:10px;top:8px;bottom:8px;left:108px;border:2px dashed var(--primary);background:rgba(79,107,237,.12);border-radius:8px}
-.demo-crop-tag{position:absolute;right:6px;bottom:5px;background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(79,107,237,.3)}
-.demo-tip-inline{margin-top:8px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.5;color:#232b42;box-shadow:0 4px 14px rgba(30,41,82,.1);pointer-events:none}
-.demo-tip-inline b{display:block;font-size:13.5px;color:#1b2540;margin-bottom:3px}
-.demo-tip-inline .demo-qbtn{margin-top:7px;text-align:center;padding:5px 8px;border-radius:7px;background:#fff;border:1px solid #c5d4ff;color:#2d47b8;font-size:11.5px;font-weight:700}
 
 /* 번역 영역 */
 #trans{left:282px;top:534px;width:1002px;height:184px}
@@ -198,75 +133,19 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 .vline{position:absolute;left:499px;top:52px;height:114px;border-left:1px solid var(--border)}
 #out{position:absolute;left:528px;top:58px;width:450px;font-size:20px;line-height:1.5;color:#1e2433}
 #pron{font-size:15px;margin-top:4px;color:var(--muted)}
-
-/* 번역기 아이콘 버튼 (녹음 / 듣기) */
-.small.icon-btn{
-  position:absolute;
-  top:138px;
-  width:34px;
-  height:34px;
-  padding:0;
-  border-radius:50%;
-  background:var(--primary-soft);
-  border:1px solid #c5d4ff;
-  color:#2d47b8;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
+.small.icon-btn{position:absolute;top:138px;width:34px;height:34px;padding:0;border-radius:50%;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8;display:inline-flex;align-items:center;justify-content:center}
 .small.icon-btn svg{width:17px;height:17px;display:block}
 .small.icon-btn:hover{background:var(--primary-soft-hover)}
-.small.icon-btn.recording{
-  background:#e5484d;
-  border-color:#e5484d;
-  color:#ffffff;
-  animation:micPulse 1.4s infinite;
-}
-@keyframes micPulse{
-  0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}
-  70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}
-  100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}
-}
+.small.icon-btn.recording{background:#e5484d;border-color:#e5484d;color:#fff;animation:micPulse 1.4s infinite}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
 
-/* 파일 드래그 앤 드롭 오버레이 */
-#dropOverlay{
-  position:fixed;
-  inset:0;
-  z-index:80000;
-  background:rgba(30,41,82,.42);
-  backdrop-filter:blur(3px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  pointer-events:none;
-}
-#dropCard{
-  width:460px;
-  max-width:100%;
-  background:#ffffff;
-  border:2.5px dashed var(--primary);
-  border-radius:22px;
-  box-shadow:0 20px 50px rgba(15,23,42,.26);
-  padding:36px 28px;
-  text-align:center;
-}
-.drop-icon{
-  width:56px;
-  height:56px;
-  margin:0 auto 14px;
-  border-radius:16px;
-  background:var(--primary-soft);
-  color:var(--primary);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+/* 드래그 오버레이 & 모달 */
+#dropOverlay{position:fixed;inset:0;z-index:80000;background:rgba(30,41,82,.42);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none}
+#dropCard{width:460px;max-width:100%;background:#fff;border:2.5px dashed var(--primary);border-radius:22px;box-shadow:0 20px 50px rgba(15,23,42,.26);padding:36px 28px;text-align:center}
+.drop-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
 .drop-icon svg{width:28px;height:28px}
 #dropCard h3{margin:0 0 8px;font-size:19px;font-weight:700;color:#1e2433}
 #dropCard p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
-
-/* 모달 */
 #dim{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:20;display:flex;align-items:center;justify-content:center}
 #dim>div{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.2);padding:30px 42px;text-align:center;min-width:340px}
 #dim p{margin:0 0 20px;font-size:19px;color:#1e2433}
@@ -276,38 +155,9 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #cancel{background:#f3f5fa;border-color:var(--border-strong);color:#333d54}
 
 /* 번역 모델 다운로드 대기 모달 */
-#modelModal{
-  position:fixed;
-  inset:0;
-  z-index:92000;
-  background:rgba(15,23,42,.58);
-  backdrop-filter:blur(4px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-#modelCard{
-  width:420px;
-  max-width:100%;
-  background:#ffffff;
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 20px 50px rgba(15,23,42,.26);
-  padding:30px 28px 26px;
-  text-align:center;
-}
-.model-spinner{
-  width:48px;
-  height:48px;
-  margin:0 auto 14px;
-  border-radius:14px;
-  background:var(--primary-soft);
-  color:var(--primary);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+#modelModal{position:fixed;inset:0;z-index:92000;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+#modelCard{width:420px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px rgba(15,23,42,.26);padding:30px 28px 26px;text-align:center}
+.model-spinner{width:48px;height:48px;margin:0 auto 14px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
 .model-spinner svg{width:24px;height:24px;animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #modelTitle{margin:0 0 6px;font-size:18px;font-weight:700;color:#1e2433}
@@ -317,24 +167,12 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 .model-track{width:100%;height:10px;border-radius:999px;background:#e8edf7;overflow:hidden;margin-bottom:18px}
 #modelBar{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,#4f6bed,#7b6cf6);transition:width .25s ease}
 #modelBar.indeterminate{width:38%;animation:slideBar 1.3s ease-in-out infinite}
-@keyframes slideBar{
-  0%{transform:translateX(-110%)}
-  100%{transform:translateX(280%)}
-}
-#skipModel{
-  width:100%;
-  height:42px;
-  border-radius:11px;
-  background:#f3f5fa;
-  border:1px solid var(--border-strong);
-  color:#2c354c;
-  font-size:14px;
-  font-weight:600;
-}
+@keyframes slideBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#skipModel{width:100%;height:42px;border-radius:11px;background:#f3f5fa;border:1px solid var(--border-strong);color:#2c354c;font-size:14px;font-weight:600}
 #skipModel:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
 #modelNote{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
 
-/* 단어장 모달 (회의 중 & 종료 화면 공통) */
+/* 단어장 & 언어 모달 */
 #vocabModal{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:35;display:flex;align-items:center;justify-content:center;padding:20px}
 #vocabModal>div{width:720px;max-width:100%;height:560px;max-height:90vh;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px rgba(15,23,42,.2);padding:24px 28px;display:flex;flex-direction:column;gap:14px}
 .vocab-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -354,54 +192,16 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #vocabModal .modal-foot{display:flex;align-items:center;justify-content:flex-end}
 #vocabModal .modal-foot button{padding:8px 20px;border-radius:10px;font-weight:600;font-size:14px;background:var(--primary-soft);border:1px solid #c5d4ff;color:#2d47b8}
 #vocabModal .modal-foot button:hover{background:var(--primary-soft-hover)}
-
-/* 진입 시 언어 선택 모달 */
-#langModal{
-  position:fixed;
-  inset:0;
-  z-index:95000;
-  background:rgba(15,23,42,.58);
-  backdrop-filter:blur(4px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-#langCard{
-  width:410px;
-  max-width:100%;
-  background:#ffffff;
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 20px 50px rgba(15,23,42,.26);
-  padding:32px 28px 28px;
-  text-align:center;
-}
+#langModal{position:fixed;inset:0;z-index:95000;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+#langCard{width:410px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px rgba(15,23,42,.26);padding:32px 28px 28px;text-align:center}
 .lang-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px}
 .lang-brand b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#232b42}
 #langCard h2{margin:0 0 6px;font-size:19px;font-weight:700;color:#1e2433}
 #langCard p{margin:0 0 22px;font-size:13.5px;color:var(--muted);line-height:1.5}
 .lang-list{display:flex;flex-direction:column;gap:10px}
-.lang-pick{
-  width:100%;
-  height:50px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  background:#f7f9fc;
-  color:#1e2433;
-  font-size:16px;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-}
+.lang-pick{width:100%;height:50px;border-radius:12px;border:1px solid var(--border);background:#f7f9fc;color:#1e2433;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 .lang-pick small{font-size:12.5px;font-weight:500;color:var(--muted)}
-.lang-pick:hover{
-  background:var(--primary-soft);
-  border-color:#b8cbff;
-  color:#2740b0;
-}
+.lang-pick:hover{background:var(--primary-soft);border-color:#b8cbff;color:#2740b0}
 .lang-pick:hover small{color:#4f6bed}
 
 /* 종료 화면 */
@@ -417,9 +217,6 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #notes .item p{margin:0 0 4px;color:#556078}
 .empty{color:#9aa3b5;font-size:12px}
 #notes .item h4{padding-right:20px;font-size:13.5px}
-.actions .del{position:absolute;right:0;top:0;border:0;background:none;font-size:14px;padding:0 4px}
-.actions{display:flex;gap:4px}
-.actions button{font-size:10px;padding:1px 7px}
 dl{position:absolute;left:568px;top:94px;width:236px;margin:0;display:grid;grid-template-columns:1fr auto;gap:26px 8px;font-size:17px;line-height:1.25}
 dd{white-space:nowrap;font-weight:700;color:var(--primary);margin:0}
 dt{font-weight:600;color:#333d54}
@@ -429,80 +226,57 @@ dt{font-weight:600;color:#333d54}
 #openVocabEnd{background:#f3f5fa;border-color:var(--border-strong);color:#2c354c}
 #openVocabEnd:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
 
-/* 스포트라이트 튜토리얼 */
-#tutLayer{position:fixed;inset:0;z-index:90000}
-#tutBlock{position:fixed;inset:0;z-index:1;background:transparent;cursor:pointer}
-#tutSpot{
-  position:fixed;
-  z-index:2;
-  border-radius:14px;
-  box-shadow:0 0 0 9999px rgba(15,23,42,.68), 0 0 0 3px #60a5fa;
-  pointer-events:none;
-  transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease;
-}
-#tutTip{
-  position:fixed;
-  z-index:3;
-  width:348px;
-  max-width:calc(100vw - 32px);
-  background:#ffffff;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px 20px;
-  box-shadow:0 16px 40px rgba(15,23,42,.28);
-  transition:top .28s ease,left .28s ease;
-}
-#tutArrow{
-  position:absolute;
-  width:12px;
-  height:12px;
-  background:#ffffff;
-  transform:rotate(45deg);
-}
+/* 스포트라이트 + 가상 커서 시연 튜토리얼 */
+#tutLayer{position:fixed;inset:0;z-index:90000;pointer-events:none}
+#tutBlock{position:fixed;inset:0;z-index:1;background:transparent;cursor:pointer;pointer-events:auto}
+#tutSpot{position:fixed;z-index:2;border-radius:14px;box-shadow:0 0 0 9999px rgba(15,23,42,.64),0 0 0 3px #60a5fa;pointer-events:none;transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}
+#tutTip{position:fixed;z-index:3;width:342px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 16px 40px rgba(15,23,42,.28);pointer-events:auto;transition:top .28s ease,left .28s ease}
+#tutArrow{position:absolute;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
 #tutTip.pos-bottom #tutArrow{top:-6px;border-left:1px solid var(--border);border-top:1px solid var(--border)}
 #tutTip.pos-top #tutArrow{bottom:-6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
 #tutTip.pos-right #tutArrow{left:-6px;border-left:1px solid var(--border);border-bottom:1px solid var(--border)}
 #tutTip.pos-left #tutArrow{right:-6px;border-right:1px solid var(--border);border-top:1px solid var(--border)}
-.tut-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#tutTip.pos-float #tutArrow{display:none}
+.tut-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
 #tutBadge{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:999px}
+#tutBadge.demo{background:#fff3c4;color:#8a5a00}
 #tutSkip{border:0;background:none;font-size:12px;color:var(--muted);padding:2px 4px}
 #tutSkip:hover{color:var(--text);text-decoration:underline}
-#tutTitle{margin:0 0 8px;font-size:16px;font-weight:700;color:#1e2433}
-#tutVisual{
-  margin:0 0 12px;
-  padding:10px 12px;
-  border-radius:11px;
-  background:#f5f8ff;
-  border:1px solid #d9e3fa;
-  font-size:12px;
-  line-height:1.45;
-  color:#2c354c;
-}
-.tv-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.tv-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #cfd9f2;font-size:11px;font-weight:700;color:#334166}
-.tv-pill.on{background:var(--primary);border-color:var(--primary);color:#fff}
-.tv-pill.hl{background:rgba(255,232,120,.85);border-color:#ebd260;color:#1e2433}
-.tv-card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px 10px}
-.tv-card + .tv-card{margin-top:6px}
-.tv-card b{display:block;font-size:12.5px;color:#1e2433}
-.tv-card span{display:block;font-size:11.5px;color:var(--primary);font-weight:600;margin-top:2px}
-.tv-drop{border:1.5px dashed var(--primary);border-radius:9px;background:#fff;padding:8px 10px;text-align:center;color:#2d47b8;font-weight:700;font-size:11.5px}
-.tv-drop small{display:block;color:var(--muted);font-weight:500;margin-top:2px;font-size:10.5px}
-.tv-arrow{color:var(--primary);font-weight:700}
-#tutDesc{margin:0 0 15px;font-size:13px;line-height:1.58;color:#4a556e}
+#tutTitle{margin:0 0 6px;font-size:16px;font-weight:700;color:#1e2433}
+#tutDesc{margin:0 0 14px;font-size:13.5px;line-height:1.58;color:#4a556e}
 .tut-actions{display:flex;justify-content:flex-end;gap:8px}
 #tutPrev{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;background:#f3f5fa;border:1px solid var(--border);color:#4a556e}
 #tutPrev:hover{background:#e8edf6}
 #tutNext{padding:7px 15px;border-radius:9px;font-size:13px;font-weight:600;background:var(--primary);border:1px solid var(--primary);color:#fff}
 #tutNext:hover{background:var(--primary-hover)}
+#tutGhostCursor{
+  position:fixed;z-index:90005;width:24px;height:24px;pointer-events:none;
+  transform:translate(-4px,-2px) scale(1);transform-origin:4px 2px;
+  filter:drop-shadow(0 3px 6px rgba(15,23,42,.32));
+  transition:left .65s cubic-bezier(.22,1,.36,1),top .65s cubic-bezier(.22,1,.36,1),transform .15s ease;
+}
+#tutGhostCursor svg{display:block;width:100%;height:100%}
+#tutGhostCursor::before{
+  content:"";position:absolute;left:4px;top:2px;width:22px;height:22px;border-radius:50%;
+  background:rgba(79,107,237,.35);transform:translate(-50%,-50%) scale(0);opacity:0;
+  transition:transform .28s ease,opacity .28s ease;
+}
+#tutGhostCursor.tap{transform:translate(-4px,-2px) scale(.86)}
+#tutGhostCursor.tap::before{transform:translate(-50%,-50%) scale(1.25);opacity:1}
 
-/* 스크롤바 */
+.tut-hide{display:none!important}
+.tut-demo-block{padding-top:4px}
+.tut-demo-label{font-size:12px;font-weight:700;color:var(--primary);margin:0 0 10px;display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);padding:3px 10px;border-radius:999px}
+.tut-demo-line{margin-bottom:14px;transition:opacity .2s}
+.tut-demo-line.dim{opacity:.42}
+.tut-demo-sub{user-select:none;-webkit-user-select:none}
+.tut-target-phrase{display:inline;border-bottom:2px dashed var(--primary);padding-bottom:2px;border-radius:3px}
+
+/* 스크롤바 & 애니메이션 */
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#cfd6e4;border-radius:999px}
 ::-webkit-scrollbar-thumb:hover{background:#aeb8cc}
-
-/* 애니메이션 */
 button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .1s}
 button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
@@ -551,11 +325,13 @@ button:not(:disabled):active{transform:scale(.97)}
       <button id="helpTut" aria-label="도움말" title="도움말">?</button>
       <span id="controls" hidden>
         <i id="rec" class="on"></i><span id="time">00:00</span>
-        <button id="pause" aria-label="일시정지">❚❚</button>
-        <button id="stop" aria-label="회의 종료">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
-          <span>회의 종료</span>
-        </button>
+        <span id="ctrlBtns" style="display:inline-flex;align-items:center;gap:12px">
+          <button id="pause" aria-label="일시정지">❚❚</button>
+          <button id="stop" aria-label="회의 종료">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+            <span>회의 종료</span>
+          </button>
+        </span>
       </span>
     </div>
   </header>
@@ -588,6 +364,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <div id="notes"></div>
       <button id="openVocab"><span>단어장</span><span id="vocabCount">0</span></button>
       <button id="add">+ 자료 추가하기</button>
+      <p id="addHint">파일 드롭 추가 · 이미지 영역 번역</p>
       <input type="file" id="file" accept=".pdf,.txt,.md,image/*" multiple hidden>
     </div>
     <div class="box" id="work">
@@ -653,10 +430,8 @@ button:not(:disabled):active{transform:scale(.97)}
   </section>
 </div>
 
-<!-- 이미지 영역 선택 박스 -->
 <div id="cropBox" hidden></div>
 
-<!-- 파일 드래그 앤 드롭 오버레이 -->
 <div id="dropOverlay" hidden>
   <div id="dropCard">
     <div class="drop-icon" aria-hidden="true">
@@ -667,7 +442,6 @@ button:not(:disabled):active{transform:scale(.97)}
   </div>
 </div>
 
-<!-- 번역 모델 다운로드 대기 모달 -->
 <div id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelTitle" hidden>
   <div id="modelCard">
     <div class="model-spinner" aria-hidden="true">
@@ -675,32 +449,22 @@ button:not(:disabled):active{transform:scale(.97)}
     </div>
     <h3 id="modelTitle">번역 모델을 준비하고 있어요</h3>
     <p id="modelDesc"></p>
-    <div class="model-meta">
-      <span id="modelStatus"></span>
-      <span id="modelPct"></span>
-    </div>
+    <div class="model-meta"><span id="modelStatus"></span><span id="modelPct"></span></div>
     <div class="model-track"><div id="modelBar" class="indeterminate"></div></div>
     <button type="button" id="skipModel">건너뛰고 바로 시작</button>
     <p id="modelNote"></p>
   </div>
 </div>
 
-<!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
 <div id="vocabModal" hidden><div>
   <div class="vocab-head">
-    <div class="vocab-title">
-      <b class="big">단어장</b>
-      <span id="vocabTotal"></span>
-    </div>
+    <div class="vocab-title"><b class="big">단어장</b><span id="vocabTotal"></span></div>
     <button id="closeVocab" type="button" aria-label="닫기" title="닫기">×</button>
   </div>
   <div id="vocabList"></div>
-  <div class="modal-foot">
-    <button id="saveVocab">텍스트 파일로 저장</button>
-  </div>
+  <div class="modal-foot"><button id="saveVocab">텍스트 파일로 저장</button></div>
 </div></div>
 
-<!-- 진입 시 언어 선택 모달 -->
 <div id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
   <div id="langCard">
     <div class="lang-brand">
@@ -719,23 +483,23 @@ button:not(:disabled):active{transform:scale(.97)}
   </div>
 </div>
 
-<!-- 스포트라이트 튜토리얼 -->
 <div id="tutLayer" hidden>
   <div id="tutBlock"></div>
   <div id="tutSpot"></div>
-  <div id="tutTip" role="dialog" aria-modal="true">
+  <div id="tutTip" role="dialog" aria-modal="false">
     <div id="tutArrow"></div>
-    <div class="tut-top">
-      <span id="tutBadge">1 / 4</span>
-      <button id="tutSkip" type="button">건너뛰기</button>
-    </div>
+    <div class="tut-top"><span id="tutBadge">1 / 4</span><button id="tutSkip" type="button">건너뛰기</button></div>
     <h4 id="tutTitle"></h4>
-    <div id="tutVisual" hidden></div>
     <p id="tutDesc"></p>
     <div class="tut-actions">
       <button id="tutPrev" type="button">이전</button>
       <button id="tutNext" type="button">다음</button>
     </div>
+  </div>
+  <div id="tutGhostCursor" hidden aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+      <path d="M4 2L4 19L8.4 14.9L11.5 21.2L14.1 20L11 13.7L17.2 13.2Z" fill="#1e2433" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
   </div>
 </div>
 
@@ -744,7 +508,6 @@ button:not(:disabled):active{transform:scale(.97)}
 const $ = id => document.getElementById(id);
 const norm = s => (s || '').replace(/[\s?.!,'’]/g, '').toLowerCase();
 
-/* ---------- Gemini API 공통 호출 ---------- */
 async function askGemini(type, payload){
   const res = await fetch('/api/gemini', {
     method: 'POST',
@@ -766,7 +529,6 @@ const DEMO_CAPTIONS = [
   { ko: '예산은 다음 회의에서 검토하겠습니다.', en: 'We will review the budget at the next meeting.', vi: 'Chúng ta sẽ xem xét ngân sách ở cuộc họp sau.' }
 ];
 
-/* ---------- 화면 언어 ---------- */
 const UI = {
   "아직 없어요.": ["Nothing yet.", "Chưa có."],
   "결정으로": ["Mark decided", "Đã quyết"],
@@ -789,6 +551,7 @@ const UI = {
   "이미지 번역": ["Image", "Dịch ảnh"],
   "번역기": ["Translator", "Trình dịch"],
   "+ 자료 추가하기": ["+ Add material", "+ Thêm tài liệu"],
+  "파일 드롭 추가 · 이미지 영역 번역": ["Drop files · Drag box on images", "Kéo thả tệp · Kéo khung dịch ảnh"],
   "자료": ["Material", "Tài liệu"],
   "자막": ["Captions", "Phụ đề"],
   "회의록": ["Minutes", "Biên bản"],
@@ -852,7 +615,7 @@ const UI = {
 };
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
-const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, .tut-demo-root, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, #modelModal, script, style';
+const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, .tut-demo-block, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, #modelModal, script, style';
 function localize(node){
   if (node.nodeType === 3){
     if (node.parentElement?.closest(SKIP)) return;
@@ -864,7 +627,7 @@ function localize(node){
     originals.set(node, { ko, shown });
     if (node.data !== shown) node.data = shown;
   } else if (node.nodeType === 1){
-    if (node.matches?.('#tutLayer, #langModal, #modelModal, .tut-demo-root')) return;
+    if (node.matches?.('#tutLayer, #langModal, #modelModal, .tut-demo-block')) return;
     for (const name of ['placeholder', 'aria-label', 'title']){
       if (!node.hasAttribute(name)) continue;
       const store = 'ko-' + name, ko = node.getAttribute('data-' + store) || node.getAttribute(name);
@@ -879,15 +642,19 @@ function setLang(value){
   document.title = t('contacter - 회의');
   localize(document.body);
   if (!$('modelModal').hidden) updateModelModal();
-  if (!$('tutLayer').hidden) renderTutorialStep();
+  if (tut.active){
+    const s = currentTutStep();
+    unmountDemoCaptions();
+    if (s?.action === 'word' || s?.action === 'phrase') mountDemoCaptions();
+    renderTutorialStep();
+  }
   if (!$('vocabModal').hidden) renderVocab();
 }
 new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(localize))).observe(document.body, { childList: true, subtree: true });
 
-/* ---------- 1 & 2. 상단 회의 흐름 + 좌측 실시간 회의록 (Gemini) ---------- */
+/* 상단 회의 흐름 + 좌측 실시간 요약 */
 let aiSummary = { flow: '', decided: [], open: [] };
 let summaryTimer;
-
 function renderSummary(){
   const groups = [['결정 사항', aiSummary.decided], ['논의 중', aiSummary.open]];
   for (const id of ['notes', 'decisions']){
@@ -904,7 +671,6 @@ function renderSummary(){
     $(id).replaceChildren(...nodes);
   }
 }
-
 function updateMeetingAI(){
   clearTimeout(summaryTimer);
   summaryTimer = setTimeout(async () => {
@@ -923,11 +689,10 @@ function updateMeetingAI(){
   }, 600);
 }
 
-/* ---------- 상태 ---------- */
+/* 공통 상태 */
 let lang = 'ko';
 const other = () => lang === 'ko' ? 'en' : lang;
-let state, timer, seconds = 0, paused, docs = [], active = 0, viFirst = true;
-let asked = 0, added = 0;
+let state, timer, seconds = 0, paused, docs = [], active = 0, viFirst = true, asked = 0, added = 0;
 
 function fit(){
   const s = Math.min(innerWidth / 1337, innerHeight / 752);
@@ -937,11 +702,7 @@ function fit(){
   stage.style.transform = `scale(${s})`;
   stage.style.setProperty('--side', (width - 1337) / 2 + 'px');
 }
-addEventListener('resize', () => {
-  fit();
-  closeTip();
-  if (!$('tutLayer').hidden) renderTutorialStep();
-});
+addEventListener('resize', () => { fit(); closeTip(); if (tut.active) positionTutorialUI(); });
 fit();
 
 function show(name){
@@ -958,45 +719,13 @@ function el(tag, text, cls){
   return e;
 }
 
-/* ---------- Chrome 내장 번역 모델 선다운로드 & 대기 모달 ---------- */
+/* Chrome 내장 번역 모델 선다운로드 & 대기 화면 */
 const MODEL_COPY = {
-  ko: {
-    title: '번역 모델을 준비하고 있어요',
-    desc: '첫 실행 시 브라우저 번역 모델을 내려받아 실시간 자막을 더 빠르고 안정적으로 번역합니다.',
-    checking: '모델 상태 확인 중...',
-    downloading: '번역 모델 다운로드 중...',
-    ready: '준비 완료!',
-    skip: '건너뛰고 바로 시작',
-    note: '건너뛰어도 AI 번역으로 바로 시작되며, 다운로드가 끝나면 자동 전환됩니다.'
-  },
-  en: {
-    title: 'Preparing translation model',
-    desc: 'Downloading the browser translation model on first run for faster, smoother live captions.',
-    checking: 'Checking model...',
-    downloading: 'Downloading translation model...',
-    ready: 'Ready!',
-    skip: 'Skip and start now',
-    note: 'If you skip, AI translation starts immediately and switches automatically once ready.'
-  },
-  vi: {
-    title: 'Đang chuẩn bị mô hình dịch',
-    desc: 'Tải mô hình dịch của trình duyệt trong lần đầu để phụ đề trực tiếp nhanh và ổn định hơn.',
-    checking: 'Đang kiểm tra mô hình...',
-    downloading: 'Đang tải mô hình dịch...',
-    ready: 'Đã sẵn sàng!',
-    skip: 'Bỏ qua và bắt đầu ngay',
-    note: 'Nếu bỏ qua, hệ thống vẫn dịch ngay bằng AI và tự chuyển khi tải xong.'
-  }
+  ko: { title: '번역 모델을 준비하고 있어요', desc: '첫 실행 시 브라우저 번역 모델을 내려받아 실시간 자막을 더 빠르고 안정적으로 번역합니다.', checking: '모델 상태 확인 중...', downloading: '번역 모델 다운로드 중...', ready: '준비 완료!', skip: '건너뛰고 바로 시작', note: '건너뛰어도 AI 번역으로 바로 시작되며, 다운로드가 끝나면 자동 전환됩니다.' },
+  en: { title: 'Preparing translation model', desc: 'Downloading the browser translation model on first run for faster, smoother live captions.', checking: 'Checking model...', downloading: 'Downloading translation model...', ready: 'Ready!', skip: 'Skip and start now', note: 'If you skip, AI translation starts immediately and switches automatically once ready.' },
+  vi: { title: 'Đang chuẩn bị mô hình dịch', desc: 'Tải mô hình dịch của trình duyệt trong lần đầu để phụ đề trực tiếp nhanh và ổn định hơn.', checking: 'Đang kiểm tra mô hình...', downloading: 'Đang tải mô hình dịch...', ready: 'Đã sẵn sàng!', skip: 'Bỏ qua và bắt đầu ngay', note: 'Nếu bỏ qua, hệ thống vẫn dịch ngay bằng AI và tự chuyển khi tải xong.' }
 };
-
-const trState = {
-  lang: null,
-  status: 'idle', // idle | downloading | ready | unavailable | error
-  progress: 0,
-  hasProgress: false,
-  instance: null,
-  promise: null
-};
+const trState = { lang: null, status: 'idle', progress: 0, hasProgress: false, instance: null, promise: null };
 
 function updateModelModal(){
   const c = MODEL_COPY[lang] || MODEL_COPY.ko;
@@ -1004,7 +733,6 @@ function updateModelModal(){
   $('modelDesc').textContent = c.desc;
   $('skipModel').textContent = c.skip;
   $('modelNote').textContent = c.note;
-
   const bar = $('modelBar');
   if (trState.status === 'ready'){
     $('modelStatus').textContent = c.ready;
@@ -1023,36 +751,17 @@ function updateModelModal(){
     bar.style.width = '';
   }
 }
-
 function prepareTranslator(targetLang){
   if (!targetLang || targetLang === 'ko'){
-    trState.lang = 'ko';
-    trState.status = 'idle';
-    trState.progress = 0;
-    trState.hasProgress = false;
-    trState.instance = null;
-    trState.promise = Promise.resolve(null);
-    return trState.promise;
+    trState.lang = 'ko'; trState.status = 'idle'; trState.progress = 0; trState.hasProgress = false; trState.instance = null;
+    return (trState.promise = Promise.resolve(null));
   }
-
-  if (trState.lang === targetLang && (trState.status === 'ready' || trState.status === 'downloading') && trState.promise){
-    return trState.promise;
-  }
-
+  if (trState.lang === targetLang && (trState.status === 'ready' || trState.status === 'downloading') && trState.promise) return trState.promise;
   if (!('Translator' in self)){
-    trState.lang = targetLang;
-    trState.status = 'unavailable';
-    trState.instance = null;
-    trState.promise = Promise.resolve(null);
-    return trState.promise;
+    trState.lang = targetLang; trState.status = 'unavailable'; trState.instance = null;
+    return (trState.promise = Promise.resolve(null));
   }
-
-  trState.lang = targetLang;
-  trState.status = 'downloading';
-  trState.progress = 0;
-  trState.hasProgress = false;
-  trState.instance = null;
-
+  trState.lang = targetLang; trState.status = 'downloading'; trState.progress = 0; trState.hasProgress = false; trState.instance = null;
   const p = (async () => {
     try {
       if (typeof Translator.availability === 'function'){
@@ -1069,9 +778,7 @@ function prepareTranslator(targetLang){
         monitor(m){
           m.addEventListener('downloadprogress', e => {
             if (trState.lang !== targetLang) return;
-            const ratio = (e.total && e.total > 0)
-              ? (e.loaded / e.total)
-              : (typeof e.loaded === 'number' && e.loaded <= 1 ? e.loaded : 0);
+            const ratio = (e.total && e.total > 0) ? (e.loaded / e.total) : (typeof e.loaded === 'number' && e.loaded <= 1 ? e.loaded : 0);
             trState.hasProgress = true;
             trState.progress = Math.max(trState.progress, Math.min(100, Math.round(ratio * 100)));
             if (!$('modelModal').hidden) updateModelModal();
@@ -1079,107 +786,65 @@ function prepareTranslator(targetLang){
         }
       });
       if (trState.lang === targetLang){
-        trState.instance = inst;
-        trState.status = 'ready';
-        trState.progress = 100;
-        trState.hasProgress = true;
+        trState.instance = inst; trState.status = 'ready'; trState.progress = 100; trState.hasProgress = true;
         if (!$('modelModal').hidden) updateModelModal();
       }
       return inst;
     } catch (err) {
       console.warn('Chrome Translator 준비 실패 (Gemini 폴백 사용):', err);
       if (trState.lang === targetLang){
-        trState.status = 'error';
-        trState.instance = null;
+        trState.status = 'error'; trState.instance = null;
         if (!$('modelModal').hidden) updateModelModal();
       }
       return null;
     }
   })();
-
-  trState.promise = p;
-  return p;
+  return (trState.promise = p);
 }
 
-/* ---------- 단어장 (회의 중 & 회의 종료 후 확인/저장) ---------- */
+/* 단어장 */
 let vocab = [];
 const KIND_LABEL = { word: '단어', phrase: '드래그 번역', explain: '드래그 풀이', image: '이미지 번역', translator: '번역기' };
-
 function saveVocabItem({ source, translated, detail = '', kind = 'word' }){
   const src = (source || '').replace(/\s+/g, ' ').trim();
   const tr = (translated || '').replace(/\s+/g, ' ').trim();
   const def = (detail || '').replace(/\s+/g, ' ').trim();
   if (!src || (!tr && !def)) return;
-
-  const nowTs = Date.now();
-  const key = norm(src);
-  const existingIdx = vocab.findIndex(v => norm(v.source) === key);
-
-  if (existingIdx !== -1){
-    const prev = vocab.splice(existingIdx, 1)[0];
-    vocab.unshift({
-      ...prev,
-      time: clock(),
-      ts: nowTs,
-      translated: tr || prev.translated,
-      detail: def || prev.detail,
-      kind
-    });
-  } else if (
-    kind === 'translator' &&
-    vocab.length &&
-    vocab[0].kind === 'translator' &&
-    nowTs - vocab[0].ts < 10000 &&
-    (src.startsWith(vocab[0].source) || vocab[0].source.startsWith(src))
-  ){
+  const nowTs = Date.now(), key = norm(src), idx = vocab.findIndex(v => norm(v.source) === key);
+  if (idx !== -1){
+    const prev = vocab.splice(idx, 1)[0];
+    vocab.unshift({ ...prev, time: clock(), ts: nowTs, translated: tr || prev.translated, detail: def || prev.detail, kind });
+  } else if (kind === 'translator' && vocab.length && vocab[0].kind === 'translator' && nowTs - vocab[0].ts < 10000 && (src.startsWith(vocab[0].source) || vocab[0].source.startsWith(src))){
     vocab[0] = { ...vocab[0], time: clock(), ts: nowTs, source: src, translated: tr, detail: def };
   } else {
     vocab.unshift({ id: nowTs + Math.random(), time: clock(), ts: nowTs, source: src, translated: tr, detail: def, kind });
   }
-
   updateVocabBadge();
   if (!$('vocabModal').hidden) renderVocab();
 }
-
 function updateVocabBadge(){
   $('vocabCount').textContent = vocab.length;
   if (state === 'end') $('nWords').textContent = vocab.length + t('개');
 }
-
 function renderVocab(){
   $('vocabTotal').textContent = vocab.length + t('개');
-  const list = $('vocabList');
-  list.textContent = '';
-  if (!vocab.length){
-    list.append(el('p', t('아직 저장된 번역이 없습니다.'), 'empty'));
-    return;
-  }
+  const list = $('vocabList'); list.textContent = '';
+  if (!vocab.length){ list.append(el('p', t('아직 저장된 번역이 없습니다.'), 'empty')); return; }
   for (const item of vocab){
-    const card = el('div', undefined, 'vocab-item');
-    const meta = el('div', undefined, 'vocab-meta');
+    const card = el('div', undefined, 'vocab-item'), meta = el('div', undefined, 'vocab-meta');
     meta.append(el('span', t(KIND_LABEL[item.kind] || '단어'), 'vocab-kind'), el('span', `[${item.time}]`));
     card.append(meta, el('div', item.source, 'vocab-src'));
     if (item.translated) card.append(el('div', item.translated, 'vocab-tr'));
     if (item.detail && item.detail !== item.translated) card.append(el('div', item.detail, 'vocab-def'));
-
     const del = el('button', '×', 'vocab-del');
     del.setAttribute('aria-label', t('삭제'));
-    del.onclick = () => {
-      vocab = vocab.filter(v => v.id !== item.id);
-      updateVocabBadge();
-      renderVocab();
-    };
+    del.onclick = () => { vocab = vocab.filter(v => v.id !== item.id); updateVocabBadge(); renderVocab(); };
     card.append(del);
     list.append(card);
   }
 }
-
-function openVocabModal(){
-  closeTip();
-  renderVocab();
-  $('vocabModal').hidden = false;
-}
-
+function openVocabModal(){ if (tut.active) return; closeTip(); renderVocab(); $('vocabModal').hidden = false; }
+function closeVocabModal(){ $('vocabModal').hidden = true; }
 function saveVocabFile(){
   const header = `${$('title').textContent} ${$('date').textContent} - ${t('단어장')}\r\n\r\n`;
   const lines = vocab.map((item, idx) => {
@@ -1194,21 +859,18 @@ function saveVocabFile(){
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-
 $('openVocab').onclick = openVocabModal;
 $('openVocabEnd').onclick = openVocabModal;
-$('closeVocab').onclick = () => $('vocabModal').hidden = true;
-$('vocabModal').onclick = e => { if (e.target === $('vocabModal')) $('vocabModal').hidden = true; };
+$('closeVocab').onclick = closeVocabModal;
+$('vocabModal').onclick = e => { if (e.target === $('vocabModal')) closeVocabModal(); };
 $('saveVocab').onclick = saveVocabFile;
 
-/* ---------- 단어 감싸기 ---------- */
+/* 단어 감싸기 */
 const strip = s => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 function wordNodes(text){
   return text.split(/(\s+)/).map(part => {
-    const word = strip(part);
-    if (!word) return document.createTextNode(part);
-    const i = part.indexOf(word);
-    const frag = document.createDocumentFragment(), span = el('span', word, 'w');
+    const word = strip(part); if (!word) return document.createTextNode(part);
+    const i = part.indexOf(word), frag = document.createDocumentFragment(), span = el('span', word, 'w');
     span.dataset.word = word;
     frag.append(part.slice(0, i), span, part.slice(i + word.length));
     return frag;
@@ -1225,58 +887,43 @@ function wrapWords(root){
   nodes.forEach(n => n.replaceWith(...wordNodes(n.textContent)));
 }
 
-/* ---------- 자료 로더 (PDF / 이미지 / TXT / MD) ---------- */
+/* 자료 로더 & 창 전체 드래그 앤 드롭 */
 async function fileDoc(file){
   const name = file.name || '';
-  if (/\.(docx?|pptx?|xlsx?|hwpx?)$/i.test(name)){
-    throw new Error('문서 파일(.docx, .pptx, .hwp 등)은 원본 서식 유지를 위해 PDF로 저장해 올려주세요.');
-  }
-
+  if (/\.(docx?|pptx?|xlsx?|hwpx?)$/i.test(name)) throw new Error('문서 파일(.docx, .pptx, .hwp 등)은 원본 서식 유지를 위해 PDF로 저장해 올려주세요.');
   const d = el('div');
   if (file.type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(name)){
-    const wrap = el('div', undefined, 'img-wrap');
-    const img = el('img');
-    img.src = URL.createObjectURL(file);
-    img.alt = name;
-    img.draggable = false;
-    wrap.append(img);
-    d.append(wrap);
+    const wrap = el('div', undefined, 'img-wrap'), img = el('img');
+    img.src = URL.createObjectURL(file); img.alt = name; img.draggable = false;
+    wrap.append(img); d.append(wrap);
   } else if (/\.pdf$/i.test(name)){
     if (!window.pdfjsLib) throw new Error('PDF 라이브러리를 불러오지 못했습니다.');
     const cdn = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
     pdfjsLib.GlobalWorkerOptions.workerSrc = cdn + 'build/pdf.worker.min.js';
     const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), cMapUrl: cdn + 'cmaps/', cMapPacked: true, isEvalSupported: false }).promise;
-    const measure = el('canvas').getContext('2d');
-    measure.font = '20px sans-serif';
+    const measure = el('canvas').getContext('2d'); measure.font = '20px sans-serif';
     for (let n = 1; n <= pdf.numPages; n++){
-      const page = await pdf.getPage(n);
-      const scale = 553 / page.getViewport({ scale: 1 }).width;
-      const view = page.getViewport({ scale });
+      const page = await pdf.getPage(n), scale = 553 / page.getViewport({ scale: 1 }).width, view = page.getViewport({ scale });
       const wrap = el('div', undefined, 'pdf'), canvas = el('canvas');
       canvas.width = view.width * 2; canvas.height = view.height * 2;
       await page.render({ canvasContext: canvas.getContext('2d'), viewport: page.getViewport({ scale: scale * 2 }) }).promise;
       wrap.append(canvas);
-      let wordCount = 0;
+      let wc = 0;
       for (const item of (await page.getTextContent()).items){
         if (!item.str.trim()) continue;
-        const tx = pdfjsLib.Util.transform(view.transform, item.transform);
-        const x = tx[4], y = tx[5];
+        const tx = pdfjsLib.Util.transform(view.transform, item.transform), x = tx[4], y = tx[5];
         const h = Math.max(8, Math.hypot(tx[2], tx[3]) || (item.height * scale) || 12);
-        const full = measure.measureText(item.str).width || 1;
-        const ratio = (item.width * scale) / full;
+        const ratio = (item.width * scale) / (measure.measureText(item.str).width || 1);
         for (const m of item.str.matchAll(/\S+/g)){
-          const word = strip(m[0]);
-          if (!word) continue;
-          const start = m.index + m[0].indexOf(word);
-          const span = el('span', word, 'w');
+          const word = strip(m[0]); if (!word) continue;
+          const start = m.index + m[0].indexOf(word), span = el('span', word, 'w');
           span.dataset.word = word;
           const wPx = Math.max(8, measure.measureText(word).width * ratio);
           span.style.cssText = `left:${x + measure.measureText(item.str.slice(0, start)).width * ratio}px;top:${y - h}px;width:${wPx}px;height:${h * 1.25}px;font-size:${h}px`;
-          wrap.append(span);
-          wordCount++;
+          wrap.append(span); wc++;
         }
       }
-      if (!wordCount) wrap.classList.add('pdf-scan');
+      if (!wc) wrap.classList.add('pdf-scan');
       d.append(wrap);
     }
   } else if (/\.(txt|md)$/i.test(name) || file.type.startsWith('text/')){
@@ -1286,20 +933,13 @@ async function fileDoc(file){
   }
   return d;
 }
-
-function addDoc(node, title){
-  ++added;
-  docs.push({ name: title || (t('자료') + ' ' + added), node });
-  active = docs.length - 1;
-  renderDocs();
-}
+function addDoc(node, title){ ++added; docs.push({ name: title || (t('자료') + ' ' + added), node }); active = docs.length - 1; renderDocs(); }
 function renderDocs(){
   closeTip();
   $('work').classList.toggle('caption-only', !docs.length);
   $('tabs').textContent = '';
   docs.forEach((doc, i) => {
-    const tab = el('span', undefined, 'tab' + (i === active ? '' : ' off'));
-    const name = el('button', doc.name), x = el('button', '×');
+    const tab = el('span', undefined, 'tab' + (i === active ? '' : ' off')), name = el('button', doc.name), x = el('button', '×');
     name.onclick = () => { active = i; renderDocs(); };
     x.setAttribute('aria-label', doc.name + ' 닫기');
     x.onclick = () => { docs.splice(i, 1); active = Math.max(0, Math.min(active, docs.length - 1)); renderDocs(); };
@@ -1310,91 +950,39 @@ function renderDocs(){
   if (docs.length) $('doc').append(docs[active].node);
   $('viewer').scrollTop = 0;
 }
-
 async function handleFiles(fileList){
-  const files = [...(fileList || [])];
-  for (const file of files){
-    try {
-      const fileName = file.name.replace(/\.[^.]+$/, '');
-      addDoc(await fileDoc(file), fileName);
-    } catch (err) {
-      alert(t('자료를 열 수 없습니다') + ` (${file.name}): ` + t(err.message));
-    }
+  for (const file of [...(fileList || [])]){
+    try { addDoc(await fileDoc(file), file.name.replace(/\.[^.]+$/, '')); }
+    catch (err) { alert(t('자료를 열 수 없습니다') + ` (${file.name}): ` + t(err.message)); }
   }
 }
+$('add').onclick = () => { if (!tut.active) $('file').click(); };
+$('file').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; if (files.length) await handleFiles(files); };
 
-$('add').onclick = () => $('file').click();
-$('file').onchange = async e => {
-  const files = [...e.target.files];
-  e.target.value = '';
-  if (!files.length) return;
-  await handleFiles(files);
-};
-
-/* ---------- 크롬 창 전체 파일 드래그 앤 드롭 ---------- */
 const hasDraggedFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
 let dragDepth = 0;
+window.addEventListener('dragenter', e => { if (!hasDraggedFiles(e)) return; e.preventDefault(); dragDepth++; if (state === 'meeting' && $('langModal').hidden && $('modelModal').hidden && !tut.active) $('dropOverlay').hidden = false; });
+window.addEventListener('dragover', e => { if (!hasDraggedFiles(e)) return; e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = (state === 'meeting' && !tut.active) ? 'copy' : 'none'; });
+window.addEventListener('dragleave', e => { if (!hasDraggedFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('dropOverlay').hidden = true; });
+window.addEventListener('drop', async e => { if (!hasDraggedFiles(e)) return; e.preventDefault(); dragDepth = 0; $('dropOverlay').hidden = true; if (state === 'meeting' && $('langModal').hidden && $('modelModal').hidden && !tut.active && e.dataTransfer?.files?.length) await handleFiles(e.dataTransfer.files); });
 
-window.addEventListener('dragenter', e => {
-  if (!hasDraggedFiles(e)) return;
-  e.preventDefault();
-  dragDepth++;
-  if (state === 'meeting' && $('langModal').hidden && $('modelModal').hidden && $('tutLayer').hidden){
-    $('dropOverlay').hidden = false;
-  }
-});
-
-window.addEventListener('dragover', e => {
-  if (!hasDraggedFiles(e)) return;
-  e.preventDefault();
-  if (e.dataTransfer) e.dataTransfer.dropEffect = state === 'meeting' ? 'copy' : 'none';
-});
-
-window.addEventListener('dragleave', e => {
-  if (!hasDraggedFiles(e)) return;
-  dragDepth = Math.max(0, dragDepth - 1);
-  if (dragDepth === 0) $('dropOverlay').hidden = true;
-});
-
-window.addEventListener('drop', async e => {
-  if (!hasDraggedFiles(e)) return;
-  e.preventDefault();
-  dragDepth = 0;
-  $('dropOverlay').hidden = true;
-  if (state !== 'meeting' || !$('langModal').hidden || !$('modelModal').hidden || !$('tutLayer').hidden) return;
-  if (e.dataTransfer?.files?.length){
-    await handleFiles(e.dataTransfer.files);
-  }
-});
-
-/* ---------- 단어 정보 캐싱 ---------- */
+/* 단어 정보 캐싱 */
 window._wordCache = window._wordCache || new Map();
 window._wordPending = window._wordPending || new Map();
-
 function fetchWordInfo(word, context){
   const cacheKey = `${word}_${lang}`;
   if (window._wordCache.has(cacheKey)) return Promise.resolve(window._wordCache.get(cacheKey));
   if (window._wordPending.has(cacheKey)) return window._wordPending.get(cacheKey);
-
   const req = askGemini('word_info', { word, context, lang })
-    .then(info => {
-      window._wordCache.set(cacheKey, info);
-      window._wordPending.delete(cacheKey);
-      return info;
-    })
-    .catch(err => {
-      window._wordPending.delete(cacheKey);
-      throw err;
-    });
-
+    .then(info => { window._wordCache.set(cacheKey, info); window._wordPending.delete(cacheKey); return info; })
+    .catch(err => { window._wordPending.delete(cacheKey); throw err; });
   window._wordPending.set(cacheKey, req);
   return req;
 }
 
-/* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역/풀이 + 이미지 영역 번역 ---------- */
+/* 자막 & 클릭/드래그/이미지 영역 번역 */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
-let log = [], minutes = null, interim = '', micBlocked = false;
-let justDragged = false;
+let log = [], minutes = null, interim = '', micBlocked = false, justDragged = false;
 
 function scrollCaps(stick){ if (stick) $('capList').scrollTop = $('capList').scrollHeight; }
 const nearBottom = () => $('capList').scrollHeight - $('capList').scrollTop - $('capList').clientHeight < 60;
@@ -1404,40 +992,23 @@ async function translateCaption(cleaned){
   const demo = DEMO_CAPTIONS.find(c => norm(c.ko) === norm(cleaned));
   if (demo && demo[lang]) return demo[lang];
   if (trState.lang === lang && trState.status === 'ready' && trState.instance){
-    try {
-      const out = await trState.instance.translate(cleaned);
-      if (out) return out;
-    } catch {}
+    try { const out = await trState.instance.translate(cleaned); if (out) return out; } catch {}
   }
   try {
-    const data = await askGemini('translate', {
-      text: cleaned,
-      from: '한국어',
-      to: LANGS[lang].name,
-      lang,
-      context: getMeetingContext()
-    });
+    const data = await askGemini('translate', { text: cleaned, from: '한국어', to: LANGS[lang].name, lang, context: getMeetingContext() });
     return data.result || '';
-  } catch {
-    return '';
-  }
+  } catch { return ''; }
 }
-
 function addUtterance(text){
-  const cleaned = (text || '').replace(/\s+/g, ' ').trim();
-  if (!cleaned) return;
+  const cleaned = (text || '').replace(/\s+/g, ' ').trim(); if (!cleaned) return;
   const stick = nearBottom(), item = { time: clock(), text: cleaned, tr: '' };
   log.push(item);
   $('capList').querySelectorAll('.block').forEach(b => b.classList.add('past'));
   const block = el('div', undefined, 'block'), ko = el('p', undefined, 'now'), tr = el('p', '', 'now vi');
   ko.append(...wordNodes(cleaned));
-  ko.querySelectorAll('.w').forEach(word => {
-    word.classList.add('term');
-    word.onclick = e => {
-      if (justDragged) return;
-      e.stopPropagation();
-      tip(word);
-    };
+  ko.querySelectorAll('.w').forEach(w => {
+    w.classList.add('term');
+    w.onclick = e => { if (!justDragged && !tut.active){ e.stopPropagation(); tip(w); } };
   });
   block.append(ko, tr);
   $('capList').insertBefore(block, $('interim'));
@@ -1452,109 +1023,59 @@ function addUtterance(text){
   });
   renderLog();
 }
-function setInterim(text){
-  const stick = nearBottom();
-  interim = text; $('interim').textContent = text; scrollCaps(stick);
-}
+function setInterim(text){ const s = nearBottom(); interim = text; $('interim').textContent = text; scrollCaps(s); }
+$('viewer').addEventListener('click', e => { if (justDragged || tut.active) return; const w = e.target.closest('.w'); if (w){ e.stopPropagation(); tip(w); } });
 
-// 자료 내 단어 클릭 시 말풍선 표시
-$('viewer').addEventListener('click', e => {
-  if (justDragged || tutDemoActive) return;
-  const word = e.target.closest('.w');
-  if (!word) return;
-  e.stopPropagation();
-  tip(word);
-});
-
-/* --- PDF/자막/텍스트 연속 하이라이트 & 이미지/스캔 PDF 사각형 영역 드래그 --- */
-let pdfDrag = null;
-let imgDrag = null;
-let lockDragHl = false;
+let pdfDrag = null, imgDrag = null, lockDragHl = false;
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+function clearDragHighlight(){ document.querySelectorAll('.pdf-hl, .drag-hl').forEach(n => n.remove()); }
 
 function getPdfWordsOrdered(pdfEl){
-  const items = [...pdfEl.querySelectorAll('.w')].map(el => ({ el, r: el.getBoundingClientRect() }));
+  const items = [...pdfEl.querySelectorAll('.w')].map(node => ({ el: node, r: node.getBoundingClientRect() }));
   items.sort((a, b) => {
-    const cyA = a.r.top + a.r.height / 2;
-    const cyB = b.r.top + b.r.height / 2;
-    const tol = Math.max(8, Math.min(a.r.height, b.r.height) * 0.65);
+    const cyA = a.r.top + a.r.height / 2, cyB = b.r.top + b.r.height / 2, tol = Math.max(8, Math.min(a.r.height, b.r.height) * 0.65);
     return Math.abs(cyA - cyB) <= tol ? a.r.left - b.r.left : cyA - cyB;
   });
   return items;
 }
-
 function findNearestPdfIdx(items, x, y){
   let best = -1, minDist = Infinity;
   for (let i = 0; i < items.length; i++){
-    const r = items[i].r;
-    const dx = Math.max(r.left - x, 0, x - r.right);
-    const dy = Math.max(r.top - y, 0, y - r.bottom);
-    const d = Math.hypot(dx, dy * 1.5);
+    const r = items[i].r, d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom) * 1.5);
     if (d < minDist){ minDist = d; best = i; }
   }
   return best;
 }
-
 function selectPdfRange(items, x1, y1, x2, y2){
   if (!items.length) return [];
-  const dy = Math.abs(y2 - y1);
-  if (dy < 22){
-    const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
-    const midY = (y1 + y2) / 2;
-    const lineHits = items.filter(({ r }) => {
-      const cy = r.top + r.height / 2;
-      return Math.abs(cy - midY) <= Math.max(14, r.height * 0.9) && r.right >= minX && r.left <= maxX;
-    });
-    if (lineHits.length) return lineHits.map(i => i.el);
+  if (Math.abs(y2 - y1) < 22){
+    const minX = Math.min(x1, x2), maxX = Math.max(x1, x2), midY = (y1 + y2) / 2;
+    const hits = items.filter(({ r }) => Math.abs(r.top + r.height / 2 - midY) <= Math.max(14, r.height * 0.9) && r.right >= minX && r.left <= maxX);
+    if (hits.length) return hits.map(i => i.el);
   }
-  const idxA = findNearestPdfIdx(items, x1, y1);
-  const idxB = findNearestPdfIdx(items, x2, y2);
-  if (idxA === -1 || idxB === -1) return [];
-  const from = Math.min(idxA, idxB), to = Math.max(idxA, idxB);
-  return items.slice(from, to + 1).map(i => i.el);
+  const a = findNearestPdfIdx(items, x1, y1), b = findNearestPdfIdx(items, x2, y2);
+  return (a === -1 || b === -1) ? [] : items.slice(Math.min(a, b), Math.max(a, b) + 1).map(i => i.el);
 }
-
-function clearDragHighlight(){
-  document.querySelectorAll('.pdf-hl, .drag-hl').forEach(n => n.remove());
-}
-
 function renderPdfHighlight(pdfEl, selected){
   clearDragHighlight();
   if (!selected.length) return;
-
   const lines = [];
   for (const span of selected){
-    const top = span.offsetTop;
-    const height = span.offsetHeight;
-    const left = span.offsetLeft;
-    const right = left + span.offsetWidth;
-    const cy = top + height / 2;
-
+    const top = span.offsetTop, height = span.offsetHeight, left = span.offsetLeft, right = left + span.offsetWidth, cy = top + height / 2;
     const line = lines.find(l => Math.abs(cy - l.cy) <= Math.max(8, Math.min(height, l.h) * 0.7));
-    if (line){
-      line.left = Math.min(line.left, left);
-      line.right = Math.max(line.right, right);
-      line.top = Math.min(line.top, top);
-      line.bottom = Math.max(line.bottom, top + height);
-      line.cy = (line.top + line.bottom) / 2;
-      line.h = line.bottom - line.top;
-    } else {
-      lines.push({ left, right, top, bottom: top + height, cy, h: height });
-    }
+    if (line){ line.left = Math.min(line.left, left); line.right = Math.max(line.right, right); line.top = Math.min(line.top, top); line.bottom = Math.max(line.bottom, top + height); line.cy = (line.top + line.bottom) / 2; line.h = line.bottom - line.top; }
+    else lines.push({ left, right, top, bottom: top + height, cy, h: height });
   }
-
   for (const line of lines){
     const hl = el('div', undefined, 'pdf-hl');
     hl.style.cssText = `left:${line.left - 2}px;top:${line.top}px;width:${line.right - line.left + 4}px;height:${line.bottom - line.top}px`;
     pdfEl.append(hl);
   }
 }
-
 function getSelectionArea(sel){
   if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
   const range = sel.getRangeAt(0);
-  const commonEl = range.commonAncestorContainer.nodeType === 1
-    ? range.commonAncestorContainer
-    : range.commonAncestorContainer.parentElement;
+  const commonEl = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
   const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
   const focusEl = sel.focusNode?.nodeType === 1 ? sel.focusNode : sel.focusNode?.parentElement;
   const area = commonEl?.closest('#viewer, #capList') || anchorEl?.closest('#viewer, #capList') || focusEl?.closest('#viewer, #capList');
@@ -1562,171 +1083,85 @@ function getSelectionArea(sel){
   if (area.id === 'viewer' && area.querySelector('.pdf') && commonEl?.closest('.pdf')) return null;
   return { area, range, anchorEl };
 }
-
 function getRangeTextRects(range){
   const root = range.commonAncestorContainer;
-  if (root.nodeType === 3){
-    return [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
-  }
-  const rects = [];
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  if (root.nodeType === 3) return [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+  const rects = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())){
-    const len = node.textContent.length;
-    if (!len) continue;
+    const len = node.textContent.length; if (!len) continue;
     let start, end;
-    if (node === range.startContainer && node === range.endContainer){
-      start = range.startOffset;
-      end = range.endOffset;
-    } else if (node === range.startContainer){
-      start = range.startOffset;
-      end = len;
-    } else if (node === range.endContainer){
-      start = 0;
-      end = range.endOffset;
-    } else {
-      if (range.comparePoint(node, 0) !== 0 || range.comparePoint(node, len) !== 0) continue;
-      start = 0;
-      end = len;
-    }
+    if (node === range.startContainer && node === range.endContainer){ start = range.startOffset; end = range.endOffset; }
+    else if (node === range.startContainer){ start = range.startOffset; end = len; }
+    else if (node === range.endContainer){ start = 0; end = range.endOffset; }
+    else { if (range.comparePoint(node, 0) !== 0 || range.comparePoint(node, len) !== 0) continue; start = 0; end = len; }
     if (start >= end) continue;
-    const sub = document.createRange();
-    sub.setStart(node, start);
-    sub.setEnd(node, end);
-    for (const r of sub.getClientRects()){
-      if (r.width > 0.5 && r.height > 0.5) rects.push(r);
-    }
+    const sub = document.createRange(); sub.setStart(node, start); sub.setEnd(node, end);
+    for (const r of sub.getClientRects()) if (r.width > 0.5 && r.height > 0.5) rects.push(r);
   }
   return rects;
 }
-
 function renderRangeHighlight(area, range){
   clearDragHighlight();
   const rects = getRangeTextRects(range);
   if (!rects.length) return;
-
-  const stageRect = $('meeting').getBoundingClientRect();
-  const k = stageRect.width / 1337 || 1;
-  const areaRect = area.getBoundingClientRect();
-
+  const stageRect = $('meeting').getBoundingClientRect(), k = stageRect.width / 1337 || 1, areaRect = area.getBoundingClientRect();
   const lines = [];
   for (const r of rects){
     const left = (r.left - areaRect.left) / k - area.clientLeft + area.scrollLeft;
     const top = (r.top - areaRect.top) / k - area.clientTop + area.scrollTop;
-    const width = r.width / k;
-    const height = r.height / k;
-    const right = left + width;
-    const bottom = top + height;
-    const cy = top + height / 2;
-
+    const width = r.width / k, height = r.height / k, right = left + width, bottom = top + height, cy = top + height / 2;
     const line = lines.find(l => Math.abs(cy - l.cy) <= Math.max(8, Math.min(height, l.h) * 0.7));
-    if (line){
-      line.left = Math.min(line.left, left);
-      line.right = Math.max(line.right, right);
-      line.top = Math.min(line.top, top);
-      line.bottom = Math.max(line.bottom, bottom);
-      line.cy = (line.top + line.bottom) / 2;
-      line.h = line.bottom - line.top;
-    } else {
-      lines.push({ left, right, top, bottom, cy, h: height });
-    }
+    if (line){ line.left = Math.min(line.left, left); line.right = Math.max(line.right, right); line.top = Math.min(line.top, top); line.bottom = Math.max(line.bottom, bottom); line.cy = (line.top + line.bottom) / 2; line.h = line.bottom - line.top; }
+    else lines.push({ left, right, top, bottom, cy, h: height });
   }
-
   const maxRight = area.clientWidth + area.scrollLeft;
   for (const line of lines){
-    const hlLeft = Math.max(0, line.left - 2);
-    const hlRight = Math.min(maxRight, line.right + 2);
+    const hlLeft = Math.max(0, line.left - 2), hlRight = Math.min(maxRight, line.right + 2);
     const hl = el('div', undefined, 'drag-hl');
     hl.style.cssText = `left:${hlLeft}px;top:${line.top}px;width:${Math.max(4, hlRight - hlLeft)}px;height:${line.bottom - line.top}px`;
     area.append(hl);
   }
 }
-
-function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
-
 function cropMediaToDataURL(mediaEl, selRect){
-  const r = mediaEl.getBoundingClientRect();
-  const natW = mediaEl.naturalWidth || mediaEl.width;
-  const natH = mediaEl.naturalHeight || mediaEl.height;
+  const r = mediaEl.getBoundingClientRect(), natW = mediaEl.naturalWidth || mediaEl.width, natH = mediaEl.naturalHeight || mediaEl.height;
   if (!natW || !natH || !r.width || !r.height) return null;
-
-  const scaleX = natW / r.width;
-  const scaleY = natH / r.height;
-  const pad = 4;
-
+  const scaleX = natW / r.width, scaleY = natH / r.height, pad = 4;
   const sx = clamp(Math.floor((selRect.left - r.left) * scaleX) - pad, 0, natW - 1);
   const sy = clamp(Math.floor((selRect.top - r.top) * scaleY) - pad, 0, natH - 1);
-  const ex = clamp(Math.ceil((selRect.right - r.left) * scaleX) + pad, sx + 1, natW);
-  const ey = clamp(Math.ceil((selRect.bottom - r.top) * scaleY) + pad, sy + 1, natH);
-  const sw = ex - sx;
-  const sh = ey - sy;
+  const sw = clamp(Math.ceil((selRect.right - r.left) * scaleX) + pad, sx + 1, natW) - sx;
+  const sh = clamp(Math.ceil((selRect.bottom - r.top) * scaleY) + pad, sy + 1, natH) - sy;
   if (sw < 6 || sh < 6) return null;
-
-  const maxSide = 1024;
-  const shrink = Math.min(1, maxSide / Math.max(sw, sh));
-  const outW = Math.max(1, Math.round(sw * shrink));
-  const outH = Math.max(1, Math.round(sh * shrink));
-
-  const c = document.createElement('canvas');
-  c.width = outW;
-  c.height = outH;
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, outW, outH);
+  const shrink = Math.min(1, 1024 / Math.max(sw, sh)), outW = Math.max(1, Math.round(sw * shrink)), outH = Math.max(1, Math.round(sh * shrink));
+  const c = document.createElement('canvas'); c.width = outW; c.height = outH;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, outW, outH);
   ctx.drawImage(mediaEl, sx, sy, sw, sh, 0, 0, outW, outH);
   return c.toDataURL('image/jpeg', 0.85);
 }
 
 $('work').addEventListener('mousedown', e => {
-  if (state !== 'meeting' || tutDemoActive || e.button !== 0) return;
-  if ($('tip').contains(e.target)) return;
+  if (state !== 'meeting' || tut.active || e.button !== 0 || $('tip').contains(e.target)) return;
   document.body.classList.add('dragging');
-  if (e.target.closest('#capList, #viewer')){
-    lockDragHl = false;
-    clearDragHighlight();
-  }
+  if (e.target.closest('#capList, #viewer')){ lockDragHl = false; clearDragHighlight(); }
 });
-
 window.addEventListener('blur', () => document.body.classList.remove('dragging'));
-
 document.addEventListener('selectionchange', () => {
-  if (state !== 'meeting' || tutDemoActive || lockDragHl || pdfDrag?.moved || imgDrag?.moved) return;
+  if (state !== 'meeting' || tut.active || lockDragHl || pdfDrag?.moved || imgDrag?.moved) return;
   const hit = getSelectionArea(window.getSelection());
-  if (!hit){
-    clearDragHighlight();
-    return;
-  }
-  renderRangeHighlight(hit.area, hit.range);
+  if (hit) renderRangeHighlight(hit.area, hit.range); else clearDragHighlight();
 });
-
 $('viewer').addEventListener('mousedown', e => {
-  if (state !== 'meeting' || tutDemoActive || e.button !== 0) return;
-
-  // 1) 이미지 자료 또는 텍스트 없는 스캔 PDF → 사각형 영역 드래그
-  const imgWrap = e.target.closest('.img-wrap');
-  const scanPdf = e.target.closest('.pdf.pdf-scan');
+  if (state !== 'meeting' || tut.active || e.button !== 0) return;
+  const imgWrap = e.target.closest('.img-wrap'), scanPdf = e.target.closest('.pdf.pdf-scan');
   if (imgWrap || scanPdf){
-    const mediaEl = imgWrap ? imgWrap.querySelector('img') : scanPdf.querySelector('canvas');
-    if (!mediaEl) return;
-    const mediaRect = mediaEl.getBoundingClientRect();
-    const viewRect = $('viewer').getBoundingClientRect();
-    const bounds = {
-      left: Math.max(mediaRect.left, viewRect.left),
-      top: Math.max(mediaRect.top, viewRect.top),
-      right: Math.min(mediaRect.right, viewRect.right),
-      bottom: Math.min(mediaRect.bottom, viewRect.bottom)
-    };
+    const mediaEl = imgWrap ? imgWrap.querySelector('img') : scanPdf.querySelector('canvas'); if (!mediaEl) return;
+    const mr = mediaEl.getBoundingClientRect(), vr = $('viewer').getBoundingClientRect();
+    const bounds = { left: Math.max(mr.left, vr.left), top: Math.max(mr.top, vr.top), right: Math.min(mr.right, vr.right), bottom: Math.min(mr.bottom, vr.bottom) };
     if (bounds.right <= bounds.left || bounds.bottom <= bounds.top) return;
-
-    e.preventDefault();
-    closeTip();
-    const startX = clamp(e.clientX, bounds.left, bounds.right);
-    const startY = clamp(e.clientY, bounds.top, bounds.bottom);
-    imgDrag = { mediaEl, bounds, startX, startY, rect: null, moved: false };
+    e.preventDefault(); closeTip();
+    imgDrag = { mediaEl, bounds, startX: clamp(e.clientX, bounds.left, bounds.right), startY: clamp(e.clientY, bounds.top, bounds.bottom), rect: null, moved: false };
     return;
   }
-
-  // 2) 텍스트 레이어가 있는 일반 PDF → 단어 범위 드래그
   const pdfEl = e.target.closest('.pdf');
   if (!pdfEl) return;
   const items = getPdfWordsOrdered(pdfEl);
@@ -1734,436 +1169,256 @@ $('viewer').addEventListener('mousedown', e => {
   e.preventDefault();
   pdfDrag = { pdfEl, items, startX: e.clientX, startY: e.clientY, moved: false, selected: [] };
 });
-
 document.addEventListener('mousemove', e => {
   if (imgDrag){
-    const cx = clamp(e.clientX, imgDrag.bounds.left, imgDrag.bounds.right);
-    const cy = clamp(e.clientY, imgDrag.bounds.top, imgDrag.bounds.bottom);
-    const left = Math.min(imgDrag.startX, cx);
-    const top = Math.min(imgDrag.startY, cy);
-    const width = Math.abs(cx - imgDrag.startX);
-    const height = Math.abs(cy - imgDrag.startY);
+    const cx = clamp(e.clientX, imgDrag.bounds.left, imgDrag.bounds.right), cy = clamp(e.clientY, imgDrag.bounds.top, imgDrag.bounds.bottom);
+    const left = Math.min(imgDrag.startX, cx), top = Math.min(imgDrag.startY, cy), width = Math.abs(cx - imgDrag.startX), height = Math.abs(cy - imgDrag.startY);
     if (!imgDrag.moved && Math.hypot(width, height) >= 8) imgDrag.moved = true;
     if (!imgDrag.moved) return;
-
     imgDrag.rect = { left, top, right: left + width, bottom: top + height, width, height };
-    const box = $('cropBox');
-    box.hidden = false;
-    box.style.left = left + 'px';
-    box.style.top = top + 'px';
-    box.style.width = width + 'px';
-    box.style.height = height + 'px';
+    const box = $('cropBox'); box.hidden = false; box.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
     return;
   }
-
   if (!pdfDrag) return;
   if (!pdfDrag.moved && Math.hypot(e.clientX - pdfDrag.startX, e.clientY - pdfDrag.startY) >= 6){
     pdfDrag.moved = true;
     document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
     clearDragHighlight();
   }
-  if (!pdfDrag.moved) return;
-  const nextSel = selectPdfRange(pdfDrag.items, pdfDrag.startX, pdfDrag.startY, e.clientX, e.clientY);
-  pdfDrag.selected = nextSel;
-  renderPdfHighlight(pdfDrag.pdfEl, nextSel);
+  if (pdfDrag.moved){
+    pdfDrag.selected = selectPdfRange(pdfDrag.items, pdfDrag.startX, pdfDrag.startY, e.clientX, e.clientY);
+    renderPdfHighlight(pdfDrag.pdfEl, pdfDrag.selected);
+  }
 });
-
-// 여러 단어·문장 드래그 번역/풀이 + 이미지 영역 번역 (공통 mouseup)
 document.addEventListener('mouseup', e => {
   document.body.classList.remove('dragging');
-  if (tutDemoActive) return;
-
   if (imgDrag){
-    const drag = imgDrag;
-    imgDrag = null;
-    if (drag.moved && drag.rect && drag.rect.width >= 12 && drag.rect.height >= 12){
-      justDragged = true;
-      setTimeout(() => { justDragged = false; }, 160);
-      const dataUrl = cropMediaToDataURL(drag.mediaEl, drag.rect);
-      if (dataUrl){
-        tipImage(dataUrl, drag.rect);
-      } else {
-        $('cropBox').hidden = true;
-      }
-    } else {
-      $('cropBox').hidden = true;
-    }
+    const d = imgDrag; imgDrag = null;
+    if (d.moved && d.rect && d.rect.width >= 12 && d.rect.height >= 12){
+      justDragged = true; setTimeout(() => { justDragged = false; }, 160);
+      const dataUrl = cropMediaToDataURL(d.mediaEl, d.rect);
+      if (dataUrl) tipImage(dataUrl, d.rect); else $('cropBox').hidden = true;
+    } else $('cropBox').hidden = true;
     return;
   }
-
   if (pdfDrag){
-    const drag = pdfDrag;
-    pdfDrag = null;
-    if (drag.moved && drag.selected.length){
-      justDragged = true;
-      setTimeout(() => { justDragged = false; }, 160);
-      const rects = drag.selected.map(s => s.getBoundingClientRect());
-      const combinedRect = {
-        left: Math.min(...rects.map(r => r.left)),
-        top: Math.min(...rects.map(r => r.top)),
-        right: Math.max(...rects.map(r => r.right)),
-        bottom: Math.max(...rects.map(r => r.bottom)),
-        width: Math.max(...rects.map(r => r.right)) - Math.min(...rects.map(r => r.left)),
-        height: Math.max(...rects.map(r => r.bottom)) - Math.min(...rects.map(r => r.top))
-      };
-      const phrase = drag.selected.map(s => s.dataset.word || s.textContent.trim()).join(' ').trim();
-      const context = drag.items.slice(0, 40).map(i => i.el.dataset.word).join(' ').slice(0, 140);
-      if (drag.selected.length === 1){
-        tipWord(phrase, context, combinedRect, true);
-      } else {
-        tipPhrase(phrase, context, combinedRect, true);
-      }
-      return;
-    } else if (drag.moved){
-      clearDragHighlight();
-    }
+    const d = pdfDrag; pdfDrag = null;
+    if (d.moved && d.selected.length){
+      justDragged = true; setTimeout(() => { justDragged = false; }, 160);
+      const rs = d.selected.map(s => s.getBoundingClientRect());
+      const rect = { left: Math.min(...rs.map(r => r.left)), top: Math.min(...rs.map(r => r.top)), right: Math.max(...rs.map(r => r.right)), bottom: Math.max(...rs.map(r => r.bottom)) };
+      rect.width = rect.right - rect.left; rect.height = rect.bottom - rect.top;
+      const phrase = d.selected.map(s => s.dataset.word || s.textContent.trim()).join(' ').trim();
+      const context = d.items.slice(0, 40).map(i => i.el.dataset.word).join(' ').slice(0, 140);
+      if (d.selected.length === 1) tipWord(phrase, context, rect, true); else tipPhrase(phrase, context, rect, true);
+    } else if (d.moved) clearDragHighlight();
     return;
   }
-
-  if (state !== 'meeting') return;
-  if ($('tip').contains(e.target)) return;
-  const sel = window.getSelection();
-  const hit = getSelectionArea(sel);
-  if (!hit) return;
-
+  if (state !== 'meeting' || tut.active || $('tip').contains(e.target) || $('tutTip').contains(e.target)) return;
+  const sel = window.getSelection(), hit = getSelectionArea(sel); if (!hit) return;
   const selectedText = sel.toString().replace(/\s+/g, ' ').trim();
-  if (!selectedText){
-    clearDragHighlight();
-    return;
-  }
-
+  if (!selectedText){ clearDragHighlight(); return; }
   let rect = hit.range.getBoundingClientRect();
-  if (!rect || (!rect.width && !rect.height)){
-    const rects = hit.range.getClientRects();
-    if (rects.length) rect = rects[0];
-  }
+  if (!rect || (!rect.width && !rect.height)){ const rs = hit.range.getClientRects(); if (rs.length) rect = rs[0]; }
   if (!rect || (!rect.width && !rect.height)) return;
-
-  renderRangeHighlight(hit.area, hit.range);
-  lockDragHl = true;
-  try { sel.removeAllRanges(); } catch {}
-
-  justDragged = true;
-  setTimeout(() => { justDragged = false; }, 160);
-
+  renderRangeHighlight(hit.area, hit.range); lockDragHl = true; try { sel.removeAllRanges(); } catch {}
+  justDragged = true; setTimeout(() => { justDragged = false; }, 160);
   const words = selectedText.split(/\s+/).filter(Boolean);
   const blockEl = hit.anchorEl?.closest('p, pre, .block') || hit.area;
   const context = (blockEl.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 120);
-
-  if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)){
-    tipWord(strip(selectedText) || selectedText, context, rect, true);
-  } else {
-    tipPhrase(selectedText, context, rect, true);
-  }
+  if (words.length === 1 && selectedText.length <= 15 && !/[.?!,]/.test(selectedText)) tipWord(strip(selectedText) || selectedText, context, rect, true);
+  else tipPhrase(selectedText, context, rect, true);
 });
 
 function isSameAsUserLang(text, userLang){
   const koCount = (text.match(/[가-힣]/g) || []).length;
   const viSpecial = (text.match(/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi) || []).length;
   const latinCount = (text.match(/[a-zA-Z]/g) || []).length;
-
   if (userLang === 'ko') return koCount > 0 && koCount >= latinCount * 0.2;
   if (userLang === 'vi') return koCount === 0 && viSpecial > 0;
   if (userLang === 'en') return koCount === 0 && viSpecial === 0 && latinCount > 0;
   return false;
 }
 
-let tipTimer;
-let tipSeq = 0;
-
-function positionTip(targetOrRect){
-  const box = $('tip');
-  const s = $('meeting').getBoundingClientRect();
-  const r = typeof targetOrRect.getBoundingClientRect === 'function'
-    ? targetOrRect.getBoundingClientRect()
-    : targetOrRect;
-  const k = s.width / 1337;
-  const cx = (r.left + r.width / 2 - s.left) / k;
-  const top = (r.top - s.top) / k;
-  const bottom = (r.bottom - s.top) / k;
-  const boxW = box.offsetWidth || 304;
-  const boxH = box.offsetHeight || 110;
-  const left = Math.max(10, Math.min(cx - boxW / 2, 1337 - boxW - 10));
-
-  const placeBelow = (top - boxH - 14) < 62;
+let tipTimer, tipSeq = 0;
+function positionTip(anchor){
+  const box = $('tip'), s = $('meeting').getBoundingClientRect();
+  const r = typeof anchor.getBoundingClientRect === 'function' ? anchor.getBoundingClientRect() : anchor;
+  const k = s.width / 1337, cx = (r.left + r.width / 2 - s.left) / k, top = (r.top - s.top) / k, bottom = (r.bottom - s.top) / k;
+  const boxW = box.offsetWidth || 304, boxH = box.offsetHeight || 110;
+  let minLeft = 10, maxLeft = 1337 - boxW - 10, minTop = 62, maxBottom = 730;
+  if (tut.active){
+    const cr = $('caps').getBoundingClientRect();
+    minLeft = Math.max(10, (cr.left - s.left) / k + 8);
+    maxLeft = Math.min(1337 - boxW - 10, (cr.right - s.left) / k - boxW - 8);
+    minTop = (cr.top - s.top) / k + 8;
+    maxBottom = (cr.bottom - s.top) / k - 8;
+  }
+  const left = Math.max(minLeft, Math.min(cx - boxW / 2, maxLeft));
+  const placeBelow = (top - boxH - 14) < minTop;
   box.classList.toggle('below', placeBelow);
   box.style.left = left + 'px';
-  box.style.top = placeBelow
-    ? Math.min(bottom + 14, 730 - boxH) + 'px'
-    : (top - boxH - 14) + 'px';
+  box.style.top = (placeBelow ? Math.min(bottom + 14, maxBottom - boxH) : Math.max(minTop, top - boxH - 14)) + 'px';
   box.style.setProperty('--arrow', Math.max(16, Math.min(cx - left - 7, boxW - 26)) + 'px');
 }
-
 function makeQuestionButton(word, context, anchor){
   const qBtn = el('button', t('질문 추천받기'), 'tip-btn');
   qBtn.onclick = async e => {
-    e.stopPropagation();
-    clearTimeout(tipTimer);
-    asked++;
-    qBtn.disabled = true;
+    e.stopPropagation(); clearTimeout(tipTimer);
+    if (tut.active){
+      const mock = getTutorialQuestion(word), qBox = el('div', undefined, 'tip-q');
+      qBox.append(el('div', 'Q. ' + mock.ko));
+      if (lang !== 'ko' && mock.translated) qBox.append(el('div', mock.translated, 'sub'));
+      if (lang !== 'ko' && mock.pron) qBox.append(el('hr'), el('div', '(한국어 발음) ' + mock.pron, 'sub'));
+      qBtn.replaceWith(qBox); positionTip(anchor);
+      return;
+    }
+    asked++; qBtn.disabled = true;
     const qBox = el('div', t('질문을 추천받는 중...'), 'tip-q sub');
-    qBtn.replaceWith(qBox);
-    positionTip(anchor);
+    qBtn.replaceWith(qBox); positionTip(anchor);
     try {
       const data = await askGemini('question', { word, context, lang });
-      qBox.className = 'tip-q';
-      qBox.replaceChildren(el('div', 'Q. ' + data.ko));
+      qBox.className = 'tip-q'; qBox.replaceChildren(el('div', 'Q. ' + data.ko));
       if (lang !== 'ko' && data.translated) qBox.append(el('div', data.translated, 'sub'));
       if (lang !== 'ko' && data.pron) qBox.append(el('hr'), el('div', '(한국어 발음) ' + data.pron, 'sub'));
-    } catch {
-      qBox.textContent = t('질문을 생성하지 못했습니다.');
-    }
+    } catch { qBox.textContent = t('질문을 생성하지 못했습니다.'); }
     positionTip(anchor);
   };
   return qBtn;
 }
-
 function tip(term){
-  $('cropBox').hidden = true;
-  lockDragHl = false;
-  clearDragHighlight();
+  $('cropBox').hidden = true; lockDragHl = false; clearDragHighlight();
   const word = term.dataset.word || term.textContent.trim();
   const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
   document.querySelectorAll('.term, #viewer .w').forEach(x => x.classList.toggle('hit', x === term));
   tipWord(word, context, term, true);
 }
-
 async function tipWord(word, context, anchor, keepHit = false){
-  const seq = ++tipSeq;
-  $('cropBox').hidden = true;
-  if (!keepHit){
-    document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-    lockDragHl = false;
-    clearDragHighlight();
+  const seq = ++tipSeq; $('cropBox').hidden = true;
+  if (!keepHit){ document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit')); lockDragHl = false; clearDragHighlight(); }
+  const box = $('tip'); clearTimeout(tipTimer);
+  if (tut.active){
+    const info = getTutorialWordInfo(word);
+    const title = (lang === 'ko' || !info.translated) ? info.word : `${info.word} (${info.translated})`;
+    const mainDef = lang === 'ko' ? info.koDef : (info.langDef || info.koDef);
+    const nodes = [el('b', title), el('div', mainDef)];
+    if (lang !== 'ko' && info.koDef && info.koDef !== mainDef) nodes.push(el('div', info.koDef, 'sub'));
+    nodes.push(makeQuestionButton(word, context, anchor));
+    box.replaceChildren(...nodes); box.hidden = false; positionTip(anchor);
+    return;
   }
   const cacheKey = `${word}_${lang}`;
-  const box = $('tip');
-  if (!window._wordCache.has(cacheKey)){
-    box.replaceChildren(el('b', word), el('div', t('뜻 불러오는 중...'), 'sub'));
-  }
-  box.hidden = false;
-  positionTip(anchor);
-
-  clearTimeout(tipTimer);
+  if (!window._wordCache.has(cacheKey)) box.replaceChildren(el('b', word), el('div', t('뜻 불러오는 중...'), 'sub'));
+  box.hidden = false; positionTip(anchor);
   try {
     const info = await fetchWordInfo(word, context);
     if (seq !== tipSeq) return;
     const title = (lang === 'ko' || !info.translated) ? (info.word || word) : `${info.word || word} (${info.translated})`;
     const mainDef = lang === 'ko' ? (info.koDef || info.langDef) : (info.langDef || info.koDef);
-
-    saveVocabItem({
-      source: info.word || word,
-      translated: lang === 'ko' ? (info.koDef || info.translated || '') : (info.translated || info.langDef || ''),
-      detail: lang === 'ko' ? (info.example || '') : (mainDef || ''),
-      kind: 'word'
-    });
-
-    const nodes = [
-      el('b', title),
-      el('div', mainDef || t('설명을 불러오지 못했습니다.'))
-    ];
-    if (lang !== 'ko' && info.koDef && info.koDef !== mainDef){
-      nodes.push(el('div', info.koDef, 'sub'));
-    }
+    saveVocabItem({ source: info.word || word, translated: lang === 'ko' ? (info.koDef || info.translated || '') : (info.translated || info.langDef || ''), detail: lang === 'ko' ? (info.example || '') : (mainDef || ''), kind: 'word' });
+    const nodes = [el('b', title), el('div', mainDef || t('설명을 불러오지 못했습니다.'))];
+    if (lang !== 'ko' && info.koDef && info.koDef !== mainDef) nodes.push(el('div', info.koDef, 'sub'));
     nodes.push(makeQuestionButton(word, context, anchor));
-
-    box.replaceChildren(...nodes);
-    positionTip(anchor);
-  } catch (err) {
-    if (seq !== tipSeq) return;
-    console.error('단어 뜻 불러오기 오류:', err);
-    box.replaceChildren(el('b', word), el('div', t('설명을 불러오지 못했습니다.')));
-    positionTip(anchor);
+    box.replaceChildren(...nodes); positionTip(anchor);
+  } catch {
+    if (seq === tipSeq){ box.replaceChildren(el('b', word), el('div', t('설명을 불러오지 못했습니다.'))); positionTip(anchor); }
   }
   tipTimer = setTimeout(closeTip, 7500);
 }
-
 async function tipPhrase(phrase, context, rect, keepHit = false){
-  const seq = ++tipSeq;
-  $('cropBox').hidden = true;
-  if (!keepHit){
-    document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-    lockDragHl = false;
-    clearDragHighlight();
-  }
-  const box = $('tip');
-  const displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase;
-  const sameLang = isSameAsUserLang(phrase, lang);
-
-  box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명 불러오는 중...') : t('번역 중...'), 'sub'));
-  box.hidden = false;
-  positionTip(rect);
-
+  const seq = ++tipSeq; $('cropBox').hidden = true;
+  if (!keepHit){ document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit')); lockDragHl = false; clearDragHighlight(); }
+  const box = $('tip'), displaySrc = phrase.length > 60 ? phrase.slice(0, 60) + '…' : phrase, sameLang = isSameAsUserLang(phrase, lang);
   clearTimeout(tipTimer);
-
+  if (tut.active){
+    const m = getTutorialPhraseInfo(phrase);
+    box.replaceChildren(el('b', displaySrc), el('div', m.result), makeQuestionButton(phrase, context, rect));
+    box.hidden = false; positionTip(rect);
+    return;
+  }
+  box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명 불러오는 중...') : t('번역 중...'), 'sub'));
+  box.hidden = false; positionTip(rect);
   try {
     const meetingCtx = getMeetingContext();
     const data = sameLang
       ? await askGemini('explain', { text: phrase, lang, context: meetingCtx })
-      : await askGemini('translate', {
-          text: phrase,
-          from: /[가-힣]/.test(phrase) ? '한국어' : '자동 감지',
-          to: LANGS[lang].name,
-          lang,
-          context: meetingCtx
-        });
+      : await askGemini('translate', { text: phrase, from: /[가-힣]/.test(phrase) ? '한국어' : '자동 감지', to: LANGS[lang].name, lang, context: meetingCtx });
     if (seq !== tipSeq) return;
-
     const output = data.result || '';
-    if (output){
-      saveVocabItem({
-        source: phrase,
-        translated: output,
-        detail: data.pron || '',
-        kind: sameLang ? 'explain' : 'phrase'
-      });
-    }
-
-    const nodes = [
-      el('b', displaySrc),
-      el('div', output || (sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.')))
-    ];
+    if (output) saveVocabItem({ source: phrase, translated: output, detail: data.pron || '', kind: sameLang ? 'explain' : 'phrase' });
+    const nodes = [el('b', displaySrc), el('div', output || (sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.')))];
     if (data.pron) nodes.push(el('div', data.pron, 'sub'));
     nodes.push(makeQuestionButton(phrase, context, rect));
-
-    box.replaceChildren(...nodes);
-    positionTip(rect);
-  } catch (err) {
-    if (seq !== tipSeq) return;
-    console.error('드래그 번역/풀이 오류:', err);
-    box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.')));
-    positionTip(rect);
+    box.replaceChildren(...nodes); positionTip(rect);
+  } catch {
+    if (seq === tipSeq){ box.replaceChildren(el('b', displaySrc), el('div', sameLang ? t('설명을 불러오지 못했습니다.') : t('번역에 실패했습니다.'))); positionTip(rect); }
   }
   tipTimer = setTimeout(closeTip, 9000);
 }
-
 async function tipImage(dataUrl, rect){
   const seq = ++tipSeq;
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
-  lockDragHl = false;
-  clearDragHighlight();
-  const box = $('tip');
-  box.replaceChildren(el('b', t('영역 분석 중...')), el('div', t('이미지에서 텍스트를 읽는 중...'), 'sub'));
-  box.hidden = false;
-  positionTip(rect);
-
-  clearTimeout(tipTimer);
-
+  lockDragHl = false; clearDragHighlight();
+  const box = $('tip'); box.replaceChildren(el('b', t('영역 분석 중...')), el('div', t('이미지에서 텍스트를 읽는 중...'), 'sub'));
+  box.hidden = false; positionTip(rect); clearTimeout(tipTimer);
   try {
-    const data = await askGemini('image_translate', {
-      image: dataUrl,
-      lang,
-      context: getMeetingContext()
-    });
+    const data = await askGemini('image_translate', { image: dataUrl, lang, context: getMeetingContext() });
     if (seq !== tipSeq) return;
-
-    const srcText = (data.text || '').replace(/\s+/g, ' ').trim();
-    const output = (data.result || '').trim();
-
+    const srcText = (data.text || '').replace(/\s+/g, ' ').trim(), output = (data.result || '').trim();
     if (!srcText && !output){
       box.replaceChildren(el('b', t('이미지 번역')), el('div', t('선택한 영역에서 텍스트를 찾지 못했습니다.'), 'sub'));
-      positionTip(rect);
-      tipTimer = setTimeout(closeTip, 4000);
-      return;
+      positionTip(rect); tipTimer = setTimeout(closeTip, 4000); return;
     }
-
     const displaySrc = srcText.length > 60 ? srcText.slice(0, 60) + '…' : (srcText || t('이미지 번역'));
-    if (srcText && output){
-      saveVocabItem({
-        source: srcText,
-        translated: output,
-        detail: data.pron || '',
-        kind: 'image'
-      });
-    }
-
-    const nodes = [
-      el('b', displaySrc),
-      el('div', output || t('이미지 번역에 실패했습니다.'))
-    ];
+    if (srcText && output) saveVocabItem({ source: srcText, translated: output, detail: data.pron || '', kind: 'image' });
+    const nodes = [el('b', displaySrc), el('div', output || t('이미지 번역에 실패했습니다.'))];
     if (data.pron) nodes.push(el('div', data.pron, 'sub'));
     if (srcText) nodes.push(makeQuestionButton(srcText, srcText, rect));
-
-    box.replaceChildren(...nodes);
-    positionTip(rect);
-  } catch (err) {
-    if (seq !== tipSeq) return;
-    console.error('이미지 영역 번역 오류:', err);
-    box.replaceChildren(el('b', t('이미지 번역')), el('div', t('이미지 번역에 실패했습니다.')));
-    positionTip(rect);
+    box.replaceChildren(...nodes); positionTip(rect);
+  } catch {
+    if (seq === tipSeq){ box.replaceChildren(el('b', t('이미지 번역')), el('div', t('이미지 번역에 실패했습니다.'))); positionTip(rect); }
   }
   tipTimer = setTimeout(closeTip, 9500);
 }
-
 $('tip').addEventListener('mouseenter', () => clearTimeout(tipTimer));
-$('tip').addEventListener('mouseleave', () => {
-  if (!$('tip').hidden) tipTimer = setTimeout(closeTip, 4500);
-});
-
+$('tip').addEventListener('mouseleave', () => { if (!$('tip').hidden && !tut.active) tipTimer = setTimeout(closeTip, 4500); });
 function closeTip(){
-  clearTimeout(tipTimer);
-  $('tip').hidden = true;
-  $('cropBox').hidden = true;
-  lockDragHl = false;
-  clearDragHighlight();
+  clearTimeout(tipTimer); $('tip').hidden = true; $('cropBox').hidden = true;
+  lockDragHl = false; clearDragHighlight();
   document.querySelectorAll('.term.hit, #viewer .w.hit').forEach(x => x.classList.remove('hit'));
 }
-addEventListener('click', e => {
-  if (justDragged) return;
-  if (!$('tip').contains(e.target)) closeTip();
-});
+addEventListener('click', e => { if (!justDragged && !$('tip').contains(e.target) && !$('tutTip').contains(e.target)) closeTip(); });
 $('capList').addEventListener('scroll', closeTip);
 $('viewer').addEventListener('scroll', closeTip);
 
-/* ---------- 자막 문장 자동 자르기 + 실시간 음성 인식 ---------- */
-const PAUSE = 1200;
-const MAX_CAP_LEN = 46;
+/* 자막 문장 자동 자르기 + 실시간 음성 인식 */
+const PAUSE = 1200, MAX_CAP_LEN = 46;
 const KO_END_RE = /(?:합니다|입니다|습니다|됩니다|겠습니다|있습니다|없습니다|같습니다|주세요|하세요|드려요|할게요|볼게요|갈게요|올게요|돼요|해요|예요|이에요|어요|아요|여요|네요|군요|나요|가요|까요|래요|대요|거예요|거든요|잖아요|더라고요|죠|지요|습니까|입니까|합니까|할까요|될까요|일까요)[.?!]?(?=\s+)/g;
 
 function splitSentences(text){
   const cleaned = (text || '').replace(/\s+/g, ' ').trim();
   if (!cleaned) return [];
-
-  const byPunct = cleaned.split(/(?<=[.?!。！？])\s+/);
   const chunks = [];
-
-  for (const seg of byPunct){
-    let lastIdx = 0;
-    let m;
-    KO_END_RE.lastIndex = 0;
+  for (const seg of cleaned.split(/(?<=[.?!。！？])\s+/)){
+    let lastIdx = 0, m; KO_END_RE.lastIndex = 0;
     while ((m = KO_END_RE.exec(seg)) !== null){
-      const endPos = m.index + m[0].length;
-      const candidate = seg.slice(lastIdx, endPos).trim();
-      if (candidate.length >= 8){
-        chunks.push(candidate);
-        lastIdx = endPos;
-      }
+      const endPos = m.index + m[0].length, cand = seg.slice(lastIdx, endPos).trim();
+      if (cand.length >= 8){ chunks.push(cand); lastIdx = endPos; }
     }
-    const tail = seg.slice(lastIdx).trim();
-    if (tail) chunks.push(tail);
+    const tail = seg.slice(lastIdx).trim(); if (tail) chunks.push(tail);
   }
-
   const result = [];
   for (const c of chunks){
-    if (c.length <= MAX_CAP_LEN){
-      result.push(c);
-      continue;
-    }
-    const words = c.split(' ');
+    if (c.length <= MAX_CAP_LEN){ result.push(c); continue; }
     let buf = '';
-    for (const w of words){
-      if (buf && (buf.length + 1 + w.length) > MAX_CAP_LEN){
-        result.push(buf);
-        buf = w;
-      } else {
-        buf = buf ? buf + ' ' + w : w;
-      }
+    for (const w of c.split(' ')){
+      if (buf && buf.length + 1 + w.length > MAX_CAP_LEN){ result.push(buf); buf = w; }
+      else buf = buf ? buf + ' ' + w : w;
     }
     if (buf) result.push(buf);
   }
   return result;
 }
-
 const nonSpaceLen = str => (str || '').replace(/\s+/g, '').length;
 function sliceAfterNonSpace(str, count){
   if (count <= 0) return str;
@@ -2181,11 +1436,9 @@ function sliceAfterNonSpace(str, count){
   }
   return '';
 }
-
 function flushInterim(){
   if (!interim) return;
-  const pending = interim;
-  setInterim('');
+  const pending = interim; setInterim('');
   for (const sent of splitSentences(pending)) addUtterance(sent);
 }
 
@@ -2194,9 +1447,8 @@ const status = text => { $('micStatus').textContent = text; $('micStatus').title
 function startListening(){
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R){ status('음성 인식 미지원: Chrome을 사용하세요'); return; }
-  if (state !== 'meeting' || paused || tutDemoActive || recog || minutes || micBlocked) return;
-  const r = minutes = new R();
-  const committedByIdx = new Map();
+  if (state !== 'meeting' || paused || tut.active || recog || minutes || micBlocked) return;
+  const r = minutes = new R(), committedByIdx = new Map();
   r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true;
   r.onstart = () => status('마이크 연결 중');
   r.onaudiostart = () => status('● 듣는 중');
@@ -2206,64 +1458,36 @@ function startListening(){
     clearTimeout(silence);
     let temp = '';
     for (let i = e.resultIndex; i < e.results.length; i++){
-      const full = e.results[i][0].transcript.trim();
-      const committed = committedByIdx.get(i) || 0;
+      const full = e.results[i][0].transcript.trim(), committed = committedByIdx.get(i) || 0;
       const remaining = sliceAfterNonSpace(full, committed).trim();
-
       if (e.results[i].isFinal){
-        if (remaining && !(committed > 0 && /^[\s.?!,。！？]+$/.test(remaining))){
-          for (const sent of splitSentences(remaining)) addUtterance(sent);
-        }
+        if (remaining && !(committed > 0 && /^[\s.?!,。！？]+$/.test(remaining))) for (const sent of splitSentences(remaining)) addUtterance(sent);
         committedByIdx.delete(i);
       } else if (remaining){
         const parts = splitSentences(remaining);
         if (parts.length > 1 && parts[parts.length - 1].length >= 6){
-          const toCommit = parts.slice(0, -1);
           let addedNonSpace = 0;
-          for (const sent of toCommit){
-            addUtterance(sent);
-            addedNonSpace += nonSpaceLen(sent);
-          }
+          for (const sent of parts.slice(0, -1)){ addUtterance(sent); addedNonSpace += nonSpaceLen(sent); }
           committedByIdx.set(i, committed + addedNonSpace);
           temp += parts[parts.length - 1] + ' ';
-        } else {
-          temp += remaining + ' ';
-        }
+        } else temp += remaining + ' ';
       }
     }
     setInterim(temp.trim());
-    if (temp.trim()) silence = setTimeout(() => {
-      if (minutes !== r) return;
-      stopListening();
-      setTimeout(startListening, 150);
-    }, PAUSE);
+    if (temp.trim()) silence = setTimeout(() => { if (minutes === r){ stopListening(); setTimeout(startListening, 150); } }, PAUSE);
   };
   r.onerror = e => {
     if (minutes !== r || e.error === 'no-speech' || e.error === 'aborted') return;
-    const why = {
-      'not-allowed': '마이크 권한이 차단됨',
-      'service-not-allowed': '이 브라우저에서 음성 인식 차단됨',
-      'audio-capture': '마이크를 찾을 수 없음',
-      network: '음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)'
-    };
+    const why = { 'not-allowed': '마이크 권한이 차단됨', 'service-not-allowed': '이 브라우저에서 음성 인식 차단됨', 'audio-capture': '마이크를 찾을 수 없음', network: '음성 인식 서버 연결 실패 (Chrome, 인터넷 확인)' };
     status(t(why[e.error] || '음성 인식 오류') + ' [' + e.error + ']');
     if (e.error !== 'network') micBlocked = true;
   };
-  r.onend = () => {
-    if (minutes !== r) return;
-    flushInterim();
-    minutes = null;
-    setTimeout(startListening, 400);
-  };
+  r.onend = () => { if (minutes !== r) return; flushInterim(); minutes = null; setTimeout(startListening, 400); };
   try { r.start(); } catch { minutes = null; setTimeout(startListening, 500); }
 }
-function stopListening(){
-  clearTimeout(silence);
-  const r = minutes; minutes = null;
-  flushInterim();
-  if (r) r.abort();
-}
+function stopListening(){ clearTimeout(silence); const r = minutes; minutes = null; flushInterim(); if (r) r.abort(); }
 
+/* 회의록 */
 function renderLog(){
   $('logList').textContent = '';
   if (!log.length) $('logList').textContent = t('아직 기록된 내용이 없습니다.');
@@ -2273,186 +1497,81 @@ function renderLog(){
     $('logList').append(p);
   }
 }
-
-/* ---------- 회의록 저장 (완료 화면 요약 버전 + 전체 스크립트 통합) ---------- */
 function saveLog(){
   const line = '========================================';
-  const titleText = $('title').textContent.trim();
-  const dateText = $('date').textContent.trim();
-
-  const headerSection = [
-    line,
-    `${titleText} (${dateText})`,
-    `${t('회의 시간')}: ${clock()}`,
-    line
-  ].join('\r\n');
-
+  const headerSection = [line, `${$('title').textContent.trim()} (${$('date').textContent.trim()})`, `${t('회의 시간')}: ${clock()}`, line].join('\r\n');
   const flowLine = aiSummary.flow || t('아직 기록된 내용이 없습니다.');
-  const formatGroup = (name, items) => {
-    const body = items.length
-      ? [...items].reverse().map(i => `- ${i.title}\r\n  ${i.text}`).join('\r\n')
-      : `- ${t('아직 없어요.')}`;
-    return `■ ${t(name)}\r\n${body}`;
-  };
-
-  const summarySection = [
-    `[${t('회의 요약')}]`,
-    `■ ${t('회의 흐름')}\r\n- ${flowLine}`,
-    formatGroup('결정 사항', aiSummary.decided),
-    formatGroup('논의 중', aiSummary.open)
-  ].join('\r\n\r\n');
-
-  const activitySection = [
-    `[${t('나의 활동 요약')}]`,
-    `- ${t('번역한 항목')}: ${vocab.length}${t('개')}`,
-    `- ${t('질문 추천받기')}: ${asked}${t('회')}`,
-    `- ${t('추가한 자료')}: ${added}${t('개')}`
-  ].join('\r\n');
-
-  const scriptBody = log.length
-    ? log.map(i => `[${i.time}] ${i.text}` + (i.tr ? `\r\n        ${i.tr}` : '')).join('\r\n')
-    : t('아직 기록된 내용이 없습니다.');
-
-  const scriptSection = [
-    line,
-    `[${t('전체 스크립트')}]`,
-    scriptBody
-  ].join('\r\n');
-
-  const fullText = [headerSection, summarySection, activitySection, scriptSection].join('\r\n\r\n');
+  const formatGroup = (name, items) => `■ ${t(name)}\r\n` + (items.length ? [...items].reverse().map(i => `- ${i.title}\r\n  ${i.text}`).join('\r\n') : `- ${t('아직 없어요.')}`);
+  const summarySection = [`[${t('회의 요약')}]`, `■ ${t('회의 흐름')}\r\n- ${flowLine}`, formatGroup('결정 사항', aiSummary.decided), formatGroup('논의 중', aiSummary.open)].join('\r\n\r\n');
+  const activitySection = [`[${t('나의 활동 요약')}]`, `- ${t('번역한 항목')}: ${vocab.length}${t('개')}`, `- ${t('질문 추천받기')}: ${asked}${t('회')}`, `- ${t('추가한 자료')}: ${added}${t('개')}`].join('\r\n');
+  const scriptBody = log.length ? log.map(i => `[${i.time}] ${i.text}` + (i.tr ? `\r\n        ${i.tr}` : '')).join('\r\n') : t('아직 기록된 내용이 없습니다.');
+  const fullText = [headerSection, summarySection, activitySection, [line, `[${t('전체 스크립트')}]`, scriptBody].join('\r\n')].join('\r\n\r\n');
   const a = el('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + fullText], { type: 'text/plain;charset=utf-8' }));
-  a.download = '회의록.txt';
-  a.click();
+  a.download = '회의록.txt'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-
-$('openLog').onclick = () => { closeTip(); renderLog(); $('minutes').hidden = false; };
+$('openLog').onclick = () => { if (!tut.active){ closeTip(); renderLog(); $('minutes').hidden = false; } };
 $('closeLog').onclick = () => $('minutes').hidden = true;
 $('minutes').onclick = e => { if (e.target === $('minutes')) $('minutes').hidden = true; };
 $('saveLog').onclick = $('saveEnd').onclick = saveLog;
 
-/* ---------- 4. 하단 번역기 (Gemini + 맥락 반영 + 단어장 자동 기록 + 아이콘 버튼) ---------- */
+/* 하단 맥락 반영 번역기 */
 let transTimer;
-
 function getMeetingContext(){
   const parts = [];
-  const title = $('title').textContent.trim();
-  if (title) parts.push(`회의명: ${title}`);
-
-  const flowText = $('flow').textContent.trim();
-  if (flowText && !flowText.includes(t('말씀하시면 여기에 표시됩니다'))){
-    parts.push(flowText);
-  }
-
+  const title = $('title').textContent.trim(); if (title) parts.push(`회의명: ${title}`);
+  const flowText = $('flow').textContent.trim(); if (flowText && !flowText.includes(t('말씀하시면 여기에 표시됩니다'))) parts.push(flowText);
   const decided = aiSummary.decided.slice(-3).map(i => `${i.title}: ${i.text}`).join(' / ');
   const open = aiSummary.open.slice(-3).map(i => `${i.title}: ${i.text}`).join(' / ');
   if (decided) parts.push(`결정 사항: ${decided}`);
   if (open) parts.push(`논의 중: ${open}`);
-
-  const recent = log.slice(-8).map(i => i.text).join(' | ');
-  if (recent) parts.push(`최근 대화: ${recent}`);
-
+  const recent = log.slice(-8).map(i => i.text).join(' | '); if (recent) parts.push(`최근 대화: ${recent}`);
   if (docs.length && docs[active]?.node){
     const docText = docs[active].node.textContent.replace(/\s+/g, ' ').trim().slice(0, 250);
     if (docText) parts.push(`열람 중인 자료: ${docText}`);
   }
-
   return parts.join('\n');
 }
-
 function translate(){
-  const text = $('src').value.trim();
-  $('clear').hidden = !text;
-  clearTimeout(transTimer);
-
-  if (!text){
-    $('result').textContent = '';
-    $('pron').textContent = '';
-    $('speak').hidden = true;
-    return;
-  }
-
-  $('result').textContent = t('번역 중...');
-  $('result').className = 'sub';
-  $('pron').textContent = '';
-  $('speak').hidden = true;
-
+  const text = $('src').value.trim(); $('clear').hidden = !text; clearTimeout(transTimer);
+  if (!text){ $('result').textContent = ''; $('pron').textContent = ''; $('speak').hidden = true; return; }
+  $('result').textContent = t('번역 중...'); $('result').className = 'sub'; $('pron').textContent = ''; $('speak').hidden = true;
   transTimer = setTimeout(async () => {
-    const from = viFirst ? LANGS[other()].name : '한국어';
-    const to = viFirst ? '한국어' : LANGS[other()].name;
-    const context = getMeetingContext();
+    const from = viFirst ? LANGS[other()].name : '한국어', to = viFirst ? '한국어' : LANGS[other()].name;
     try {
-      const data = await askGemini('translate', { text, from, to, lang, context });
+      const data = await askGemini('translate', { text, from, to, lang, context: getMeetingContext() });
       if ($('src').value.trim() !== text) return;
-      $('result').textContent = data.result;
-      $('result').className = '';
-      $('pron').textContent = data.pron || '';
-      $('speak').hidden = !data.result;
-      if (data.result){
-        saveVocabItem({
-          source: text,
-          translated: data.result,
-          detail: data.pron || '',
-          kind: 'translator'
-        });
-      }
-    } catch {
-      $('result').textContent = t('번역에 실패했습니다.');
-      $('result').className = 'sub';
-    }
+      $('result').textContent = data.result; $('result').className = ''; $('pron').textContent = data.pron || ''; $('speak').hidden = !data.result;
+      if (data.result) saveVocabItem({ source: text, translated: data.result, detail: data.pron || '', kind: 'translator' });
+    } catch { $('result').textContent = t('번역에 실패했습니다.'); $('result').className = 'sub'; }
   }, 500);
 }
-
 $('src').oninput = translate;
 $('clear').onclick = () => { $('src').value = ''; translate(); };
-function setLabels(){
-  $('from').textContent = viFirst ? LANGS[other()].name : '한국어';
-  $('to').textContent = viFirst ? '한국어' : LANGS[other()].name;
-}
-$('swap').onclick = () => {
-  const hadResult = !$('speak').hidden, result = $('result').textContent;
-  viFirst = !viFirst;
-  setLabels();
-  $('src').value = hadResult ? result : '';
-  translate();
-};
-$('speak').onclick = () => {
-  const u = new SpeechSynthesisUtterance($('result').textContent);
-  u.lang = viFirst ? 'ko-KR' : LANGS[other()].code;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-};
-
+function setLabels(){ $('from').textContent = viFirst ? LANGS[other()].name : '한국어'; $('to').textContent = viFirst ? '한국어' : LANGS[other()].name; }
+$('swap').onclick = () => { if (tut.active) return; const had = !$('speak').hidden, res = $('result').textContent; viFirst = !viFirst; setLabels(); $('src').value = had ? res : ''; translate(); };
+$('speak').onclick = () => { const u = new SpeechSynthesisUtterance($('result').textContent); u.lang = viFirst ? 'ko-KR' : LANGS[other()].code; speechSynthesis.cancel(); speechSynthesis.speak(u); };
 function setMicUI(on){
-  const btn = $('mic');
-  btn.classList.toggle('recording', on);
-  btn.querySelector('.ic-mic').hidden = on;
-  btn.querySelector('.ic-stop').hidden = !on;
-  const ko = on ? '중지' : '녹음';
-  const label = t(ko);
-  btn.setAttribute('data-ko-aria-label', ko);
-  btn.setAttribute('data-ko-title', ko);
-  btn.setAttribute('aria-label', label);
-  btn.title = label;
+  const btn = $('mic'); btn.classList.toggle('recording', on);
+  btn.querySelector('.ic-mic').hidden = on; btn.querySelector('.ic-stop').hidden = !on;
+  const ko = on ? '중지' : '녹음', label = t(ko);
+  btn.setAttribute('data-ko-aria-label', ko); btn.setAttribute('data-ko-title', ko); btn.setAttribute('aria-label', label); btn.title = label;
 }
-
 let recog;
 $('mic').onclick = () => {
+  if (tut.active) return;
   if (recog){ recog.stop(); return; }
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) return alert(t('이 브라우저는 음성 인식을 지원하지 않습니다. Chrome을 사용해 주세요.'));
-  stopListening();
-  recog = new R();
-  recog.lang = viFirst ? LANGS[other()].code : 'ko-KR';
-  recog.interimResults = true;
+  stopListening(); recog = new R(); recog.lang = viFirst ? LANGS[other()].code : 'ko-KR'; recog.interimResults = true;
   recog.onresult = e => { $('src').value = [...e.results].map(r => r[0].transcript).join(''); translate(); };
   recog.onerror = e => alert(t('음성 인식 오류') + ': ' + e.error);
   recog.onend = () => { recog = null; setMicUI(false); startListening(); };
-  recog.start();
-  setMicUI(true);
+  recog.start(); setMicUI(true);
 };
 
-/* ---------- 진입 시 언어 선택 모달 (선택 즉시 번역 모델 선다운로드) ---------- */
+/* 진입 시 언어 선택 모달 */
 document.querySelectorAll('.lang-pick').forEach(btn => {
   btn.onclick = () => {
     const selected = btn.dataset.lang;
@@ -2464,584 +1583,356 @@ document.querySelectorAll('.lang-pick').forEach(btn => {
   };
 });
 
-/* ---------- 스포트라이트 튜토리얼 (실제 화면 예시 프리뷰 + 미니 가이드) ---------- */
-const TUT_UI = {
-  ko: { skip: '건너뛰기', prev: '이전', next: '다음', done: '시작하기' },
-  en: { skip: 'Skip', prev: 'Prev', next: 'Next', done: 'Get started' },
-  vi: { skip: 'Bỏ qua', prev: 'Trước', next: 'Tiếp', done: 'Bắt đầu' }
-};
+/* 스포트라이트 + 가상 커서 자동 시연 튜토리얼 (API 호출 0회) */
+const tut = { active: false, scene: null, steps: [], idx: 0, demoVocabIds: [] };
+let demoAnimTimers = [];
+const currentTutStep = () => tut.active ? tut.steps[tut.idx] : null;
 
-const TUT_DEMO_COPY = {
-  ko: {
-    flow: '공유 폴더 정리 → 프로토타입 일정 확정 → 예산 검토',
-    decidedTag: '결정 사항',
-    openTag: '논의 중',
-    decided: { title: '자료 공유 방식', text: '발표 자료를 공유 폴더에 취합하기로 결정' },
-    open: { title: '프로토타입 마감', text: '금요일까지 1차 시안 완성 여부 논의 중' },
-    docTab: '기획안_예시',
-    docBadge: 'PDF · 예시 자료',
-    docTitle: '1단계 · 프로토타입 제작 일정',
-    docBefore: '금일까지 팀별 회의 자료를 ',
-    docHl: '공유 폴더에 취합해 주세요',
-    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
-    imgTitle: '주차별 일정 그래프',
-    imgSub: '1주차 기획 → 2주차 시안 제작 → 3주차 테스트',
-    cropTag: '영역 드래그 → 이미지 번역',
-    capEarlier: '지난 발화',
-    capPast: '공유 폴더에 모으기로 했어요.',
-    capPastTr: '',
-    capBefore: '금일까지 자료를 ',
-    capHl: '취합해 주세요',
-    capAfter: '.',
-    capTr: '',
-    tipTitle: '취합해 주세요',
-    tipBody: '흩어진 자료를 한곳에 모아 정리해 달라는 표현이에요.',
-    tipQBtn: '질문 추천받기',
-    srcText: '금요일까지 1차 시안을 올릴게요.',
-    resText: "I'll upload the first draft by Friday.",
-    pronText: ''
-  },
-  en: {
-    flow: 'Shared folder setup → Prototype schedule → Budget review',
-    decidedTag: 'Decisions',
-    openTag: 'Under discussion',
-    decided: { title: 'File Sharing', text: 'Decided to gather slides in the shared folder' },
-    open: { title: 'Prototype Deadline', text: 'Discussing whether the first draft is due Friday' },
-    docTab: 'Proposal_Sample',
-    docBadge: 'PDF · Sample Material',
-    docTitle: 'Step 1 · Prototype Schedule',
-    docBefore: '금일까지 팀별 회의 자료를 ',
-    docHl: '공유 폴더에 취합해 주세요',
-    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
-    imgTitle: 'Weekly Schedule Chart',
-    imgSub: 'W1 Planning → W2 Prototype → W3 Testing',
-    cropTag: 'Drag box → Image translate',
-    capEarlier: 'Earlier',
-    capPast: '공유 폴더에 모으기로 했어요.',
-    capPastTr: 'We decided to gather them in the shared folder.',
-    capBefore: '금일까지 자료를 ',
-    capHl: '취합해 주세요',
-    capAfter: '.',
-    capTr: 'Please gather the materials by today.',
-    tipTitle: '취합해 주세요 (Please gather)',
-    tipBody: 'Collect and organize scattered materials into one place.',
-    tipQBtn: 'Suggest a question',
-    srcText: 'Where should I upload the slides?',
-    resText: '발표 자료는 어디에 올리면 될까요?',
-    pronText: 'bal-pyo ja-ryo-neun eo-di-e ol-li-myeon doel-kka-yo?'
-  },
-  vi: {
-    flow: 'Tạo thư mục chung → Chốt lịch nguyên mẫu → Xem ngân sách',
-    decidedTag: 'Quyết định',
-    openTag: 'Đang thảo luận',
-    decided: { title: 'Cách chia sẻ tài liệu', text: 'Quyết định gom tài liệu vào thư mục dùng chung' },
-    open: { title: 'Hạn nộp nguyên mẫu', text: 'Đang thảo luận hoàn thành bản nháp vào thứ Sáu' },
-    docTab: 'KeHoach_Mau',
-    docBadge: 'PDF · Tài liệu mẫu',
-    docTitle: 'Bước 1 · Lịch trình nguyên mẫu',
-    docBefore: '금일까지 팀별 회의 자료를 ',
-    docHl: '공유 폴더에 취합해 주세요',
-    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
-    imgTitle: 'Biểu đồ lịch trình tuần',
-    imgSub: 'Tuần 1 Lập kế hoạch → Tuần 2 Nguyên mẫu → Tuần 3 Thử nghiệm',
-    cropTag: 'Kéo khung → Dịch ảnh',
-    capEarlier: 'Trước đó',
-    capPast: '공유 폴더에 모으기로 했어요.',
-    capPastTr: 'Đã quyết định gom vào thư mục dùng chung.',
-    capBefore: '금일까지 자료를 ',
-    capHl: '취합해 주세요',
-    capAfter: '.',
-    capTr: 'Hãy tập hợp tài liệu trong hôm nay.',
-    tipTitle: '취합해 주세요 (Hãy tập hợp lại)',
-    tipBody: 'Thu thập và tổng hợp các tài liệu rải rác vào một chỗ.',
-    tipQBtn: 'Gợi ý câu hỏi',
-    srcText: 'Tôi nên tải tài liệu lên đâu?',
-    resText: '자료는 어디에 올리면 될까요?',
-    pronText: 'ja-ryo-neun eo-di-e ol-li-myeon doel-kka-yo?'
+const TUT_UI = {
+  ko: { skip: '건너뛰기', prev: '이전', next: '다음', done: '시작하기', demoTag: '자동 시연', demoCaption: '예시 자막' },
+  en: { skip: 'Skip', prev: 'Prev', next: 'Next', done: 'Get started', demoTag: 'Preview', demoCaption: 'Sample captions' },
+  vi: { skip: 'Bỏ qua', prev: 'Trước', next: 'Tiếp', done: 'Bắt đầu', demoTag: 'Minh họa', demoCaption: 'Phụ đề mẫu' }
+};
+const TUT_MOCK_WORDS = {
+  '취합해': {
+    word: '취합하다',
+    koDef: '흩어진 자료나 정보를 한곳에 모아 정리하다',
+    en: { tr: 'gather / collect', def: 'To collect and organize scattered materials into one place.' },
+    vi: { tr: 'tập hợp / tổng hợp', def: 'Thu thập và tổng hợp tài liệu rải rác vào một chỗ.' },
+    example: '금일까지 자료를 취합해 주세요.'
   }
 };
-
-let tutDemoActive = false;
-
-function mountTutorialDemo(){
-  if (state !== 'meeting' || tutDemoActive) return;
-  if (log.length || docs.length || vocab.length || $('src').value.trim()) return;
-
-  tutDemoActive = true;
-  stopListening();
-  closeTip();
-  const d = TUT_DEMO_COPY[lang] || TUT_DEMO_COPY.ko;
-
-  // 1. 회의 흐름 예시
-  $('flow').textContent = t('회의 흐름') + '  -  ' + d.flow;
-
-  // 2. 좌측 요약 예시
-  $('notes').innerHTML = `
-    <div class="tut-demo-root">
-      <span class="tag">${d.decidedTag}</span>
-      <div class="block item"><h4>${d.decided.title}</h4><p>${d.decided.text}</p></div>
-      <span class="tag">${d.openTag}</span>
-      <div class="block item"><h4>${d.open.title}</h4><p>${d.open.text}</p></div>
-    </div>`;
-
-  // 3. 단어장 뱃지 예시
-  $('vocabCount').textContent = '3';
-
-  // 4. 자료 분할 화면 & 드래그/이미지 영역 번역 예시
-  $('work').classList.remove('caption-only');
-  $('tabs').innerHTML = `<span class="tab tut-demo-root"><button type="button">${d.docTab}</button><button type="button">×</button></span>`;
-  $('doc').classList.remove('empty');
-  $('doc').innerHTML = `
-    <div class="demo-doc tut-demo-root">
-      <div class="demo-doc-head"><span class="demo-doc-badge">${d.docBadge}</span></div>
-      <div class="demo-doc-title">${d.docTitle}</div>
-      <p class="demo-doc-p">${d.docBefore}<span class="demo-hl">${d.docHl}</span>${d.docAfter}</p>
-      <div class="demo-img-card">
-        <div class="demo-chart"><i style="height:26px"></i><i style="height:44px"></i><i style="height:56px"></i></div>
-        <div class="demo-img-copy"><b>${d.imgTitle}</b><span>${d.imgSub}</span></div>
-        <div class="demo-crop"><span class="demo-crop-tag">${d.cropTag}</span></div>
-      </div>
-    </div>`;
-  $('viewer').scrollTop = 0;
-
-  // 5. 실시간 자막 + 드래그 하이라이트 + 말풍선 예시
-  $('capList').innerHTML = `
-    <div class="tut-demo-root">
-      <div style="color:#9aa3b5;font-size:12px;margin-bottom:4px">${d.capEarlier}</div>
-      <div class="block past">
-        <p class="now">${d.capPast}</p>
-        ${d.capPastTr ? `<p class="now vi">${d.capPastTr}</p>` : ''}
-      </div>
-      <div class="block">
-        <p class="now" style="font-size:18px;margin-bottom:4px">${d.capBefore}<span class="demo-hl">${d.capHl}</span>${d.capAfter}</p>
-        ${d.capTr ? `<p class="now vi" style="font-size:14.5px;margin-bottom:4px">${d.capTr}</p>` : ''}
-        <div class="demo-tip-inline">
-          <b>${d.tipTitle}</b>
-          <div>${d.tipBody}</div>
-          <div class="demo-qbtn">${d.tipQBtn}</div>
-        </div>
-      </div>
-    </div>`;
-  $('capList').scrollTop = 0;
-
-  // 6. 하단 번역기 예시
-  $('src').value = d.srcText;
-  $('clear').hidden = false;
-  $('result').textContent = d.resText;
-  $('result').className = '';
-  $('pron').textContent = d.pronText;
-  $('speak').hidden = false;
+function getTutorialWordInfo(raw){
+  const f = TUT_MOCK_WORDS[strip(raw || '')] || TUT_MOCK_WORDS['취합해'];
+  return { word: f.word, translated: lang === 'en' ? f.en.tr : (lang === 'vi' ? f.vi.tr : ''), koDef: f.koDef, langDef: lang === 'en' ? f.en.def : (lang === 'vi' ? f.vi.def : f.koDef), example: f.example };
 }
-
-function unmountTutorialDemo(){
-  if (!tutDemoActive) return;
-  tutDemoActive = false;
-
-  $('flow').textContent = aiSummary.flow
-    ? (t('회의 흐름') + '  -  ' + aiSummary.flow)
-    : (t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다'));
-  renderSummary();
-  updateVocabBadge();
-  renderDocs();
-  $('capList').innerHTML = `<div style="color:#999">${t('지난 발화')}</div><div id="interim"></div>`;
-  $('src').value = '';
-  $('clear').hidden = true;
-  $('result').textContent = '';
-  $('pron').textContent = '';
-  $('speak').hidden = true;
-  setLabels();
-  startListening();
+function getTutorialPhraseInfo(){
+  if (lang === 'en') return { result: 'Please upload them to the shared folder.' };
+  if (lang === 'vi') return { result: 'Hãy tải lên thư mục dùng chung.' };
+  return { result: '팀원들이 함께 쓰는 온라인 폴더에 파일을 업로드해 달라는 뜻이에요.' };
+}
+function getTutorialQuestion(wordOrPhrase){
+  if (/취합|금일|자료/.test(wordOrPhrase || '')){
+    return { ko: '어느 폴더로 취합하면 될까요?', translated: lang === 'en' ? 'Which folder should we gather them in?' : 'Chúng ta nên tập hợp vào thư mục nào ạ?', pron: 'eo-neu pol-deo-ro chwi-hap-ha-myeon doel-kka-yo?' };
+  }
+  return { ko: '공유 폴더 링크를 다시 보내 주실 수 있나요?', translated: lang === 'en' ? 'Could you send the shared folder link again?' : 'Bạn có thể gửi lại đường link thư mục dùng chung không?', pron: 'gong-yu pol-deo ring-keu-reul da-si bo-nae ju-sil su in-na-yo?' };
 }
 
 const TUT_HELP_STEP = {
-  selector: '#helpTut',
-  prefer: 'bottom',
-  ko: {
-    title: '튜토리얼 다시 보기',
-    desc: '사용 방법이 기억나지 않으면 언제든 상단의 ? 버튼을 눌러 예시와 함께 다시 볼 수 있습니다.',
-    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">사용 예시 · 가이드 다시 열기</span></div>`
-  },
-  en: {
-    title: 'Replay Tutorial',
-    desc: 'Click the ? button at the top right anytime to replay this interactive guide.',
-    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">Reopen examples & guide</span></div>`
-  },
-  vi: {
-    title: 'Xem lại hướng dẫn',
-    desc: 'Nhấn nút ? ở góc trên bên phải bất cứ lúc nào để xem lại hướng dẫn kèm ví dụ.',
-    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">Mở lại ví dụ & hướng dẫn</span></div>`
-  }
+  selector: '#helpTut', prefer: 'bottom', type: 'info',
+  ko: { title: '튜토리얼 다시 보기', desc: '사용 방법이 기억나지 않으면 언제든 상단의 ? 버튼을 눌러 다시 볼 수 있습니다.' },
+  en: { title: 'Replay Tutorial', desc: 'Whenever you want to review this guide again, click the ? button at the top right.' },
+  vi: { title: 'Xem lại hướng dẫn', desc: 'Nhấn vào nút ? ở góc trên bên phải bất cứ lúc nào để xem lại hướng dẫn.' }
 };
 
 const TUT_SCENES = {
   setup: [
-    {
-      selector: '#language',
-      prefer: 'bottom',
-      ko: {
-        title: '사용 언어 변경',
-        desc: '화면 안내, 실시간 번역 자막, 단어장에 적용할 언어를 언제든 바꿀 수 있습니다.',
-        visual: `<div class="tv-row"><span class="tv-pill on">한국어</span><span class="tv-pill">English</span><span class="tv-pill">Tiếng Việt</span></div>`
-      },
-      en: {
-        title: 'Change Language',
-        desc: 'Switch the language for UI labels, live caption translation, and vocabulary anytime.',
-        visual: `<div class="tv-row"><span class="tv-pill">한국어</span><span class="tv-pill on">English</span><span class="tv-pill">Tiếng Việt</span></div>`
-      },
-      vi: {
-        title: 'Đổi ngôn ngữ',
-        desc: 'Thay đổi ngôn ngữ cho giao diện, phụ đề dịch trực tiếp và sổ từ vựng bất cứ lúc nào.',
-        visual: `<div class="tv-row"><span class="tv-pill">한국어</span><span class="tv-pill">English</span><span class="tv-pill on">Tiếng Việt</span></div>`
-      }
-    },
-    {
-      selector: '#meetFields',
-      prefer: 'right',
-      ko: {
-        title: '프로젝트·회의 이름 입력',
-        desc: '회의 제목을 입력하면 회의록과 단어장 파일 제목에 자동으로 반영됩니다. 비워두면 기본 이름으로 시작합니다.',
-        visual: `<div class="tv-card"><b>예시 입력</b><span>캡스톤 디자인 / 3주차 기획 회의</span></div>`
-      },
-      en: {
-        title: 'Project & Meeting Name',
-        desc: 'Entered titles are saved into your minutes and vocabulary exports. Default names are used if left blank.',
-        visual: `<div class="tv-card"><b>Example</b><span>Capstone Design / Week 3 Planning</span></div>`
-      },
-      vi: {
-        title: 'Nhập tên dự án & cuộc họp',
-        desc: 'Tên đã nhập sẽ tự động lưu vào biên bản và sổ từ vựng. Để trống sẽ dùng tên mặc định.',
-        visual: `<div class="tv-card"><b>Ví dụ</b><span>Đồ án nhóm / Họp tuần 3</span></div>`
-      }
-    },
-    {
-      selector: '#begin',
-      prefer: 'top',
-      ko: {
-        title: '회의 시작하기',
-        desc: '입장하면 실시간 자막, 드래그·이미지 번역, 단어장, AI 요약 기능을 바로 사용할 수 있습니다.',
-        visual: `<div class="tv-row"><span class="tv-pill">실시간 자막</span><span class="tv-arrow">→</span><span class="tv-pill hl">드래그 번역</span><span class="tv-arrow">→</span><span class="tv-pill on">AI 요약</span></div>`
-      },
-      en: {
-        title: 'Start Meeting',
-        desc: 'Enter the meeting room with live translated captions, drag & image translation, vocabulary book, and AI summary.',
-        visual: `<div class="tv-row"><span class="tv-pill">Live Captions</span><span class="tv-arrow">→</span><span class="tv-pill hl">Drag Translate</span><span class="tv-arrow">→</span><span class="tv-pill on">AI Summary</span></div>`
-      },
-      vi: {
-        title: 'Bắt đầu cuộc họp',
-        desc: 'Vào phòng họp với phụ đề dịch trực tiếp, dịch bôi đen & ảnh, sổ từ vựng và tóm tắt AI.',
-        visual: `<div class="tv-row"><span class="tv-pill">Phụ đề</span><span class="tv-arrow">→</span><span class="tv-pill hl">Dịch bôi đen</span><span class="tv-arrow">→</span><span class="tv-pill on">Tóm tắt AI</span></div>`
-      }
-    },
+    { selector: '#language', prefer: 'bottom', type: 'info', ko: { title: '사용 언어 변경', desc: '화면 안내, 실시간 자막 번역, 단어장에 적용할 언어를 여기서 언제든 변경할 수 있습니다.' }, en: { title: 'Change Language', desc: 'Change the language used for the interface, live captions, and your vocabulary book anytime.' }, vi: { title: 'Đổi ngôn ngữ', desc: 'Thay đổi ngôn ngữ hiển thị, dịch phụ đề trực tiếp và sổ từ vựng bất cứ lúc nào.' } },
+    { selector: '#meetFields', prefer: 'right', type: 'info', ko: { title: '프로젝트·회의 이름 입력', desc: '프로젝트와 회의 이름을 입력하면 회의록과 단어장 파일 제목에 반영됩니다. 비워두면 기본 이름으로 시작해요.' }, en: { title: 'Project & Meeting Name', desc: 'Entered titles are saved into your minutes and vocabulary exports. Default names are used if left blank.' }, vi: { title: 'Nhập tên dự án & cuộc họp', desc: 'Tên đã nhập sẽ lưu vào biên bản và sổ từ vựng. Để trống sẽ dùng tên mặc định.' } },
+    { selector: '#begin', prefer: 'top', type: 'info', ko: { title: '회의 시작하기', desc: '입장하면 실시간 자막, 클릭·드래그 번역, 단어장, AI 요약 기능을 바로 사용할 수 있습니다.' }, en: { title: 'Start Meeting', desc: 'Enter the meeting with live translated captions, click & drag translation, vocabulary book, and AI summary.' }, vi: { title: 'Bắt đầu cuộc họp', desc: 'Vào phòng họp với phụ đề dịch trực tiếp, dịch nhấn/bôi đen, sổ từ vựng và tóm tắt AI.' } },
     TUT_HELP_STEP
   ],
   meeting: [
-    {
-      selector: '#flow',
-      prefer: 'bottom',
-      ko: {
-        title: '실시간 회의 흐름',
-        desc: '대화가 이어지면 지금 어떤 주제로 논의가 흐르고 있는지 AI가 예시처럼 한 줄로 정리해 줍니다.',
-        visual: `<div class="tv-row"><span class="tv-pill">주제 1</span><span class="tv-arrow">→</span><span class="tv-pill">주제 2</span><span class="tv-arrow">→</span><span class="tv-pill on">현재 논의</span></div>`
-      },
-      en: {
-        title: 'Live Meeting Flow',
-        desc: 'As the discussion moves along, AI summarizes the topic flow in a single line just like the example above.',
-        visual: `<div class="tv-row"><span class="tv-pill">Topic 1</span><span class="tv-arrow">→</span><span class="tv-pill">Topic 2</span><span class="tv-arrow">→</span><span class="tv-pill on">Current</span></div>`
-      },
-      vi: {
-        title: 'Diễn biến cuộc họp',
-        desc: 'Khi cuộc họp diễn ra, AI tóm tắt dòng chảy chủ đề thành một dòng như ví dụ ở trên.',
-        visual: `<div class="tv-row"><span class="tv-pill">Chủ đề 1</span><span class="tv-arrow">→</span><span class="tv-pill">Chủ đề 2</span><span class="tv-arrow">→</span><span class="tv-pill on">Hiện tại</span></div>`
-      }
-    },
-    {
-      selector: '#notes',
-      prefer: 'right',
-      ko: {
-        title: 'AI 실시간 요약',
-        desc: '회의 중 확정된 「결정 사항」과 아직 결론이 나지 않은 「논의 중」 안건을 자동으로 분류해 쌓아 줍니다.',
-        visual: `<div class="tv-row"><span class="tv-pill on">결정 사항</span><span class="tv-pill">논의 중</span><span style="color:var(--muted);font-size:11px">자동 분류 · 실시간 갱신</span></div>`
-      },
-      en: {
-        title: 'Real-time AI Summary',
-        desc: 'Confirmed decisions and ongoing open topics are automatically sorted into cards as you speak.',
-        visual: `<div class="tv-row"><span class="tv-pill on">Decisions</span><span class="tv-pill">Under discussion</span></div>`
-      },
-      vi: {
-        title: 'Tóm tắt AI thời gian thực',
-        desc: 'AI tự động tách các nội dung đã chốt (Quyết định) và nội dung đang bàn (Đang thảo luận).',
-        visual: `<div class="tv-row"><span class="tv-pill on">Quyết định</span><span class="tv-pill">Đang thảo luận</span></div>`
-      }
-    },
-    {
-      selector: '#openVocab',
-      prefer: 'right',
-      ko: {
-        title: '나만의 단어장',
-        desc: '단어 클릭·문장 드래그·이미지 번역·번역기 결과가 자동 저장됩니다. 회의 중에도 열어보고 종료 후 .txt 파일로 저장할 수 있어요.',
-        visual: `<div class="tv-card"><b>취합해 주세요</b><span>흩어진 자료를 한곳에 모아 정리해 달라는 뜻</span></div>`
-      },
-      en: {
-        title: 'Personal Vocabulary',
-        desc: 'Words, phrases, image crops, and translator results auto-save here. Review anytime or export as .txt after the meeting.',
-        visual: `<div class="tv-card"><b>취합해 주세요</b><span>Please gather the materials</span></div>`
-      },
-      vi: {
-        title: 'Sổ từ vựng cá nhân',
-        desc: 'Từ, câu, vùng ảnh và kết quả trình dịch tự động lưu tại đây. Xem lại bất cứ lúc nào hoặc tải tệp .txt.',
-        visual: `<div class="tv-card"><b>취합해 주세요</b><span>Hãy tập hợp tài liệu lại</span></div>`
-      }
-    },
-    {
-      selector: '#add',
-      prefer: 'right',
-      ko: {
-        title: '자료 추가 (버튼 · 드래그 앤 드롭)',
-        desc: '이 버튼을 누르거나 파일을 크롬 창 어디에든 끌어다 놓으면 바로 자료 탭으로 열립니다.',
-        visual: `<div class="tv-drop">파일을 화면에 드래그 앤 드롭<small>PDF · 이미지 · TXT · MD 지원</small></div>`
-      },
-      en: {
-        title: 'Add Materials (Button or Drag & Drop)',
-        desc: 'Click this button or drag and drop files anywhere onto the browser window to open them as tabs.',
-        visual: `<div class="tv-drop">Drag & drop files onto window<small>PDF · Images · TXT · MD</small></div>`
-      },
-      vi: {
-        title: 'Thêm tài liệu (Nút hoặc Kéo thả)',
-        desc: 'Nhấn nút này hoặc kéo thả tệp vào bất kỳ đâu trên cửa sổ trình duyệt để mở ngay.',
-        visual: `<div class="tv-drop">Kéo thả tệp vào màn hình<small>Hỗ trợ PDF · Ảnh · TXT · MD</small></div>`
-      }
-    },
-    {
-      selector: '#viewer',
-      prefer: 'bottom',
-      ko: {
-        title: '자료 문장 드래그 & 이미지 영역 번역',
-        desc: '예시처럼 모르는 문구를 드래그하면 바로 뜻·풀이가 뜨고, 이미지나 스캔 PDF는 사각형으로 영역을 지정해 번역할 수 있어요.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">문장 드래그 → 풀이</span><span class="tv-pill on">사각형 영역 → 이미지 번역</span></div>`
-      },
-      en: {
-        title: 'Drag Text & Image Area Translate',
-        desc: 'Drag across text for instant translation, or draw a box over images and scanned PDFs just like the example above.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">Drag text → Translate</span><span class="tv-pill on">Draw box → Image OCR</span></div>`
-      },
-      vi: {
-        title: 'Dịch bôi đen & Dịch vùng ảnh trên tài liệu',
-        desc: 'Bôi đen cụm từ để dịch ngay, hoặc kéo khung hình chữ nhật trên ảnh/PDF scan như ví dụ ở trên.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">Bôi đen chữ → Dịch</span><span class="tv-pill on">Kéo khung → Dịch ảnh</span></div>`
-      }
-    },
-    {
-      selector: '#caps',
-      prefer: 'left',
-      ko: {
-        title: '자동 문장 자막 & 클릭·드래그 번역',
-        desc: '긴 발화도 문장 단위로 자동 분리됩니다. 예시처럼 단어를 클릭하거나 문장을 드래그하면 풀이와 「질문 추천받기」 말풍선이 떠요.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">뜻 풀이 + 질문 추천</span></div>`
-      },
-      en: {
-        title: 'Auto-Split Captions & Drag Translate',
-        desc: 'Long speech splits cleanly by sentence. Click a word or drag a phrase to see its meaning and suggested follow-up questions.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">Meaning + Suggest Q</span></div>`
-      },
-      vi: {
-        title: 'Phụ đề tự tách câu & Dịch bôi đen',
-        desc: 'Lời nói dài tự tách theo câu. Nhấn từ hoặc bôi đen cụm từ như ví dụ để xem nghĩa và gợi ý câu hỏi.',
-        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">Nghĩa + Gợi ý câu hỏi</span></div>`
-      }
-    },
-    {
-      selector: '#trans',
-      prefer: 'top',
-      ko: {
-        title: '맥락 반영 번역기 & 음성 버튼',
-        desc: '예시처럼 입력하거나 마이크 버튼으로 말하면 현재 회의 맥락에 맞게 번역하고 발음 듣기·단어장 저장까지 한 번에 처리합니다.',
-        visual: `<div class="tv-row"><span class="tv-pill">🎙️ 말하기/입력</span><span class="tv-arrow">→</span><span class="tv-pill on">맥락 번역 · 🔊 듣기</span></div>`
-      },
-      en: {
-        title: 'Context-Aware Translator',
-        desc: 'Type or tap the mic to translate in meeting context with pronunciation guide, speaker playback, and auto-saving to vocabulary.',
-        visual: `<div class="tv-row"><span class="tv-pill">🎙️ Speak / Type</span><span class="tv-arrow">→</span><span class="tv-pill on">Context + 🔊 Listen</span></div>`
-      },
-      vi: {
-        title: 'Trình dịch theo ngữ cảnh',
-        desc: 'Nhập hoặc nhấn micro để dịch sát ngữ cảnh cuộc họp, kèm phiên âm, nghe phát âm và tự lưu vào sổ từ vựng.',
-        visual: `<div class="tv-row"><span class="tv-pill">🎙️ Nói / Nhập</span><span class="tv-arrow">→</span><span class="tv-pill on">Dịch + 🔊 Nghe</span></div>`
-      }
-    },
-    {
-      selector: '#controls',
-      prefer: 'bottom',
-      ko: {
-        title: '일시정지 & 회의 종료',
-        desc: '❚❚ 버튼으로 음성 인식을 잠시 멈추고, 「회의 종료」를 누르면 최종 요약·활동 리포트·단어장 확인과 통합 회의록 저장을 할 수 있습니다.',
-        visual: `<div class="tv-row"><span class="tv-pill">❚❚ 일시정지</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ 회의 종료 → 리포트</span></div>`
-      },
-      en: {
-        title: 'Pause & End Meeting',
-        desc: 'Pause live speech recognition with ❚❚, or click End Meeting to view the final summary, activity stats, vocabulary, and export full minutes.',
-        visual: `<div class="tv-row"><span class="tv-pill">❚❚ Pause</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ End → Report</span></div>`
-      },
-      vi: {
-        title: 'Tạm dừng & Kết thúc cuộc họp',
-        desc: 'Nhấn ❚❚ để tạm dừng nhận giọng nói, hoặc nhấn Kết thúc họp để xem báo cáo, sổ từ vựng và lưu biên bản đầy đủ.',
-        visual: `<div class="tv-row"><span class="tv-pill">❚❚ Tạm dừng</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ Kết thúc → Báo cáo</span></div>`
-      }
-    },
+    { selector: '#flow', prefer: 'bottom', type: 'info', ko: { title: '실시간 회의 흐름', desc: '대화가 진행되면 현재 회의가 어떤 주제로 흘러가고 있는지 AI가 한 줄로 정리해 보여줍니다.' }, en: { title: 'Live Meeting Flow', desc: 'As the discussion progresses, AI summarizes the current topic and flow in a single line here.' }, vi: { title: 'Diễn biến cuộc họp', desc: 'AI tự động tóm tắt chủ đề và dòng chảy hiện tại của cuộc họp thành một dòng tại đây.' } },
+    { selector: '#notes', prefer: 'right', type: 'info', ko: { title: 'AI 실시간 요약', desc: '회의 중 나온 「결정 사항」과 「논의 중」 안건을 자동으로 분류해 정리합니다.' }, en: { title: 'Real-time AI Summary', desc: 'Key decisions and ongoing discussion topics are automatically organized here.' }, vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận được AI tự động phân loại tại đây.' } },
+    { selector: '#caps', prefer: 'bottom', type: 'demo', action: 'word', ko: { title: '자막 단어 클릭해서 뜻 보기', desc: '모르는 단어를 클릭하면 이렇게 뜻 풀이와 「질문 추천받기」 말풍선이 뜨고 단어장에 자동 저장됩니다.' }, en: { title: 'Click a word for its meaning', desc: 'Click any unfamiliar word to see its meaning and suggested question—it auto-saves to your vocabulary.' }, vi: { title: 'Nhấn từ để xem nghĩa', desc: 'Nhấn vào từ chưa rõ để xem nghĩa và gợi ý câu hỏi, đồng thời tự động lưu vào sổ từ vựng.' } },
+    { selector: '#caps', prefer: 'bottom', type: 'demo', action: 'phrase', ko: { title: '문장 드래그해서 풀이·번역 보기', desc: '여러 단어나 문장 전체를 마우스로 드래그하면 맥락에 맞는 번역과 풀이를 바로 확인할 수 있습니다.' }, en: { title: 'Drag a sentence to translate', desc: 'Drag across multiple words or a whole sentence to get an instant contextual translation.' }, vi: { title: 'Bôi đen cả câu để dịch', desc: 'Kéo chuột bôi đen nhiều từ hoặc cả câu để xem ngay bản dịch theo ngữ cảnh.' } },
+    { selector: '#openVocab', prefer: 'right', type: 'demo', action: 'vocab', ko: { title: '나만의 단어장 모아 보기', desc: '회의 중 찾아본 단어·문장·이미지 번역이 이렇게 자동으로 쌓이며, 언제든 열어보고 .txt 파일로 저장할 수 있어요.' }, en: { title: 'Personal Vocabulary Book', desc: 'Words, phrases, and image crops you translate collect here automatically and can be exported as .txt anytime.' }, vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ, câu và vùng ảnh bạn đã dịch tự động lưu tại đây, có thể xem lại và xuất tệp .txt bất cứ lúc nào.' } },
+    { selector: '#add', prefer: 'right', type: 'info', ko: { title: '회의 자료 추가 & 이미지 영역 번역', desc: 'PDF, 이미지, TXT·MD 파일을 버튼이나 화면 드래그 앤 드롭으로 올릴 수 있어요. 문장 드래그나 이미지 위 네모 영역 지정으로 바로 번역해 보세요.' }, en: { title: 'Add Materials & Image Area Translate', desc: 'Add PDF, image, or TXT/MD files via button or drag-and-drop onto the window. Drag text or draw a box over images to translate.' }, vi: { title: 'Thêm tài liệu & Dịch vùng ảnh', desc: 'Tải PDF, ảnh hoặc TXT/MD bằng nút hoặc kéo thả vào màn hình. Bôi đen chữ hoặc kéo khung trên ảnh để dịch ngay.' } },
+    { selector: '#trans', prefer: 'top', type: 'info', ko: { title: '맥락 반영 번역기 & 음성 버튼', desc: '입력하거나 마이크로 말하면 현재 회의 맥락에 맞게 번역하고 단어장에 자동 저장합니다. 스피커 아이콘으로 발음도 들을 수 있어요.' }, en: { title: 'Context-Aware Translator', desc: 'Type or tap the mic to translate in meeting context—results auto-save to vocabulary. Tap the speaker icon to listen.' }, vi: { title: 'Trình dịch theo ngữ cảnh', desc: 'Nhập hoặc nhấn micro để dịch sát ngữ cảnh cuộc họp và tự lưu vào sổ từ vựng. Nhấn biểu tượng loa để nghe phát âm.' } },
+    { selector: '#ctrlBtns', prefer: 'bottom', type: 'info', ko: { title: '일시정지 & 회의 종료하기', desc: '❚❚ 버튼으로 음성 인식을 잠시 멈추고, 「회의 종료」를 누르면 최종 요약·활동 리포트·단어장을 확인하고 통합 회의록으로 저장할 수 있습니다.' }, en: { title: 'Pause & End Meeting', desc: 'Pause live speech recognition with ❚❚, or click End Meeting to view the final summary, vocabulary, and export full minutes.' }, vi: { title: 'Tạm dừng & Kết thúc họp', desc: 'Nhấn ❚❚ để tạm dừng nhận giọng nói, hoặc Kết thúc họp để xem tóm tắt, sổ từ vựng và lưu biên bản đầy đủ.' } },
     TUT_HELP_STEP
   ]
 };
 
-let tutActiveSteps = [];
-let tutIdx = 0;
+function clearDemoAnim(){
+  demoAnimTimers.forEach(clearTimeout);
+  demoAnimTimers = [];
+  const cursor = $('tutGhostCursor');
+  cursor.hidden = true;
+  cursor.classList.remove('tap');
+  cursor.style.transition = '';
+}
+function mountDemoCaptions(){
+  const capList = $('capList');
+  if (capList.querySelector('.tut-demo-block')) return;
+  [...capList.children].forEach(c => c.classList.add('tut-hide'));
+  const ui = TUT_UI[lang] || TUT_UI.ko;
+  const wrap = el('div', undefined, 'tut-demo-block');
+  wrap.append(el('div', ui.demoCaption, 'tut-demo-label'));
 
-function startTutorial(scene = state){
-  const list = TUT_SCENES[scene];
-  if (!list || state !== scene) return;
-  closeTip();
-  if (scene === 'meeting') mountTutorialDemo();
-  tutActiveSteps = list.filter(s => {
-    const target = document.querySelector(s.selector);
-    if (!target) return false;
+  const line1 = el('div', undefined, 'tut-demo-line'); line1.dataset.action = 'word';
+  const p1 = el('p', undefined, 'now'); p1.append(...wordNodes('금일까지 자료를 취합해 주세요.'));
+  p1.querySelectorAll('.w').forEach(w => w.classList.add('term'));
+  line1.append(p1);
+  if (lang !== 'ko') line1.append(el('p', lang === 'en' ? 'Please gather the materials by today.' : 'Hãy tập hợp tài liệu trong hôm nay.', 'now vi tut-demo-sub'));
+
+  const line2 = el('div', undefined, 'tut-demo-line'); line2.dataset.action = 'phrase';
+  const p2 = el('p', undefined, 'now'), phraseSpan = el('span', undefined, 'tut-target-phrase');
+  phraseSpan.append(...wordNodes('공유 폴더에 올려 주세요'));
+  phraseSpan.querySelectorAll('.w').forEach(w => w.classList.add('term'));
+  p2.append(phraseSpan, '.'); line2.append(p2);
+  if (lang !== 'ko') line2.append(el('p', lang === 'en' ? 'Please upload them to the shared folder.' : 'Hãy tải lên thư mục dùng chung.', 'now vi tut-demo-sub'));
+
+  wrap.append(line1, line2);
+  capList.prepend(wrap);
+  capList.scrollTop = 0;
+}
+function unmountDemoCaptions(){
+  const capList = $('capList');
+  capList.querySelectorAll('.tut-demo-block').forEach(n => n.remove());
+  capList.querySelectorAll('.tut-hide').forEach(c => c.classList.remove('tut-hide'));
+}
+function updateDemoEmphasis(action){
+  const block = $('capList').querySelector('.tut-demo-block'); if (!block) return;
+  const line1 = block.querySelector('[data-action="word"]'), line2 = block.querySelector('[data-action="phrase"]');
+  if (line1) line1.classList.toggle('dim', action !== 'word');
+  if (line2) line2.classList.toggle('dim', action !== 'phrase');
+}
+function injectDemoVocab(){
+  if (tut.demoVocabIds.length) return;
+  const before = new Set(vocab.map(v => v.id));
+  const w = getTutorialWordInfo('취합해');
+  saveVocabItem({ source: w.word, translated: lang === 'ko' ? w.koDef : (w.translated || w.langDef), detail: lang === 'ko' ? w.example : w.langDef, kind: 'word' });
+  saveVocabItem({ source: '공유 폴더에 올려 주세요', translated: getTutorialPhraseInfo().result, detail: '', kind: lang === 'ko' ? 'explain' : 'phrase' });
+  tut.demoVocabIds = vocab.filter(v => !before.has(v.id)).map(v => v.id);
+}
+function cleanupDemoVocab(){
+  if (!tut.demoVocabIds.length) return;
+  const ids = new Set(tut.demoVocabIds);
+  vocab = vocab.filter(v => !ids.has(v.id));
+  tut.demoVocabIds = [];
+  updateVocabBadge();
+}
+
+function playStepPreview(step){
+  clearDemoAnim();
+  if (!step || step.type !== 'demo') return;
+  const cursor = $('tutGhostCursor'), cap = $('capList').querySelector('.tut-demo-block');
+
+  if (step.action === 'word' && cap){
+    const target = cap.querySelector('[data-word="취합해"]'); if (!target) return;
     const r = target.getBoundingClientRect();
-    return r.width > 0 && r.height > 0;
-  });
-  if (!tutActiveSteps.length){
-    unmountTutorialDemo();
-    return;
+    cursor.style.transition = 'none';
+    cursor.hidden = false;
+    cursor.style.left = (r.left + r.width / 2 + 54) + 'px';
+    cursor.style.top = (r.top + r.height / 2 + 36) + 'px';
+    demoAnimTimers.push(
+      setTimeout(() => {
+        cursor.style.transition = '';
+        cursor.style.left = (r.left + r.width / 2) + 'px';
+        cursor.style.top = (r.top + r.height / 2) + 'px';
+      }, 120),
+      setTimeout(() => { cursor.classList.add('tap'); tip(target); }, 820),
+      setTimeout(() => cursor.classList.remove('tap'), 1080)
+    );
+  } else if (step.action === 'phrase' && cap){
+    const phrase = cap.querySelector('.tut-target-phrase'); if (!phrase) return;
+    const r = phrase.getBoundingClientRect();
+
+    const range = document.createRange();
+    range.selectNodeContents(phrase);
+    renderRangeHighlight($('capList'), range);
+    const hlItems = [...$('capList').querySelectorAll('.drag-hl')].map(node => ({
+      el: node,
+      r: node.getBoundingClientRect()
+    }));
+    if (!hlItems.length) return;
+
+    hlItems.forEach(({ el: node }) => {
+      node.style.transformOrigin = 'left center';
+      node.style.transform = 'scaleX(0)';
+      void node.offsetWidth;
+    });
+
+    const first = hlItems[0].r;
+    cursor.style.transition = 'none';
+    cursor.hidden = false;
+    cursor.style.left = (first.left - 24) + 'px';
+    cursor.style.top = (first.top + first.height / 2 + 24) + 'px';
+
+    let elapsed = 100;
+    demoAnimTimers.push(setTimeout(() => {
+      cursor.style.transition = 'left .38s ease, top .38s ease, transform .15s ease';
+      cursor.style.left = first.left + 'px';
+      cursor.style.top = (first.top + first.height / 2) + 'px';
+    }, elapsed));
+
+    elapsed += 420;
+    demoAnimTimers.push(setTimeout(() => {
+      cursor.classList.add('tap');
+    }, elapsed));
+
+    elapsed += 120;
+    hlItems.forEach((item, idx) => {
+      const dur = Math.min(850, Math.max(420, Math.round(item.r.width * 2.4)));
+      if (idx > 0){
+        demoAnimTimers.push(setTimeout(() => {
+          cursor.style.transition = 'left .16s ease, top .16s ease, transform .15s ease';
+          cursor.style.left = item.r.left + 'px';
+          cursor.style.top = (item.r.top + item.r.height / 2) + 'px';
+        }, elapsed));
+        elapsed += 180;
+      }
+      demoAnimTimers.push(setTimeout(() => {
+        cursor.style.transition = `left ${dur}ms linear, top .12s ease, transform .15s ease`;
+        cursor.style.left = item.r.right + 'px';
+        cursor.style.top = (item.r.top + item.r.height / 2) + 'px';
+        item.el.style.transition = `transform ${dur}ms linear`;
+        item.el.style.transform = 'scaleX(1)';
+      }, elapsed));
+      elapsed += dur + 40;
+    });
+
+    demoAnimTimers.push(setTimeout(() => {
+      cursor.classList.remove('tap');
+      tipPhrase('공유 폴더에 올려 주세요', '공유 폴더에 올려 주세요.', r, true);
+    }, elapsed + 60));
+  } else if (step.action === 'vocab'){
+    const btn = $('openVocab'), r = btn.getBoundingClientRect();
+    cursor.style.transition = 'none';
+    cursor.hidden = false;
+    cursor.style.left = (r.left + r.width / 2 + 44) + 'px';
+    cursor.style.top = (r.top + r.height / 2 + 28) + 'px';
+    demoAnimTimers.push(
+      setTimeout(() => {
+        cursor.style.transition = '';
+        cursor.style.left = (r.left + r.width / 2) + 'px';
+        cursor.style.top = (r.top + r.height / 2) + 'px';
+      }, 120),
+      setTimeout(() => {
+        cursor.classList.add('tap');
+        injectDemoVocab(); renderVocab();
+        $('vocabModal').hidden = false;
+        positionTutorialUI();
+      }, 820),
+      setTimeout(() => { cursor.classList.remove('tap'); cursor.hidden = true; }, 1120)
+    );
   }
-  tutIdx = 0;
-  $('tutLayer').hidden = false;
+}
+
+function goTutorialStep(nextIdx){
+  clearDemoAnim(); closeTip();
+  if (nextIdx < 0) return;
+  if (nextIdx >= tut.steps.length){ endTutorial(); return; }
+  tut.idx = nextIdx;
+  const s = tut.steps[tut.idx];
+  if (s.action !== 'vocab'){ $('vocabModal').hidden = true; cleanupDemoVocab(); }
+  if (s.action === 'word' || s.action === 'phrase') mountDemoCaptions();
+  else unmountDemoCaptions();
   renderTutorialStep();
 }
-
-function endTutorial(){
-  $('tutLayer').hidden = true;
-  if (tutDemoActive){
-    unmountTutorialDemo();
-  } else if (state === 'meeting'){
-    startListening();
-  }
+function startTutorial(scene = state){
+  const list = TUT_SCENES[scene]; if (!list || state !== scene) return;
+  const visible = list.filter(s => {
+    const node = document.querySelector(s.selector);
+    if (!node) return false;
+    const r = node.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+  if (!visible.length) return;
+  closeTip();
+  if (scene === 'meeting') stopListening();
+  tut.active = true; tut.scene = scene; tut.steps = visible; tut.idx = 0;
+  $('tutLayer').hidden = false;
+  goTutorialStep(0);
 }
-
+function endTutorial(){
+  clearDemoAnim(); closeTip(); unmountDemoCaptions(); cleanupDemoVocab();
+  $('vocabModal').hidden = true; $('tutLayer').hidden = true; $('tutSpot').hidden = false;
+  const wasMeeting = tut.scene === 'meeting';
+  tut.active = false; tut.scene = null; tut.steps = [];
+  if (wasMeeting && state === 'meeting' && !paused) startListening();
+}
 function renderTutorialStep(){
-  const step = tutActiveSteps[tutIdx];
-  if (!step) return;
-  const target = document.querySelector(step.selector);
-  if (!target) return;
-
-  const ui = TUT_UI[lang] || TUT_UI.ko;
-  const copy = step[lang] || step.ko;
-
-  $('tutBadge').textContent = `${tutIdx + 1} / ${tutActiveSteps.length}`;
+  const s = currentTutStep(); if (!s) return;
+  const ui = TUT_UI[lang] || TUT_UI.ko, copy = s[lang] || s.ko;
+  const badge = $('tutBadge');
+  badge.textContent = `${tut.idx + 1} / ${tut.steps.length}`;
+  badge.classList.remove('demo');
   $('tutSkip').textContent = ui.skip;
   $('tutTitle').textContent = copy.title;
-  if (copy.visual){
-    $('tutVisual').innerHTML = copy.visual;
-    $('tutVisual').hidden = false;
-  } else {
-    $('tutVisual').innerHTML = '';
-    $('tutVisual').hidden = true;
-  }
   $('tutDesc').textContent = copy.desc;
   $('tutPrev').textContent = ui.prev;
-  $('tutPrev').hidden = tutIdx === 0;
-  $('tutNext').textContent = tutIdx === tutActiveSteps.length - 1 ? ui.done : ui.next;
-
-  const pad = 6;
-  const r = target.getBoundingClientRect();
-  const spot = $('tutSpot');
-  spot.style.top = (r.top - pad) + 'px';
-  spot.style.left = (r.left - pad) + 'px';
-  spot.style.width = (r.width + pad * 2) + 'px';
-  spot.style.height = (r.height + pad * 2) + 'px';
-
-  const tipBox = $('tutTip');
-  const arrow = $('tutArrow');
-  const tw = tipBox.offsetWidth;
-  const th = tipBox.offsetHeight;
-  const gap = 16;
-  const margin = 14;
-
-  const fits = {
-    bottom: innerHeight - (r.bottom + pad) >= th + gap + margin,
-    top: (r.top - pad) >= th + gap + margin,
-    right: innerWidth - (r.right + pad) >= tw + gap + margin,
-    left: (r.left - pad) >= tw + gap + margin
-  };
-
-  const order = [step.prefer, 'bottom', 'top', 'right', 'left'];
-  const pos = order.find(p => fits[p]) || 'bottom';
-
-  tipBox.classList.remove('pos-bottom', 'pos-top', 'pos-right', 'pos-left');
-  tipBox.classList.add('pos-' + pos);
-
-  const cx = r.left + r.width / 2;
-  const cy = r.top + r.height / 2;
+  $('tutPrev').hidden = tut.idx === 0;
+  $('tutNext').textContent = tut.idx === tut.steps.length - 1 ? ui.done : ui.next;
+  if (s.action === 'word' || s.action === 'phrase') updateDemoEmphasis(s.action);
+  positionTutorialUI();
+  playStepPreview(s);
+}
+function positionTutorialUI(){
+  const s = currentTutStep(); if (!s) return;
+  const spot = $('tutSpot'), tipBox = $('tutTip'), arrow = $('tutArrow'), tw = tipBox.offsetWidth, th = tipBox.offsetHeight, margin = 16;
+  if (s.action === 'vocab' && !$('vocabModal').hidden){
+    spot.hidden = true;
+    const mr = $('vocabModal').firstElementChild.getBoundingClientRect(), gap = 14;
+    tipBox.classList.remove('pos-bottom', 'pos-top', 'pos-right', 'pos-left', 'pos-float');
+    arrow.style.left = ''; arrow.style.top = '';
+    if (innerWidth - mr.right >= tw + gap + margin){
+      tipBox.classList.add('pos-right');
+      const left = mr.right + gap, top = Math.max(margin, Math.min(mr.top + (mr.height - th) / 2, innerHeight - th - margin));
+      tipBox.style.left = left + 'px'; tipBox.style.top = top + 'px';
+      arrow.style.top = Math.max(18, Math.min(mr.top + mr.height / 2 - top - 6, th - 30)) + 'px';
+    } else if (mr.top >= th + gap + margin){
+      tipBox.classList.add('pos-top');
+      const left = Math.max(margin, Math.min((innerWidth - tw) / 2, innerWidth - tw - margin));
+      tipBox.style.left = left + 'px'; tipBox.style.top = (mr.top - th - gap) + 'px';
+      arrow.style.left = Math.max(18, Math.min(innerWidth / 2 - left - 6, tw - 30)) + 'px';
+    } else {
+      tipBox.classList.add('pos-float');
+      tipBox.style.left = Math.max(margin, (innerWidth - tw) / 2) + 'px';
+      tipBox.style.top = '18px';
+    }
+    return;
+  }
+  spot.hidden = false;
+  const target = document.querySelector(s.selector); if (!target) return;
+  const r = target.getBoundingClientRect(), pad = 6;
+  spot.style.cssText = `top:${r.top - pad}px;left:${r.left - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+  const gap = 16, fits = { bottom: innerHeight - (r.bottom + pad) >= th + gap + margin, top: (r.top - pad) >= th + gap + margin, right: innerWidth - (r.right + pad) >= tw + gap + margin, left: (r.left - pad) >= tw + gap + margin };
+  const pos = [s.prefer, 'bottom', 'top', 'right', 'left'].find(p => fits[p]) || 'bottom';
+  tipBox.className = 'pos-' + pos; arrow.style.left = ''; arrow.style.top = '';
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   let left, top;
-
-  arrow.style.left = '';
-  arrow.style.top = '';
-
   if (pos === 'bottom' || pos === 'top'){
     left = Math.max(margin, Math.min(cx - tw / 2, innerWidth - tw - margin));
-    top = pos === 'bottom'
-      ? Math.min(r.bottom + pad + gap, innerHeight - th - margin)
-      : Math.max(margin, r.top - pad - gap - th);
+    top = pos === 'bottom' ? Math.min(r.bottom + pad + gap, innerHeight - th - margin) : Math.max(margin, r.top - pad - gap - th);
     arrow.style.left = Math.max(18, Math.min(cx - left - 6, tw - 30)) + 'px';
   } else {
     top = Math.max(margin, Math.min(cy - th / 2, innerHeight - th - margin));
-    left = pos === 'right'
-      ? Math.min(r.right + pad + gap, innerWidth - tw - margin)
-      : Math.max(margin, r.left - pad - gap - tw);
+    left = pos === 'right' ? Math.min(r.right + pad + gap, innerWidth - tw - margin) : Math.max(margin, r.left - pad - gap - tw);
     arrow.style.top = Math.max(18, Math.min(cy - top - 6, th - 30)) + 'px';
   }
-
-  tipBox.style.left = left + 'px';
-  tipBox.style.top = top + 'px';
+  tipBox.style.left = left + 'px'; tipBox.style.top = top + 'px';
 }
 
-$('tutPrev').onclick = () => { if (tutIdx > 0){ tutIdx--; renderTutorialStep(); } };
-$('tutNext').onclick = () => {
-  if (tutIdx < tutActiveSteps.length - 1){ tutIdx++; renderTutorialStep(); }
-  else endTutorial();
-};
-$('tutBlock').onclick = e => {
-  e.stopPropagation();
-  $('tutNext').click();
-};
+$('tutPrev').onclick = () => goTutorialStep(tut.idx - 1);
+$('tutNext').onclick = () => goTutorialStep(tut.idx + 1);
+$('tutBlock').onclick = e => { e.stopPropagation(); goTutorialStep(tut.idx + 1); };
 $('tutSkip').onclick = endTutorial;
 $('helpTut').onclick = () => startTutorial(state);
 addEventListener('keydown', e => {
   if (!$('modelModal').hidden) return;
-  if (!$('vocabModal').hidden && e.key === 'Escape'){ $('vocabModal').hidden = true; return; }
-  if (!$('minutes').hidden && e.key === 'Escape'){ $('minutes').hidden = true; return; }
-  if ($('tutLayer').hidden) return;
-  if (e.key === 'Escape') endTutorial();
-  else if (e.key === 'ArrowRight' || e.key === 'Enter') $('tutNext').click();
-  else if (e.key === 'ArrowLeft' && tutIdx > 0) $('tutPrev').click();
+  if (tut.active){
+    if (e.key === 'Escape') endTutorial();
+    else if (e.key === 'ArrowRight' || e.key === 'Enter') goTutorialStep(tut.idx + 1);
+    else if (e.key === 'ArrowLeft') goTutorialStep(tut.idx - 1);
+    return;
+  }
+  if (e.key === 'Escape'){
+    if (!$('vocabModal').hidden) closeVocabModal();
+    else if (!$('minutes').hidden) $('minutes').hidden = true;
+  }
 });
 
-/* ---------- 회의 진행 ---------- */
-function tick(){
-  if (paused || tutDemoActive) return;
-  seconds++;
-  $('time').textContent = clock();
-}
-$('language').onchange = e => {
-  setLang(e.target.value);
-  prepareTranslator(e.target.value);
-};
+/* 회의 진행 */
+function tick(){ if (!paused && !tut.active){ seconds++; $('time').textContent = clock(); } }
+$('language').onchange = e => { setLang(e.target.value); prepareTranslator(e.target.value); };
 
-let enteringMeeting = false;
-let modelSkipResolve = null;
-
+let enteringMeeting = false, modelSkipResolve = null;
 $('skipModel').onclick = () => {
   $('modelModal').hidden = true;
-  if (modelSkipResolve){
-    const fn = modelSkipResolve;
-    modelSkipResolve = null;
-    fn('skip');
-  }
+  if (modelSkipResolve){ const fn = modelSkipResolve; modelSkipResolve = null; fn('skip'); }
 };
 
 function enterMeeting(){
@@ -3049,77 +1940,53 @@ function enterMeeting(){
   const d = new Date();
   $('date').textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}`;
   seconds = 0; paused = false; log = []; vocab = []; asked = 0; added = 0; aiSummary = { flow: '', decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
-  updateVocabBadge();
-  show('meeting');
+  updateVocabBadge(); show('meeting');
   $('capList').innerHTML = `<div style="color:#999">${t('지난 발화')}</div><div id="interim"></div>`;
   $('flow').textContent = t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다');
   $('time').textContent = '00:00';
   renderLog(); renderSummary();
-  viFirst = lang !== 'ko'; setLabels(); $('src').value = '';
-  setMicUI(false);
-  renderDocs(); translate();
-  clearInterval(timer);
-  timer = setInterval(tick, 1000);
+  viFirst = lang !== 'ko'; setLabels(); $('src').value = ''; setMicUI(false); renderDocs(); translate();
+  clearInterval(timer); timer = setInterval(tick, 1000);
   setTimeout(() => startTutorial('meeting'), 260);
 }
 
 $('begin').onclick = async () => {
   if (enteringMeeting) return;
-  enteringMeeting = true;
-  endTutorial();
-  const selectedLang = $('language').value;
-  setLang(selectedLang);
-
+  enteringMeeting = true; endTutorial();
+  const selectedLang = $('language').value; setLang(selectedLang);
   if (selectedLang !== 'ko' && 'Translator' in self){
     const req = prepareTranslator(selectedLang);
     if (trState.status === 'downloading'){
-      const quick = await Promise.race([
-        req.then(() => 'done'),
-        new Promise(r => setTimeout(() => r('wait'), 180))
-      ]);
+      const quick = await Promise.race([req.then(() => 'done'), new Promise(r => setTimeout(() => r('wait'), 180))]);
       if (quick === 'wait' && trState.status === 'downloading'){
-        updateModelModal();
-        $('modelModal').hidden = false;
-        const skipPromise = new Promise(r => { modelSkipResolve = r; });
-        const outcome = await Promise.race([
-          req.then(() => 'done'),
-          skipPromise
-        ]);
+        updateModelModal(); $('modelModal').hidden = false;
+        const outcome = await Promise.race([req.then(() => 'done'), new Promise(r => { modelSkipResolve = r; })]);
         modelSkipResolve = null;
-        if (outcome === 'done' && !$('modelModal').hidden){
-          updateModelModal();
-          await new Promise(r => setTimeout(r, 260));
-        }
+        if (outcome === 'done' && !$('modelModal').hidden){ updateModelModal(); await new Promise(r => setTimeout(r, 260)); }
         $('modelModal').hidden = true;
       }
     }
   }
-
   enteringMeeting = false;
   enterMeeting();
 };
 
 $('pause').onclick = () => {
+  if (tut.active) return;
   paused = !paused;
   $('pause').textContent = paused ? '▷' : '❚❚';
-  $('pause').setAttribute('aria-label', paused ? '다시 시작' : '일시정지');
+  $('pause').setAttribute('aria-label', paused ? t('다시 시작') : t('일시정지'));
   $('rec').classList.toggle('on', !paused);
   if (paused){ stopListening(); status('일시정지'); }
   else { micBlocked = false; startListening(); }
 };
-$('stop').onclick = () => { closeTip(); endTutorial(); $('dim').hidden = false; };
+$('stop').onclick = () => { if (tut.active) return; closeTip(); endTutorial(); $('dim').hidden = false; };
 $('cancel').onclick = () => $('dim').hidden = true;
 $('finish').onclick = () => {
-  clearInterval(timer);
-  stopListening();
-  endTutorial();
+  clearInterval(timer); stopListening(); endTutorial();
   if (recog) recog.stop();
   speechSynthesis.cancel();
-  $('dim').hidden = true;
-  $('vocabModal').hidden = true;
-  $('minutes').hidden = true;
-  $('dropOverlay').hidden = true;
-  $('modelModal').hidden = true;
+  $('dim').hidden = true; $('vocabModal').hidden = true; $('minutes').hidden = true; $('dropOverlay').hidden = true; $('modelModal').hidden = true;
   renderSummary();
   $('nWords').textContent = vocab.length + t('개');
   $('nAsk').textContent = asked + t('회');
