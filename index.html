@@ -168,6 +168,26 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #tip .tip-q{margin-top:10px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #d5dce8;font-size:12px;line-height:1.55}
 #tip .tip-q hr{border:0;border-top:1px solid var(--border);margin:6px 0}
 
+/* 튜토리얼 전용 실제 화면 예시 스타일 */
+.demo-doc{padding:14px 0 16px;pointer-events:none;user-select:none}
+.demo-doc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.demo-doc-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:#2d47b8;font-size:11px;font-weight:700}
+.demo-doc-title{font-size:16px;font-weight:700;color:#1e2433;margin:0 0 8px}
+.demo-doc-p{font-size:13.5px;line-height:1.75;color:#2c354c;margin:0 0 12px}
+.demo-hl{background:rgba(255,232,120,.85);border-radius:4px;padding:1px 4px;font-weight:700;color:#1e2433}
+.demo-img-card{position:relative;border:1px solid var(--border);border-radius:10px;background:linear-gradient(135deg,#f8faff,#eef3fc);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-chart{display:flex;align-items:flex-end;gap:7px;height:68px;padding:6px 10px;background:#fff;border:1px solid var(--border);border-radius:8px;flex:none}
+.demo-chart i{display:block;width:14px;border-radius:4px 4px 0 0;background:#b9c8fb;font-style:normal}
+.demo-chart i:nth-child(2){background:#7e96f7}
+.demo-chart i:nth-child(3){background:#4f6bed}
+.demo-img-copy{flex:1;font-size:12px;line-height:1.5;color:#333d54}
+.demo-img-copy b{display:block;font-size:13px;color:#1e2433;margin-bottom:2px}
+.demo-crop{position:absolute;right:10px;top:8px;bottom:8px;left:108px;border:2px dashed var(--primary);background:rgba(79,107,237,.12);border-radius:8px}
+.demo-crop-tag{position:absolute;right:6px;bottom:5px;background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(79,107,237,.3)}
+.demo-tip-inline{margin-top:8px;background:#eef2fb;border:1px solid #bcc8e8;border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.5;color:#232b42;box-shadow:0 4px 14px rgba(30,41,82,.1);pointer-events:none}
+.demo-tip-inline b{display:block;font-size:13.5px;color:#1b2540;margin-bottom:3px}
+.demo-tip-inline .demo-qbtn{margin-top:7px;text-align:center;padding:5px 8px;border-radius:7px;background:#fff;border:1px solid #c5d4ff;color:#2d47b8;font-size:11.5px;font-weight:700}
+
 /* 번역 영역 */
 #trans{left:282px;top:534px;width:1002px;height:184px}
 .lang{position:absolute;top:16px;min-width:90px;padding:0 14px;height:30px;border:1px solid var(--border);border-radius:999px;background:var(--chip);color:#2c354c;font-size:12px;font-weight:700;text-align:center;line-height:28px}
@@ -254,6 +274,65 @@ body.dragging .term:hover,body.dragging .w:hover{background:transparent;box-shad
 #finish{background:var(--primary);border-color:var(--primary);color:#fff}
 #finish:hover{background:var(--primary-hover)}
 #cancel{background:#f3f5fa;border-color:var(--border-strong);color:#333d54}
+
+/* 번역 모델 다운로드 대기 모달 */
+#modelModal{
+  position:fixed;
+  inset:0;
+  z-index:92000;
+  background:rgba(15,23,42,.58);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#modelCard{
+  width:420px;
+  max-width:100%;
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(15,23,42,.26);
+  padding:30px 28px 26px;
+  text-align:center;
+}
+.model-spinner{
+  width:48px;
+  height:48px;
+  margin:0 auto 14px;
+  border-radius:14px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.model-spinner svg{width:24px;height:24px;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#modelTitle{margin:0 0 6px;font-size:18px;font-weight:700;color:#1e2433}
+#modelDesc{margin:0 0 18px;font-size:13px;line-height:1.55;color:var(--muted)}
+.model-meta{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:#333d54;margin-bottom:8px}
+#modelPct{color:var(--primary);font-weight:700}
+.model-track{width:100%;height:10px;border-radius:999px;background:#e8edf7;overflow:hidden;margin-bottom:18px}
+#modelBar{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,#4f6bed,#7b6cf6);transition:width .25s ease}
+#modelBar.indeterminate{width:38%;animation:slideBar 1.3s ease-in-out infinite}
+@keyframes slideBar{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(280%)}
+}
+#skipModel{
+  width:100%;
+  height:42px;
+  border-radius:11px;
+  background:#f3f5fa;
+  border:1px solid var(--border-strong);
+  color:#2c354c;
+  font-size:14px;
+  font-weight:600;
+}
+#skipModel:hover{background:var(--primary-soft);border-color:#c5d4ff;color:#2d47b8}
+#modelNote{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
 
 /* 단어장 모달 (회의 중 & 종료 화면 공통) */
 #vocabModal{position:fixed;inset:0;background:rgba(20,27,45,.45);backdrop-filter:blur(2px);z-index:35;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -364,7 +443,7 @@ dt{font-weight:600;color:#333d54}
 #tutTip{
   position:fixed;
   z-index:3;
-  width:316px;
+  width:348px;
   max-width:calc(100vw - 32px);
   background:#ffffff;
   border:1px solid var(--border);
@@ -388,8 +467,29 @@ dt{font-weight:600;color:#333d54}
 #tutBadge{font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:999px}
 #tutSkip{border:0;background:none;font-size:12px;color:var(--muted);padding:2px 4px}
 #tutSkip:hover{color:var(--text);text-decoration:underline}
-#tutTitle{margin:0 0 6px;font-size:16px;font-weight:700;color:#1e2433}
-#tutDesc{margin:0 0 16px;font-size:13.5px;line-height:1.58;color:#4a556e}
+#tutTitle{margin:0 0 8px;font-size:16px;font-weight:700;color:#1e2433}
+#tutVisual{
+  margin:0 0 12px;
+  padding:10px 12px;
+  border-radius:11px;
+  background:#f5f8ff;
+  border:1px solid #d9e3fa;
+  font-size:12px;
+  line-height:1.45;
+  color:#2c354c;
+}
+.tv-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tv-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #cfd9f2;font-size:11px;font-weight:700;color:#334166}
+.tv-pill.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tv-pill.hl{background:rgba(255,232,120,.85);border-color:#ebd260;color:#1e2433}
+.tv-card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px 10px}
+.tv-card + .tv-card{margin-top:6px}
+.tv-card b{display:block;font-size:12.5px;color:#1e2433}
+.tv-card span{display:block;font-size:11.5px;color:var(--primary);font-weight:600;margin-top:2px}
+.tv-drop{border:1.5px dashed var(--primary);border-radius:9px;background:#fff;padding:8px 10px;text-align:center;color:#2d47b8;font-weight:700;font-size:11.5px}
+.tv-drop small{display:block;color:var(--muted);font-weight:500;margin-top:2px;font-size:10.5px}
+.tv-arrow{color:var(--primary);font-weight:700}
+#tutDesc{margin:0 0 15px;font-size:13px;line-height:1.58;color:#4a556e}
 .tut-actions{display:flex;justify-content:flex-end;gap:8px}
 #tutPrev{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;background:#f3f5fa;border:1px solid var(--border);color:#4a556e}
 #tutPrev:hover{background:#e8edf6}
@@ -408,8 +508,8 @@ button:not(:disabled):active{transform:scale(.97)}
 .field{transition:border-color .18s,box-shadow .18s}
 .term,.w{transition:background-color .2s}.term:hover,.w:hover{background:#e9eefc;box-shadow:0 0 0 2px #e9eefc}
 .pdf .w:hover{background:rgba(79,107,237,.18);box-shadow:none}
-#setup,#meeting,#end,#dim,#minutes,#vocabModal,#dropOverlay,#tutLayer,#langModal{animation:fade .25s ease}
-.card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#dropCard,#langCard{animation:rise .3s ease}
+#setup,#meeting,#end,#dim,#minutes,#vocabModal,#dropOverlay,#tutLayer,#langModal,#modelModal{animation:fade .25s ease}
+.card,#endCard,#dim>div,#minutes>div,#vocabModal>div,#dropCard,#langCard,#modelCard{animation:rise .3s ease}
 #tip,.block{animation:rise .25s ease}
 .tab{animation:fade .25s}
 #rec.on{animation:pulse 1.4s infinite}
@@ -567,6 +667,24 @@ button:not(:disabled):active{transform:scale(.97)}
   </div>
 </div>
 
+<!-- 번역 모델 다운로드 대기 모달 -->
+<div id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelTitle" hidden>
+  <div id="modelCard">
+    <div class="model-spinner" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+    </div>
+    <h3 id="modelTitle">번역 모델을 준비하고 있어요</h3>
+    <p id="modelDesc"></p>
+    <div class="model-meta">
+      <span id="modelStatus"></span>
+      <span id="modelPct"></span>
+    </div>
+    <div class="model-track"><div id="modelBar" class="indeterminate"></div></div>
+    <button type="button" id="skipModel">건너뛰고 바로 시작</button>
+    <p id="modelNote"></p>
+  </div>
+</div>
+
 <!-- 단어장 모달 (회의 중 & 회의 종료 화면 공통) -->
 <div id="vocabModal" hidden><div>
   <div class="vocab-head">
@@ -612,6 +730,7 @@ button:not(:disabled):active{transform:scale(.97)}
       <button id="tutSkip" type="button">건너뛰기</button>
     </div>
     <h4 id="tutTitle"></h4>
+    <div id="tutVisual" hidden></div>
     <p id="tutDesc"></p>
     <div class="tut-actions">
       <button id="tutPrev" type="button">이전</button>
@@ -733,7 +852,7 @@ const UI = {
 };
 const t = ko => lang !== 'ko' && UI[ko] ? UI[ko][lang === 'en' ? 0 : 1] : ko;
 const originals = new WeakMap();
-const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, script, style';
+const SKIP = '.block, .keep, .vocab-src, .vocab-tr, .vocab-def, .tut-demo-root, #doc pre, .pdf, #language, #title, #tutLayer, #langModal, #modelModal, script, style';
 function localize(node){
   if (node.nodeType === 3){
     if (node.parentElement?.closest(SKIP)) return;
@@ -745,7 +864,7 @@ function localize(node){
     originals.set(node, { ko, shown });
     if (node.data !== shown) node.data = shown;
   } else if (node.nodeType === 1){
-    if (node.matches?.('#tutLayer, #langModal')) return;
+    if (node.matches?.('#tutLayer, #langModal, #modelModal, .tut-demo-root')) return;
     for (const name of ['placeholder', 'aria-label', 'title']){
       if (!node.hasAttribute(name)) continue;
       const store = 'ko-' + name, ko = node.getAttribute('data-' + store) || node.getAttribute(name);
@@ -759,6 +878,7 @@ function setLang(value){
   document.documentElement.lang = value;
   document.title = t('contacter - 회의');
   localize(document.body);
+  if (!$('modelModal').hidden) updateModelModal();
   if (!$('tutLayer').hidden) renderTutorialStep();
   if (!$('vocabModal').hidden) renderVocab();
 }
@@ -836,6 +956,149 @@ function el(tag, text, cls){
   if (text !== undefined) e.textContent = text;
   if (cls) e.className = cls;
   return e;
+}
+
+/* ---------- Chrome 내장 번역 모델 선다운로드 & 대기 모달 ---------- */
+const MODEL_COPY = {
+  ko: {
+    title: '번역 모델을 준비하고 있어요',
+    desc: '첫 실행 시 브라우저 번역 모델을 내려받아 실시간 자막을 더 빠르고 안정적으로 번역합니다.',
+    checking: '모델 상태 확인 중...',
+    downloading: '번역 모델 다운로드 중...',
+    ready: '준비 완료!',
+    skip: '건너뛰고 바로 시작',
+    note: '건너뛰어도 AI 번역으로 바로 시작되며, 다운로드가 끝나면 자동 전환됩니다.'
+  },
+  en: {
+    title: 'Preparing translation model',
+    desc: 'Downloading the browser translation model on first run for faster, smoother live captions.',
+    checking: 'Checking model...',
+    downloading: 'Downloading translation model...',
+    ready: 'Ready!',
+    skip: 'Skip and start now',
+    note: 'If you skip, AI translation starts immediately and switches automatically once ready.'
+  },
+  vi: {
+    title: 'Đang chuẩn bị mô hình dịch',
+    desc: 'Tải mô hình dịch của trình duyệt trong lần đầu để phụ đề trực tiếp nhanh và ổn định hơn.',
+    checking: 'Đang kiểm tra mô hình...',
+    downloading: 'Đang tải mô hình dịch...',
+    ready: 'Đã sẵn sàng!',
+    skip: 'Bỏ qua và bắt đầu ngay',
+    note: 'Nếu bỏ qua, hệ thống vẫn dịch ngay bằng AI và tự chuyển khi tải xong.'
+  }
+};
+
+const trState = {
+  lang: null,
+  status: 'idle', // idle | downloading | ready | unavailable | error
+  progress: 0,
+  hasProgress: false,
+  instance: null,
+  promise: null
+};
+
+function updateModelModal(){
+  const c = MODEL_COPY[lang] || MODEL_COPY.ko;
+  $('modelTitle').textContent = c.title;
+  $('modelDesc').textContent = c.desc;
+  $('skipModel').textContent = c.skip;
+  $('modelNote').textContent = c.note;
+
+  const bar = $('modelBar');
+  if (trState.status === 'ready'){
+    $('modelStatus').textContent = c.ready;
+    $('modelPct').textContent = '100%';
+    bar.classList.remove('indeterminate');
+    bar.style.width = '100%';
+  } else if (trState.hasProgress){
+    $('modelStatus').textContent = c.downloading;
+    $('modelPct').textContent = trState.progress + '%';
+    bar.classList.remove('indeterminate');
+    bar.style.width = Math.max(6, trState.progress) + '%';
+  } else {
+    $('modelStatus').textContent = c.checking;
+    $('modelPct').textContent = '';
+    bar.classList.add('indeterminate');
+    bar.style.width = '';
+  }
+}
+
+function prepareTranslator(targetLang){
+  if (!targetLang || targetLang === 'ko'){
+    trState.lang = 'ko';
+    trState.status = 'idle';
+    trState.progress = 0;
+    trState.hasProgress = false;
+    trState.instance = null;
+    trState.promise = Promise.resolve(null);
+    return trState.promise;
+  }
+
+  if (trState.lang === targetLang && (trState.status === 'ready' || trState.status === 'downloading') && trState.promise){
+    return trState.promise;
+  }
+
+  if (!('Translator' in self)){
+    trState.lang = targetLang;
+    trState.status = 'unavailable';
+    trState.instance = null;
+    trState.promise = Promise.resolve(null);
+    return trState.promise;
+  }
+
+  trState.lang = targetLang;
+  trState.status = 'downloading';
+  trState.progress = 0;
+  trState.hasProgress = false;
+  trState.instance = null;
+
+  const p = (async () => {
+    try {
+      if (typeof Translator.availability === 'function'){
+        const avail = await Translator.availability({ sourceLanguage: 'ko', targetLanguage: targetLang });
+        if (avail === 'unavailable'){
+          if (trState.lang === targetLang) trState.status = 'unavailable';
+          if (!$('modelModal').hidden) updateModelModal();
+          return null;
+        }
+      }
+      const inst = await Translator.create({
+        sourceLanguage: 'ko',
+        targetLanguage: targetLang,
+        monitor(m){
+          m.addEventListener('downloadprogress', e => {
+            if (trState.lang !== targetLang) return;
+            const ratio = (e.total && e.total > 0)
+              ? (e.loaded / e.total)
+              : (typeof e.loaded === 'number' && e.loaded <= 1 ? e.loaded : 0);
+            trState.hasProgress = true;
+            trState.progress = Math.max(trState.progress, Math.min(100, Math.round(ratio * 100)));
+            if (!$('modelModal').hidden) updateModelModal();
+          });
+        }
+      });
+      if (trState.lang === targetLang){
+        trState.instance = inst;
+        trState.status = 'ready';
+        trState.progress = 100;
+        trState.hasProgress = true;
+        if (!$('modelModal').hidden) updateModelModal();
+      }
+      return inst;
+    } catch (err) {
+      console.warn('Chrome Translator 준비 실패 (Gemini 폴백 사용):', err);
+      if (trState.lang === targetLang){
+        trState.status = 'error';
+        trState.instance = null;
+        if (!$('modelModal').hidden) updateModelModal();
+      }
+      return null;
+    }
+  })();
+
+  trState.promise = p;
+  return p;
 }
 
 /* ---------- 단어장 (회의 중 & 회의 종료 후 확인/저장) ---------- */
@@ -1076,7 +1339,7 @@ window.addEventListener('dragenter', e => {
   if (!hasDraggedFiles(e)) return;
   e.preventDefault();
   dragDepth++;
-  if (state === 'meeting' && $('langModal').hidden && $('tutLayer').hidden){
+  if (state === 'meeting' && $('langModal').hidden && $('modelModal').hidden && $('tutLayer').hidden){
     $('dropOverlay').hidden = false;
   }
 });
@@ -1098,13 +1361,13 @@ window.addEventListener('drop', async e => {
   e.preventDefault();
   dragDepth = 0;
   $('dropOverlay').hidden = true;
-  if (state !== 'meeting' || !$('langModal').hidden || !$('tutLayer').hidden) return;
+  if (state !== 'meeting' || !$('langModal').hidden || !$('modelModal').hidden || !$('tutLayer').hidden) return;
   if (e.dataTransfer?.files?.length){
     await handleFiles(e.dataTransfer.files);
   }
 });
 
-/* ---------- 단어 정보 캐싱 & 프리패치 ---------- */
+/* ---------- 단어 정보 캐싱 ---------- */
 window._wordCache = window._wordCache || new Map();
 window._wordPending = window._wordPending || new Map();
 
@@ -1130,14 +1393,9 @@ function fetchWordInfo(word, context){
 
 /* ---------- 3. 자막 & 자료 단어 클릭 + 드래그 번역/풀이 + 이미지 영역 번역 ---------- */
 const clock = () => String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
-let log = [], minutes = null, interim = '', micBlocked = false, translator = Promise.resolve(null);
+let log = [], minutes = null, interim = '', micBlocked = false;
 let justDragged = false;
 
-function makeTranslator(){
-  translator = lang !== 'ko' && 'Translator' in self
-    ? Translator.create({ sourceLanguage: 'ko', targetLanguage: lang }).catch(() => null)
-    : Promise.resolve(null);
-}
 function scrollCaps(stick){ if (stick) $('capList').scrollTop = $('capList').scrollHeight; }
 const nearBottom = () => $('capList').scrollHeight - $('capList').scrollTop - $('capList').clientHeight < 60;
 
@@ -1145,13 +1403,12 @@ async function translateCaption(cleaned){
   if (lang === 'ko') return '';
   const demo = DEMO_CAPTIONS.find(c => norm(c.ko) === norm(cleaned));
   if (demo && demo[lang]) return demo[lang];
-  try {
-    const trObj = await translator;
-    if (trObj){
-      const out = await trObj.translate(cleaned);
+  if (trState.lang === lang && trState.status === 'ready' && trState.instance){
+    try {
+      const out = await trState.instance.translate(cleaned);
       if (out) return out;
-    }
-  } catch {}
+    } catch {}
+  }
   try {
     const data = await askGemini('translate', {
       text: cleaned,
@@ -1202,7 +1459,7 @@ function setInterim(text){
 
 // 자료 내 단어 클릭 시 말풍선 표시
 $('viewer').addEventListener('click', e => {
-  if (justDragged) return;
+  if (justDragged || tutDemoActive) return;
   const word = e.target.closest('.w');
   if (!word) return;
   e.stopPropagation();
@@ -1421,7 +1678,7 @@ function cropMediaToDataURL(mediaEl, selRect){
 }
 
 $('work').addEventListener('mousedown', e => {
-  if (state !== 'meeting' || e.button !== 0) return;
+  if (state !== 'meeting' || tutDemoActive || e.button !== 0) return;
   if ($('tip').contains(e.target)) return;
   document.body.classList.add('dragging');
   if (e.target.closest('#capList, #viewer')){
@@ -1433,7 +1690,7 @@ $('work').addEventListener('mousedown', e => {
 window.addEventListener('blur', () => document.body.classList.remove('dragging'));
 
 document.addEventListener('selectionchange', () => {
-  if (state !== 'meeting' || lockDragHl || pdfDrag?.moved || imgDrag?.moved) return;
+  if (state !== 'meeting' || tutDemoActive || lockDragHl || pdfDrag?.moved || imgDrag?.moved) return;
   const hit = getSelectionArea(window.getSelection());
   if (!hit){
     clearDragHighlight();
@@ -1443,7 +1700,7 @@ document.addEventListener('selectionchange', () => {
 });
 
 $('viewer').addEventListener('mousedown', e => {
-  if (state !== 'meeting' || e.button !== 0) return;
+  if (state !== 'meeting' || tutDemoActive || e.button !== 0) return;
 
   // 1) 이미지 자료 또는 텍스트 없는 스캔 PDF → 사각형 영역 드래그
   const imgWrap = e.target.closest('.img-wrap');
@@ -1514,6 +1771,7 @@ document.addEventListener('mousemove', e => {
 // 여러 단어·문장 드래그 번역/풀이 + 이미지 영역 번역 (공통 mouseup)
 document.addEventListener('mouseup', e => {
   document.body.classList.remove('dragging');
+  if (tutDemoActive) return;
 
   if (imgDrag){
     const drag = imgDrag;
@@ -1597,16 +1855,6 @@ document.addEventListener('mouseup', e => {
   } else {
     tipPhrase(selectedText, context, rect, true);
   }
-});
-
-// 커서가 단어에 닿자마자 백그라운드에서 미리 뜻 요청 시작 (클릭 지연 최소화)
-$('work').addEventListener('mouseover', e => {
-  if (pdfDrag?.moved || imgDrag?.moved || document.body.classList.contains('dragging')) return;
-  const term = e.target.closest('#viewer .w, #capList .term');
-  if (!term || state !== 'meeting') return;
-  const word = term.dataset.word || term.textContent.trim();
-  const context = (term.closest('p, pre, div')?.textContent || '').replace(/[\r\n"']+/g, ' ').slice(0, 100);
-  fetchWordInfo(word, context).catch(() => {});
 });
 
 function isSameAsUserLang(text, userLang){
@@ -1946,7 +2194,7 @@ const status = text => { $('micStatus').textContent = text; $('micStatus').title
 function startListening(){
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R){ status('음성 인식 미지원: Chrome을 사용하세요'); return; }
-  if (state !== 'meeting' || paused || recog || minutes || micBlocked) return;
+  if (state !== 'meeting' || paused || tutDemoActive || recog || minutes || micBlocked) return;
   const r = minutes = new R();
   const committedByIdx = new Map();
   r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true;
@@ -2204,30 +2452,225 @@ $('mic').onclick = () => {
   setMicUI(true);
 };
 
-/* ---------- 진입 시 언어 선택 모달 ---------- */
+/* ---------- 진입 시 언어 선택 모달 (선택 즉시 번역 모델 선다운로드) ---------- */
 document.querySelectorAll('.lang-pick').forEach(btn => {
   btn.onclick = () => {
     const selected = btn.dataset.lang;
     $('language').value = selected;
     setLang(selected);
+    prepareTranslator(selected);
     $('langModal').hidden = true;
     setTimeout(() => startTutorial('setup'), 220);
   };
 });
 
-/* ---------- 스포트라이트 튜토리얼 (초기 화면 + 회의 화면) ---------- */
+/* ---------- 스포트라이트 튜토리얼 (실제 화면 예시 프리뷰 + 미니 가이드) ---------- */
 const TUT_UI = {
   ko: { skip: '건너뛰기', prev: '이전', next: '다음', done: '시작하기' },
   en: { skip: 'Skip', prev: 'Prev', next: 'Next', done: 'Get started' },
   vi: { skip: 'Bỏ qua', prev: 'Trước', next: 'Tiếp', done: 'Bắt đầu' }
 };
 
+const TUT_DEMO_COPY = {
+  ko: {
+    flow: '공유 폴더 정리 → 프로토타입 일정 확정 → 예산 검토',
+    decidedTag: '결정 사항',
+    openTag: '논의 중',
+    decided: { title: '자료 공유 방식', text: '발표 자료를 공유 폴더에 취합하기로 결정' },
+    open: { title: '프로토타입 마감', text: '금요일까지 1차 시안 완성 여부 논의 중' },
+    docTab: '기획안_예시',
+    docBadge: 'PDF · 예시 자료',
+    docTitle: '1단계 · 프로토타입 제작 일정',
+    docBefore: '금일까지 팀별 회의 자료를 ',
+    docHl: '공유 폴더에 취합해 주세요',
+    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
+    imgTitle: '주차별 일정 그래프',
+    imgSub: '1주차 기획 → 2주차 시안 제작 → 3주차 테스트',
+    cropTag: '영역 드래그 → 이미지 번역',
+    capEarlier: '지난 발화',
+    capPast: '공유 폴더에 모으기로 했어요.',
+    capPastTr: '',
+    capBefore: '금일까지 자료를 ',
+    capHl: '취합해 주세요',
+    capAfter: '.',
+    capTr: '',
+    tipTitle: '취합해 주세요',
+    tipBody: '흩어진 자료를 한곳에 모아 정리해 달라는 표현이에요.',
+    tipQBtn: '질문 추천받기',
+    srcText: '금요일까지 1차 시안을 올릴게요.',
+    resText: "I'll upload the first draft by Friday.",
+    pronText: ''
+  },
+  en: {
+    flow: 'Shared folder setup → Prototype schedule → Budget review',
+    decidedTag: 'Decisions',
+    openTag: 'Under discussion',
+    decided: { title: 'File Sharing', text: 'Decided to gather slides in the shared folder' },
+    open: { title: 'Prototype Deadline', text: 'Discussing whether the first draft is due Friday' },
+    docTab: 'Proposal_Sample',
+    docBadge: 'PDF · Sample Material',
+    docTitle: 'Step 1 · Prototype Schedule',
+    docBefore: '금일까지 팀별 회의 자료를 ',
+    docHl: '공유 폴더에 취합해 주세요',
+    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
+    imgTitle: 'Weekly Schedule Chart',
+    imgSub: 'W1 Planning → W2 Prototype → W3 Testing',
+    cropTag: 'Drag box → Image translate',
+    capEarlier: 'Earlier',
+    capPast: '공유 폴더에 모으기로 했어요.',
+    capPastTr: 'We decided to gather them in the shared folder.',
+    capBefore: '금일까지 자료를 ',
+    capHl: '취합해 주세요',
+    capAfter: '.',
+    capTr: 'Please gather the materials by today.',
+    tipTitle: '취합해 주세요 (Please gather)',
+    tipBody: 'Collect and organize scattered materials into one place.',
+    tipQBtn: 'Suggest a question',
+    srcText: 'Where should I upload the slides?',
+    resText: '발표 자료는 어디에 올리면 될까요?',
+    pronText: 'bal-pyo ja-ryo-neun eo-di-e ol-li-myeon doel-kka-yo?'
+  },
+  vi: {
+    flow: 'Tạo thư mục chung → Chốt lịch nguyên mẫu → Xem ngân sách',
+    decidedTag: 'Quyết định',
+    openTag: 'Đang thảo luận',
+    decided: { title: 'Cách chia sẻ tài liệu', text: 'Quyết định gom tài liệu vào thư mục dùng chung' },
+    open: { title: 'Hạn nộp nguyên mẫu', text: 'Đang thảo luận hoàn thành bản nháp vào thứ Sáu' },
+    docTab: 'KeHoach_Mau',
+    docBadge: 'PDF · Tài liệu mẫu',
+    docTitle: 'Bước 1 · Lịch trình nguyên mẫu',
+    docBefore: '금일까지 팀별 회의 자료를 ',
+    docHl: '공유 폴더에 취합해 주세요',
+    docAfter: '. 다음 단계 시안은 금요일까지 완성합니다.',
+    imgTitle: 'Biểu đồ lịch trình tuần',
+    imgSub: 'Tuần 1 Lập kế hoạch → Tuần 2 Nguyên mẫu → Tuần 3 Thử nghiệm',
+    cropTag: 'Kéo khung → Dịch ảnh',
+    capEarlier: 'Trước đó',
+    capPast: '공유 폴더에 모으기로 했어요.',
+    capPastTr: 'Đã quyết định gom vào thư mục dùng chung.',
+    capBefore: '금일까지 자료를 ',
+    capHl: '취합해 주세요',
+    capAfter: '.',
+    capTr: 'Hãy tập hợp tài liệu trong hôm nay.',
+    tipTitle: '취합해 주세요 (Hãy tập hợp lại)',
+    tipBody: 'Thu thập và tổng hợp các tài liệu rải rác vào một chỗ.',
+    tipQBtn: 'Gợi ý câu hỏi',
+    srcText: 'Tôi nên tải tài liệu lên đâu?',
+    resText: '자료는 어디에 올리면 될까요?',
+    pronText: 'ja-ryo-neun eo-di-e ol-li-myeon doel-kka-yo?'
+  }
+};
+
+let tutDemoActive = false;
+
+function mountTutorialDemo(){
+  if (state !== 'meeting' || tutDemoActive) return;
+  if (log.length || docs.length || vocab.length || $('src').value.trim()) return;
+
+  tutDemoActive = true;
+  stopListening();
+  closeTip();
+  const d = TUT_DEMO_COPY[lang] || TUT_DEMO_COPY.ko;
+
+  // 1. 회의 흐름 예시
+  $('flow').textContent = t('회의 흐름') + '  -  ' + d.flow;
+
+  // 2. 좌측 요약 예시
+  $('notes').innerHTML = `
+    <div class="tut-demo-root">
+      <span class="tag">${d.decidedTag}</span>
+      <div class="block item"><h4>${d.decided.title}</h4><p>${d.decided.text}</p></div>
+      <span class="tag">${d.openTag}</span>
+      <div class="block item"><h4>${d.open.title}</h4><p>${d.open.text}</p></div>
+    </div>`;
+
+  // 3. 단어장 뱃지 예시
+  $('vocabCount').textContent = '3';
+
+  // 4. 자료 분할 화면 & 드래그/이미지 영역 번역 예시
+  $('work').classList.remove('caption-only');
+  $('tabs').innerHTML = `<span class="tab tut-demo-root"><button type="button">${d.docTab}</button><button type="button">×</button></span>`;
+  $('doc').classList.remove('empty');
+  $('doc').innerHTML = `
+    <div class="demo-doc tut-demo-root">
+      <div class="demo-doc-head"><span class="demo-doc-badge">${d.docBadge}</span></div>
+      <div class="demo-doc-title">${d.docTitle}</div>
+      <p class="demo-doc-p">${d.docBefore}<span class="demo-hl">${d.docHl}</span>${d.docAfter}</p>
+      <div class="demo-img-card">
+        <div class="demo-chart"><i style="height:26px"></i><i style="height:44px"></i><i style="height:56px"></i></div>
+        <div class="demo-img-copy"><b>${d.imgTitle}</b><span>${d.imgSub}</span></div>
+        <div class="demo-crop"><span class="demo-crop-tag">${d.cropTag}</span></div>
+      </div>
+    </div>`;
+  $('viewer').scrollTop = 0;
+
+  // 5. 실시간 자막 + 드래그 하이라이트 + 말풍선 예시
+  $('capList').innerHTML = `
+    <div class="tut-demo-root">
+      <div style="color:#9aa3b5;font-size:12px;margin-bottom:4px">${d.capEarlier}</div>
+      <div class="block past">
+        <p class="now">${d.capPast}</p>
+        ${d.capPastTr ? `<p class="now vi">${d.capPastTr}</p>` : ''}
+      </div>
+      <div class="block">
+        <p class="now" style="font-size:18px;margin-bottom:4px">${d.capBefore}<span class="demo-hl">${d.capHl}</span>${d.capAfter}</p>
+        ${d.capTr ? `<p class="now vi" style="font-size:14.5px;margin-bottom:4px">${d.capTr}</p>` : ''}
+        <div class="demo-tip-inline">
+          <b>${d.tipTitle}</b>
+          <div>${d.tipBody}</div>
+          <div class="demo-qbtn">${d.tipQBtn}</div>
+        </div>
+      </div>
+    </div>`;
+  $('capList').scrollTop = 0;
+
+  // 6. 하단 번역기 예시
+  $('src').value = d.srcText;
+  $('clear').hidden = false;
+  $('result').textContent = d.resText;
+  $('result').className = '';
+  $('pron').textContent = d.pronText;
+  $('speak').hidden = false;
+}
+
+function unmountTutorialDemo(){
+  if (!tutDemoActive) return;
+  tutDemoActive = false;
+
+  $('flow').textContent = aiSummary.flow
+    ? (t('회의 흐름') + '  -  ' + aiSummary.flow)
+    : (t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다'));
+  renderSummary();
+  updateVocabBadge();
+  renderDocs();
+  $('capList').innerHTML = `<div style="color:#999">${t('지난 발화')}</div><div id="interim"></div>`;
+  $('src').value = '';
+  $('clear').hidden = true;
+  $('result').textContent = '';
+  $('pron').textContent = '';
+  $('speak').hidden = true;
+  setLabels();
+  startListening();
+}
+
 const TUT_HELP_STEP = {
   selector: '#helpTut',
   prefer: 'bottom',
-  ko: { title: '튜토리얼 다시 보기', desc: '사용 방법이 기억나지 않거나 튜토리얼을 다시 보고 싶다면 언제든 상단의 ? 버튼을 클릭하세요.' },
-  en: { title: 'Replay Tutorial', desc: 'Whenever you want to view this tutorial again, simply click the ? button at the top right.' },
-  vi: { title: 'Xem lại hướng dẫn', desc: 'Nếu muốn xem lại hướng dẫn bất cứ lúc nào, bạn chỉ cần nhấn vào nút ? ở góc trên bên phải.' }
+  ko: {
+    title: '튜토리얼 다시 보기',
+    desc: '사용 방법이 기억나지 않으면 언제든 상단의 ? 버튼을 눌러 예시와 함께 다시 볼 수 있습니다.',
+    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">사용 예시 · 가이드 다시 열기</span></div>`
+  },
+  en: {
+    title: 'Replay Tutorial',
+    desc: 'Click the ? button at the top right anytime to replay this interactive guide.',
+    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">Reopen examples & guide</span></div>`
+  },
+  vi: {
+    title: 'Xem lại hướng dẫn',
+    desc: 'Nhấn nút ? ở góc trên bên phải bất cứ lúc nào để xem lại hướng dẫn kèm ví dụ.',
+    visual: `<div class="tv-row"><span class="tv-pill on">?</span><span class="tv-arrow">→</span><span class="tv-pill">Mở lại ví dụ & hướng dẫn</span></div>`
+  }
 };
 
 const TUT_SCENES = {
@@ -2235,23 +2678,59 @@ const TUT_SCENES = {
     {
       selector: '#language',
       prefer: 'bottom',
-      ko: { title: '사용 언어 변경', desc: '화면 안내, 실시간 자막 번역, 단어장에 적용할 언어를 여기서 언제든 변경할 수 있습니다.' },
-      en: { title: 'Change Language', desc: 'Change the language used for the interface, live captions, and your vocabulary book at any time.' },
-      vi: { title: 'Đổi ngôn ngữ', desc: 'Thay đổi ngôn ngữ hiển thị, dịch phụ đề trực tiếp và sổ từ vựng tại đây bất cứ lúc nào.' }
+      ko: {
+        title: '사용 언어 변경',
+        desc: '화면 안내, 실시간 번역 자막, 단어장에 적용할 언어를 언제든 바꿀 수 있습니다.',
+        visual: `<div class="tv-row"><span class="tv-pill on">한국어</span><span class="tv-pill">English</span><span class="tv-pill">Tiếng Việt</span></div>`
+      },
+      en: {
+        title: 'Change Language',
+        desc: 'Switch the language for UI labels, live caption translation, and vocabulary anytime.',
+        visual: `<div class="tv-row"><span class="tv-pill">한국어</span><span class="tv-pill on">English</span><span class="tv-pill">Tiếng Việt</span></div>`
+      },
+      vi: {
+        title: 'Đổi ngôn ngữ',
+        desc: 'Thay đổi ngôn ngữ cho giao diện, phụ đề dịch trực tiếp và sổ từ vựng bất cứ lúc nào.',
+        visual: `<div class="tv-row"><span class="tv-pill">한국어</span><span class="tv-pill">English</span><span class="tv-pill on">Tiếng Việt</span></div>`
+      }
     },
     {
       selector: '#meetFields',
       prefer: 'right',
-      ko: { title: '프로젝트·회의 이름 입력', desc: '진행할 프로젝트 이름과 회의 제목을 입력하세요. 비워두면 기본 이름으로 회의가 시작됩니다.' },
-      en: { title: 'Project & Meeting Name', desc: 'Enter your project name and meeting title. Default names will be used if left blank.' },
-      vi: { title: 'Nhập tên dự án & cuộc họp', desc: 'Nhập tên dự án và tiêu đề cuộc họp. Nếu để trống, hệ thống sẽ dùng tên mặc định.' }
+      ko: {
+        title: '프로젝트·회의 이름 입력',
+        desc: '회의 제목을 입력하면 회의록과 단어장 파일 제목에 자동으로 반영됩니다. 비워두면 기본 이름으로 시작합니다.',
+        visual: `<div class="tv-card"><b>예시 입력</b><span>캡스톤 디자인 / 3주차 기획 회의</span></div>`
+      },
+      en: {
+        title: 'Project & Meeting Name',
+        desc: 'Entered titles are saved into your minutes and vocabulary exports. Default names are used if left blank.',
+        visual: `<div class="tv-card"><b>Example</b><span>Capstone Design / Week 3 Planning</span></div>`
+      },
+      vi: {
+        title: 'Nhập tên dự án & cuộc họp',
+        desc: 'Tên đã nhập sẽ tự động lưu vào biên bản và sổ từ vựng. Để trống sẽ dùng tên mặc định.',
+        visual: `<div class="tv-card"><b>Ví dụ</b><span>Đồ án nhóm / Họp tuần 3</span></div>`
+      }
     },
     {
       selector: '#begin',
       prefer: 'top',
-      ko: { title: '회의 시작하기', desc: '준비가 끝나면 눌러 입장하세요. 자동 문장 분리 자막, 드래그·이미지 번역, 단어장, AI 요약 기능을 바로 쓸 수 있습니다.' },
-      en: { title: 'Start Meeting', desc: 'Click to enter the meeting with auto-split captions, text/image drag translation, vocabulary book, and AI summary.' },
-      vi: { title: 'Bắt đầu cuộc họp', desc: 'Nhấn để vào phòng họp với phụ đề tự tách câu, dịch văn bản/hình ảnh, sổ từ vựng và tóm tắt AI.' }
+      ko: {
+        title: '회의 시작하기',
+        desc: '입장하면 실시간 자막, 드래그·이미지 번역, 단어장, AI 요약 기능을 바로 사용할 수 있습니다.',
+        visual: `<div class="tv-row"><span class="tv-pill">실시간 자막</span><span class="tv-arrow">→</span><span class="tv-pill hl">드래그 번역</span><span class="tv-arrow">→</span><span class="tv-pill on">AI 요약</span></div>`
+      },
+      en: {
+        title: 'Start Meeting',
+        desc: 'Enter the meeting room with live translated captions, drag & image translation, vocabulary book, and AI summary.',
+        visual: `<div class="tv-row"><span class="tv-pill">Live Captions</span><span class="tv-arrow">→</span><span class="tv-pill hl">Drag Translate</span><span class="tv-arrow">→</span><span class="tv-pill on">AI Summary</span></div>`
+      },
+      vi: {
+        title: 'Bắt đầu cuộc họp',
+        desc: 'Vào phòng họp với phụ đề dịch trực tiếp, dịch bôi đen & ảnh, sổ từ vựng và tóm tắt AI.',
+        visual: `<div class="tv-row"><span class="tv-pill">Phụ đề</span><span class="tv-arrow">→</span><span class="tv-pill hl">Dịch bôi đen</span><span class="tv-arrow">→</span><span class="tv-pill on">Tóm tắt AI</span></div>`
+      }
     },
     TUT_HELP_STEP
   ],
@@ -2259,58 +2738,154 @@ const TUT_SCENES = {
     {
       selector: '#flow',
       prefer: 'bottom',
-      ko: { title: '실시간 회의 흐름', desc: '대화가 진행되면 현재 회의가 어떤 주제로 흘러가고 있는지 AI가 한 줄로 정리해 보여줍니다.' },
-      en: { title: 'Live Meeting Flow', desc: 'As the discussion progresses, AI summarizes the current topic and flow in a single line here.' },
-      vi: { title: 'Diễn biến cuộc họp', desc: 'AI tự động tóm tắt chủ đề và dòng chảy hiện tại của cuộc họp thành một dòng tại đây.' }
+      ko: {
+        title: '실시간 회의 흐름',
+        desc: '대화가 이어지면 지금 어떤 주제로 논의가 흐르고 있는지 AI가 예시처럼 한 줄로 정리해 줍니다.',
+        visual: `<div class="tv-row"><span class="tv-pill">주제 1</span><span class="tv-arrow">→</span><span class="tv-pill">주제 2</span><span class="tv-arrow">→</span><span class="tv-pill on">현재 논의</span></div>`
+      },
+      en: {
+        title: 'Live Meeting Flow',
+        desc: 'As the discussion moves along, AI summarizes the topic flow in a single line just like the example above.',
+        visual: `<div class="tv-row"><span class="tv-pill">Topic 1</span><span class="tv-arrow">→</span><span class="tv-pill">Topic 2</span><span class="tv-arrow">→</span><span class="tv-pill on">Current</span></div>`
+      },
+      vi: {
+        title: 'Diễn biến cuộc họp',
+        desc: 'Khi cuộc họp diễn ra, AI tóm tắt dòng chảy chủ đề thành một dòng như ví dụ ở trên.',
+        visual: `<div class="tv-row"><span class="tv-pill">Chủ đề 1</span><span class="tv-arrow">→</span><span class="tv-pill">Chủ đề 2</span><span class="tv-arrow">→</span><span class="tv-pill on">Hiện tại</span></div>`
+      }
     },
     {
       selector: '#notes',
       prefer: 'right',
-      ko: { title: 'AI 실시간 요약', desc: '회의 중 나온 결정 사항과 논의 중인 안건을 자동으로 분류해 정리합니다.' },
-      en: { title: 'Real-time AI Summary', desc: 'Key decisions and ongoing discussion topics are automatically organized here.' },
-      vi: { title: 'Tóm tắt AI thời gian thực', desc: 'Các quyết định và nội dung đang thảo luận được AI tự động phân loại tại đây.' }
+      ko: {
+        title: 'AI 실시간 요약',
+        desc: '회의 중 확정된 「결정 사항」과 아직 결론이 나지 않은 「논의 중」 안건을 자동으로 분류해 쌓아 줍니다.',
+        visual: `<div class="tv-row"><span class="tv-pill on">결정 사항</span><span class="tv-pill">논의 중</span><span style="color:var(--muted);font-size:11px">자동 분류 · 실시간 갱신</span></div>`
+      },
+      en: {
+        title: 'Real-time AI Summary',
+        desc: 'Confirmed decisions and ongoing open topics are automatically sorted into cards as you speak.',
+        visual: `<div class="tv-row"><span class="tv-pill on">Decisions</span><span class="tv-pill">Under discussion</span></div>`
+      },
+      vi: {
+        title: 'Tóm tắt AI thời gian thực',
+        desc: 'AI tự động tách các nội dung đã chốt (Quyết định) và nội dung đang bàn (Đang thảo luận).',
+        visual: `<div class="tv-row"><span class="tv-pill on">Quyết định</span><span class="tv-pill">Đang thảo luận</span></div>`
+      }
     },
     {
       selector: '#openVocab',
       prefer: 'right',
-      ko: { title: '나만의 단어장', desc: '단어 클릭, 문장·이미지 드래그, 번역기로 확인한 표현이 자동 저장됩니다. 회의 중에도 열어보고, 종료 후 파일로 저장할 수 있어요.' },
-      en: { title: 'Personal Vocabulary', desc: 'Words, sentences, and image regions you translate are saved automatically. Review or export them anytime, even after the meeting.' },
-      vi: { title: 'Sổ từ vựng cá nhân', desc: 'Từ, câu và vùng ảnh bạn đã dịch sẽ tự động lưu lại. Bạn có thể xem lại và xuất tệp trong lẫn sau cuộc họp.' }
+      ko: {
+        title: '나만의 단어장',
+        desc: '단어 클릭·문장 드래그·이미지 번역·번역기 결과가 자동 저장됩니다. 회의 중에도 열어보고 종료 후 .txt 파일로 저장할 수 있어요.',
+        visual: `<div class="tv-card"><b>취합해 주세요</b><span>흩어진 자료를 한곳에 모아 정리해 달라는 뜻</span></div>`
+      },
+      en: {
+        title: 'Personal Vocabulary',
+        desc: 'Words, phrases, image crops, and translator results auto-save here. Review anytime or export as .txt after the meeting.',
+        visual: `<div class="tv-card"><b>취합해 주세요</b><span>Please gather the materials</span></div>`
+      },
+      vi: {
+        title: 'Sổ từ vựng cá nhân',
+        desc: 'Từ, câu, vùng ảnh và kết quả trình dịch tự động lưu tại đây. Xem lại bất cứ lúc nào hoặc tải tệp .txt.',
+        visual: `<div class="tv-card"><b>취합해 주세요</b><span>Hãy tập hợp tài liệu lại</span></div>`
+      }
     },
     {
       selector: '#add',
       prefer: 'right',
-      ko: { title: '회의 자료 추가 & 영역 번역', desc: 'PDF, 이미지, 텍스트(TXT·MD)를 버튼이나 화면 드래그 앤 드롭으로 올릴 수 있어요. 문장을 드래그하거나 이미지 위 영역을 지정해 바로 번역·풀이해 보세요.' },
-      en: { title: 'Add & Translate Materials', desc: 'Add PDF, image, or text (TXT/MD) files by button or drag-and-drop onto the window. Drag text or draw a box over images to translate instantly.' },
-      vi: { title: 'Thêm & Dịch tài liệu', desc: 'Tải PDF, ảnh hoặc văn bản (TXT/MD) bằng nút hoặc kéo thả vào màn hình. Bôi đen chữ hoặc kéo khung trên ảnh để dịch ngay.' }
+      ko: {
+        title: '자료 추가 (버튼 · 드래그 앤 드롭)',
+        desc: '이 버튼을 누르거나 파일을 크롬 창 어디에든 끌어다 놓으면 바로 자료 탭으로 열립니다.',
+        visual: `<div class="tv-drop">파일을 화면에 드래그 앤 드롭<small>PDF · 이미지 · TXT · MD 지원</small></div>`
+      },
+      en: {
+        title: 'Add Materials (Button or Drag & Drop)',
+        desc: 'Click this button or drag and drop files anywhere onto the browser window to open them as tabs.',
+        visual: `<div class="tv-drop">Drag & drop files onto window<small>PDF · Images · TXT · MD</small></div>`
+      },
+      vi: {
+        title: 'Thêm tài liệu (Nút hoặc Kéo thả)',
+        desc: 'Nhấn nút này hoặc kéo thả tệp vào bất kỳ đâu trên cửa sổ trình duyệt để mở ngay.',
+        visual: `<div class="tv-drop">Kéo thả tệp vào màn hình<small>Hỗ trợ PDF · Ảnh · TXT · MD</small></div>`
+      }
+    },
+    {
+      selector: '#viewer',
+      prefer: 'bottom',
+      ko: {
+        title: '자료 문장 드래그 & 이미지 영역 번역',
+        desc: '예시처럼 모르는 문구를 드래그하면 바로 뜻·풀이가 뜨고, 이미지나 스캔 PDF는 사각형으로 영역을 지정해 번역할 수 있어요.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">문장 드래그 → 풀이</span><span class="tv-pill on">사각형 영역 → 이미지 번역</span></div>`
+      },
+      en: {
+        title: 'Drag Text & Image Area Translate',
+        desc: 'Drag across text for instant translation, or draw a box over images and scanned PDFs just like the example above.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">Drag text → Translate</span><span class="tv-pill on">Draw box → Image OCR</span></div>`
+      },
+      vi: {
+        title: 'Dịch bôi đen & Dịch vùng ảnh trên tài liệu',
+        desc: 'Bôi đen cụm từ để dịch ngay, hoặc kéo khung hình chữ nhật trên ảnh/PDF scan như ví dụ ở trên.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">Bôi đen chữ → Dịch</span><span class="tv-pill on">Kéo khung → Dịch ảnh</span></div>`
+      }
     },
     {
       selector: '#caps',
-      prefer: 'bottom',
-      ko: { title: '자동 문장 자막 & 클릭·드래그 번역', desc: '긴 발화도 문장 끝을 인식해 자동으로 잘라 보여줍니다. 단어 클릭은 물론 여러 단어·문장을 드래그하면 내 언어로 번역·풀이와 질문 추천이 뜹니다.' },
-      en: { title: 'Auto-Split Captions & Drag Translate', desc: 'Long speech automatically splits at sentence endings. Click a word or drag multiple words/sentences for translation and suggested questions.' },
-      vi: { title: 'Phụ đề tự tách câu & Dịch bôi đen', desc: 'Lời nói dài tự động tách theo hết câu cho dễ đọc. Nhấn từ hoặc bôi đen cụm từ/câu để xem bản dịch và gợi ý câu hỏi.' }
+      prefer: 'left',
+      ko: {
+        title: '자동 문장 자막 & 클릭·드래그 번역',
+        desc: '긴 발화도 문장 단위로 자동 분리됩니다. 예시처럼 단어를 클릭하거나 문장을 드래그하면 풀이와 「질문 추천받기」 말풍선이 떠요.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">뜻 풀이 + 질문 추천</span></div>`
+      },
+      en: {
+        title: 'Auto-Split Captions & Drag Translate',
+        desc: 'Long speech splits cleanly by sentence. Click a word or drag a phrase to see its meaning and suggested follow-up questions.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">Meaning + Suggest Q</span></div>`
+      },
+      vi: {
+        title: 'Phụ đề tự tách câu & Dịch bôi đen',
+        desc: 'Lời nói dài tự tách theo câu. Nhấn từ hoặc bôi đen cụm từ như ví dụ để xem nghĩa và gợi ý câu hỏi.',
+        visual: `<div class="tv-row"><span class="tv-pill hl">취합해 주세요</span><span class="tv-arrow">→</span><span class="tv-pill on">Nghĩa + Gợi ý câu hỏi</span></div>`
+      }
     },
     {
       selector: '#trans',
       prefer: 'top',
-      ko: { title: '맥락 반영 번역기 & 음성 버튼', desc: '입력하거나 마이크로 말하면 현재 회의 맥락에 맞게 번역하고 단어장에 자동 저장합니다. 스피커 아이콘으로 발음도 들을 수 있어요.' },
-      en: { title: 'Context-Aware Translator', desc: 'Type or tap the mic to translate in the meeting context—results auto-save to your vocabulary. Tap the speaker icon to hear pronunciation.' },
-      vi: { title: 'Trình dịch theo ngữ cảnh', desc: 'Nhập hoặc nhấn micro để dịch sát ngữ cảnh cuộc họp và tự lưu vào sổ từ vựng. Nhấn biểu tượng loa để nghe phát âm.' }
+      ko: {
+        title: '맥락 반영 번역기 & 음성 버튼',
+        desc: '예시처럼 입력하거나 마이크 버튼으로 말하면 현재 회의 맥락에 맞게 번역하고 발음 듣기·단어장 저장까지 한 번에 처리합니다.',
+        visual: `<div class="tv-row"><span class="tv-pill">🎙️ 말하기/입력</span><span class="tv-arrow">→</span><span class="tv-pill on">맥락 번역 · 🔊 듣기</span></div>`
+      },
+      en: {
+        title: 'Context-Aware Translator',
+        desc: 'Type or tap the mic to translate in meeting context with pronunciation guide, speaker playback, and auto-saving to vocabulary.',
+        visual: `<div class="tv-row"><span class="tv-pill">🎙️ Speak / Type</span><span class="tv-arrow">→</span><span class="tv-pill on">Context + 🔊 Listen</span></div>`
+      },
+      vi: {
+        title: 'Trình dịch theo ngữ cảnh',
+        desc: 'Nhập hoặc nhấn micro để dịch sát ngữ cảnh cuộc họp, kèm phiên âm, nghe phát âm và tự lưu vào sổ từ vựng.',
+        visual: `<div class="tv-row"><span class="tv-pill">🎙️ Nói / Nhập</span><span class="tv-arrow">→</span><span class="tv-pill on">Dịch + 🔊 Nghe</span></div>`
+      }
     },
     {
-      selector: '#pause',
+      selector: '#controls',
       prefer: 'bottom',
-      ko: { title: '회의 일시정지', desc: '잠시 쉬거나 음성 인식을 멈추고 싶을 때 누르세요. 다시 누르면 타이머와 실시간 자막이 이어서 재개됩니다.' },
-      en: { title: 'Pause / Resume Meeting', desc: 'Click here to pause the timer and live speech recognition during a break. Click again to resume.' },
-      vi: { title: 'Tạm dừng / Tiếp tục họp', desc: 'Nhấn để tạm dừng bộ đếm thời gian và nhận diện giọng nói. Nhấn lại để tiếp tục.' }
-    },
-    {
-      selector: '#stop',
-      prefer: 'bottom',
-      ko: { title: '회의 종료하기', desc: '회의를 마치고 최종 요약, 활동 리포트, 저장된 단어장을 확인하고 요약+전체 스크립트 회의록으로 저장할 수 있습니다.' },
-      en: { title: 'End Meeting', desc: 'Finish the session to review your summary, activity report, and vocabulary book, and export the summary + full transcript.' },
-      vi: { title: 'Kết thúc cuộc họp', desc: 'Kết thúc phiên họp để xem tóm tắt, báo cáo hoạt động, sổ từ vựng và tải xuống biên bản đầy đủ.' }
+      ko: {
+        title: '일시정지 & 회의 종료',
+        desc: '❚❚ 버튼으로 음성 인식을 잠시 멈추고, 「회의 종료」를 누르면 최종 요약·활동 리포트·단어장 확인과 통합 회의록 저장을 할 수 있습니다.',
+        visual: `<div class="tv-row"><span class="tv-pill">❚❚ 일시정지</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ 회의 종료 → 리포트</span></div>`
+      },
+      en: {
+        title: 'Pause & End Meeting',
+        desc: 'Pause live speech recognition with ❚❚, or click End Meeting to view the final summary, activity stats, vocabulary, and export full minutes.',
+        visual: `<div class="tv-row"><span class="tv-pill">❚❚ Pause</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ End → Report</span></div>`
+      },
+      vi: {
+        title: 'Tạm dừng & Kết thúc cuộc họp',
+        desc: 'Nhấn ❚❚ để tạm dừng nhận giọng nói, hoặc nhấn Kết thúc họp để xem báo cáo, sổ từ vựng và lưu biên bản đầy đủ.',
+        visual: `<div class="tv-row"><span class="tv-pill">❚❚ Tạm dừng</span><span class="tv-pill on" style="background:#e5484d;border-color:#e5484d">■ Kết thúc → Báo cáo</span></div>`
+      }
     },
     TUT_HELP_STEP
   ]
@@ -2323,13 +2898,17 @@ function startTutorial(scene = state){
   const list = TUT_SCENES[scene];
   if (!list || state !== scene) return;
   closeTip();
+  if (scene === 'meeting') mountTutorialDemo();
   tutActiveSteps = list.filter(s => {
-    const el = document.querySelector(s.selector);
-    if (!el) return false;
-    const r = el.getBoundingClientRect();
+    const target = document.querySelector(s.selector);
+    if (!target) return false;
+    const r = target.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   });
-  if (!tutActiveSteps.length) return;
+  if (!tutActiveSteps.length){
+    unmountTutorialDemo();
+    return;
+  }
   tutIdx = 0;
   $('tutLayer').hidden = false;
   renderTutorialStep();
@@ -2337,6 +2916,11 @@ function startTutorial(scene = state){
 
 function endTutorial(){
   $('tutLayer').hidden = true;
+  if (tutDemoActive){
+    unmountTutorialDemo();
+  } else if (state === 'meeting'){
+    startListening();
+  }
 }
 
 function renderTutorialStep(){
@@ -2351,6 +2935,13 @@ function renderTutorialStep(){
   $('tutBadge').textContent = `${tutIdx + 1} / ${tutActiveSteps.length}`;
   $('tutSkip').textContent = ui.skip;
   $('tutTitle').textContent = copy.title;
+  if (copy.visual){
+    $('tutVisual').innerHTML = copy.visual;
+    $('tutVisual').hidden = false;
+  } else {
+    $('tutVisual').innerHTML = '';
+    $('tutVisual').hidden = true;
+  }
   $('tutDesc').textContent = copy.desc;
   $('tutPrev').textContent = ui.prev;
   $('tutPrev').hidden = tutIdx === 0;
@@ -2421,6 +3012,7 @@ $('tutBlock').onclick = e => {
 $('tutSkip').onclick = endTutorial;
 $('helpTut').onclick = () => startTutorial(state);
 addEventListener('keydown', e => {
+  if (!$('modelModal').hidden) return;
   if (!$('vocabModal').hidden && e.key === 'Escape'){ $('vocabModal').hidden = true; return; }
   if (!$('minutes').hidden && e.key === 'Escape'){ $('minutes').hidden = true; return; }
   if ($('tutLayer').hidden) return;
@@ -2431,31 +3023,82 @@ addEventListener('keydown', e => {
 
 /* ---------- 회의 진행 ---------- */
 function tick(){
-  if (paused) return;
+  if (paused || tutDemoActive) return;
   seconds++;
   $('time').textContent = clock();
 }
-$('language').onchange = e => setLang(e.target.value);
-$('begin').onclick = () => {
-  endTutorial();
-  setLang($('language').value);
+$('language').onchange = e => {
+  setLang(e.target.value);
+  prepareTranslator(e.target.value);
+};
+
+let enteringMeeting = false;
+let modelSkipResolve = null;
+
+$('skipModel').onclick = () => {
+  $('modelModal').hidden = true;
+  if (modelSkipResolve){
+    const fn = modelSkipResolve;
+    modelSkipResolve = null;
+    fn('skip');
+  }
+};
+
+function enterMeeting(){
   $('title').textContent = ($('project').value || t('프로젝트 001')) + ' / ' + ($('meet').value || t('회의 001'));
   const d = new Date();
   $('date').textContent = `${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}`;
   seconds = 0; paused = false; log = []; vocab = []; asked = 0; added = 0; aiSummary = { flow: '', decided: [], open: [] }; micBlocked = false; docs = []; active = 0;
   updateVocabBadge();
   show('meeting');
-  $('capList').innerHTML = '<div style="color:#999">지난 발화</div><div id="interim"></div>';
+  $('capList').innerHTML = `<div style="color:#999">${t('지난 발화')}</div><div id="interim"></div>`;
   $('flow').textContent = t('회의 흐름') + '  -  ' + t('말씀하시면 여기에 표시됩니다');
   $('time').textContent = '00:00';
-  makeTranslator(); renderLog(); renderSummary();
+  renderLog(); renderSummary();
   viFirst = lang !== 'ko'; setLabels(); $('src').value = '';
   setMicUI(false);
   renderDocs(); translate();
+  clearInterval(timer);
   timer = setInterval(tick, 1000);
-  startListening();
-  setTimeout(() => startTutorial('meeting'), 380);
+  setTimeout(() => startTutorial('meeting'), 260);
+}
+
+$('begin').onclick = async () => {
+  if (enteringMeeting) return;
+  enteringMeeting = true;
+  endTutorial();
+  const selectedLang = $('language').value;
+  setLang(selectedLang);
+
+  if (selectedLang !== 'ko' && 'Translator' in self){
+    const req = prepareTranslator(selectedLang);
+    if (trState.status === 'downloading'){
+      const quick = await Promise.race([
+        req.then(() => 'done'),
+        new Promise(r => setTimeout(() => r('wait'), 180))
+      ]);
+      if (quick === 'wait' && trState.status === 'downloading'){
+        updateModelModal();
+        $('modelModal').hidden = false;
+        const skipPromise = new Promise(r => { modelSkipResolve = r; });
+        const outcome = await Promise.race([
+          req.then(() => 'done'),
+          skipPromise
+        ]);
+        modelSkipResolve = null;
+        if (outcome === 'done' && !$('modelModal').hidden){
+          updateModelModal();
+          await new Promise(r => setTimeout(r, 260));
+        }
+        $('modelModal').hidden = true;
+      }
+    }
+  }
+
+  enteringMeeting = false;
+  enterMeeting();
 };
+
 $('pause').onclick = () => {
   paused = !paused;
   $('pause').textContent = paused ? '▷' : '❚❚';
@@ -2476,6 +3119,7 @@ $('finish').onclick = () => {
   $('vocabModal').hidden = true;
   $('minutes').hidden = true;
   $('dropOverlay').hidden = true;
+  $('modelModal').hidden = true;
   renderSummary();
   $('nWords').textContent = vocab.length + t('개');
   $('nAsk').textContent = asked + t('회');
